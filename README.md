@@ -2,7 +2,7 @@
 
 Hệ thống gợi ý phim trên bộ dữ liệu **Kion** (MTS): xử lý dữ liệu, huấn luyện và đánh giá nhiều mô hình
 (ItemKNN, EASE, Mult-VAE, BPR-MF, LightGCN, LightGCL, eSASRec), phần rà soát Recall@K, demo Neo4j,
-và (sắp tới) API FastAPI phục vụ web xem phim ở repo `film-streaming-web`.
+và (sắp tới) API FastAPI phục vụ web xem phim ở repo web xem phim (sẽ tạo sau).
 
 ## Cấu trúc
 
