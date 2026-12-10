@@ -1,0 +1,114 @@
+{
+  "validation": {
+    "users": 3000,
+    "share_of_positives_in_top100_popular": 0.24245038826574633,
+    "methods": {
+      "itemknn": {
+        "distinct_recommended_movies": 618,
+        "share_top100_popular": 0.8643666666666666,
+        "additive_watch_metric_contributions": {
+          "top100": {
+            "recall_at_10": 0.11247230366568976,
+            "ndcg_at_10": 0.08097750263106064
+          },
+          "outside_top100": {
+            "recall_at_10": 0.019138798190113996,
+            "ndcg_at_10": 0.01485788274032422
+          }
+        }
+      },
+      "d16": {
+        "distinct_recommended_movies": 159,
+        "share_top100_popular": 0.9841666666666666,
+        "additive_watch_metric_contributions": {
+          "top100": {
+            "recall_at_10": 0.10712800680576343,
+            "ndcg_at_10": 0.08257909235942582
+          },
+          "outside_top100": {
+            "recall_at_10": 0.001422089947089947,
+            "ndcg_at_10": 0.0007443187772890232
+          }
+        },
+        "itemknn_higher_ndcg_users": 431,
+        "lightgcn_higher_ndcg_users": 316,
+        "tied_ndcg_users": 2253,
+        "mean_top10_overlap_with_itemknn": 5.588
+      },
+      "d32": {
+        "distinct_recommended_movies": 149,
+        "share_top100_popular": 0.9889333333333333,
+        "additive_watch_metric_contributions": {
+          "top100": {
+            "recall_at_10": 0.10711356566915566,
+            "ndcg_at_10": 0.08427658288258025
+          },
+          "outside_top100": {
+            "recall_at_10": 0.0008619679540732171,
+            "ndcg_at_10": 0.0004511360692483171
+          }
+        },
+        "itemknn_higher_ndcg_users": 409,
+        "lightgcn_higher_ndcg_users": 332,
+        "tied_ndcg_users": 2259,
+        "mean_top10_overlap_with_itemknn": 5.432
+      }
+    }
+  },
+  "test": {
+    "users": 3000,
+    "share_of_positives_in_top100_popular": 0.22875236084879458,
+    "methods": {
+      "itemknn": {
+        "distinct_recommended_movies": 648,
+        "share_top100_popular": 0.8776,
+        "additive_watch_metric_contributions": {
+          "top100": {
+            "recall_at_10": 0.1066718451031773,
+            "ndcg_at_10": 0.07936234040682766
+          },
+          "outside_top100": {
+            "recall_at_10": 0.011700573946845878,
+            "ndcg_at_10": 0.007370966023321381
+          }
+        }
+      },
+      "d16": {
+        "distinct_recommended_movies": 193,
+        "share_top100_popular": 0.9855666666666667,
+        "additive_watch_metric_contributions": {
+          "top100": {
+            "recall_at_10": 0.10675053116956851,
+            "ndcg_at_10": 0.08106812766750152
+          },
+          "outside_top100": {
+            "recall_at_10": 0.000487037037037037,
+            "ndcg_at_10": 0.00018761341536216499
+          }
+        },
+        "itemknn_higher_ndcg_users": 357,
+        "lightgcn_higher_ndcg_users": 275,
+        "tied_ndcg_users": 2368,
+        "mean_top10_overlap_with_itemknn": 5.7123333333333335
+      },
+      "d32": {
+        "distinct_recommended_movies": 194,
+        "share_top100_popular": 0.9892,
+        "additive_watch_metric_contributions": {
+          "top100": {
+            "recall_at_10": 0.10922955735178515,
+            "ndcg_at_10": 0.08368047187012367
+          },
+          "outside_top100": {
+            "recall_at_10": 0.0004888888888888889,
+            "ndcg_at_10": 0.00022391691247149404
+          }
+        },
+        "itemknn_higher_ndcg_users": 353,
+        "lightgcn_higher_ndcg_users": 291,
+        "tied_ndcg_users": 2356,
+        "mean_top10_overlap_with_itemknn": 5.545
+      }
+    }
+  }
+}

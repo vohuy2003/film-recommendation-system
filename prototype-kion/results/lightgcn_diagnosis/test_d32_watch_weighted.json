@@ -1,0 +1,287 @@
+{
+  "checkpoint_selection": "best validation watch NDCG@10 before test",
+  "config": {
+    "dimensions": 32,
+    "layers": 2,
+    "seed": 42,
+    "batch_size": 65536,
+    "eval_batch_size": 128,
+    "learning_rate": 0.005,
+    "regularization": 0.0001,
+    "epochs": 18,
+    "patience": 4,
+    "threads": 4,
+    "device": "cpu",
+    "torch": "2.14.0+cpu",
+    "numpy": "2.4.6",
+    "optimizer": "fused Adam",
+    "init": "normal 0, 0.1",
+    "positive_sampling": "all training edges once per epoch"
+  },
+  "watch_weighting": {
+    "formula": "(0.2 + 0.8 * clipped watched_pct / 100) / mean training weight",
+    "missing_percentage": "treated as 0 using evaluate.load_data",
+    "raw_weight_mean": 0.6238822146698411,
+    "fraction_at_least_50_percent": 0.5053698341196201,
+    "scope": "positive BPR term only; unchanged binary graph and regularization"
+  },
+  "weighted_epoch": 9,
+  "control_epoch": 10,
+  "validation": {
+    "control": {
+      "all": {
+        "watch": {
+          "users": 3000,
+          "recall_at_10": 0.10797553362322888,
+          "ndcg_at_10": 0.08472771895182857
+        },
+        "deep": {
+          "users": 1828,
+          "recall_at_10": 0.12698640128188157,
+          "ndcg_at_10": 0.09392967034270805
+        }
+      },
+      "3-5": {
+        "watch": {
+          "users": 953,
+          "recall_at_10": 0.14412639360173463,
+          "ndcg_at_10": 0.10794798849069273
+        },
+        "deep": {
+          "users": 515,
+          "recall_at_10": 0.16747149021420862,
+          "ndcg_at_10": 0.11983935360985232
+        }
+      },
+      "6-10": {
+        "watch": {
+          "users": 795,
+          "recall_at_10": 0.11357566437755125,
+          "ndcg_at_10": 0.09170675654173342
+        },
+        "deep": {
+          "users": 477,
+          "recall_at_10": 0.14828316091834667,
+          "ndcg_at_10": 0.11376579384517649
+        }
+      },
+      "11+": {
+        "watch": {
+          "users": 1252,
+          "recall_at_10": 0.07690215222610294,
+          "ndcg_at_10": 0.06262128783800096
+        },
+        "deep": {
+          "users": 836,
+          "recall_at_10": 0.08989504345085027,
+          "ndcg_at_10": 0.0666505820732621
+        }
+      }
+    },
+    "weighted": {
+      "all": {
+        "watch": {
+          "users": 3000,
+          "recall_at_10": 0.10724691214988416,
+          "ndcg_at_10": 0.08518973808270267
+        },
+        "deep": {
+          "users": 1828,
+          "recall_at_10": 0.1306270294815335,
+          "ndcg_at_10": 0.09606886766902817
+        }
+      },
+      "3-5": {
+        "watch": {
+          "users": 953,
+          "recall_at_10": 0.14310969037683435,
+          "ndcg_at_10": 0.10802279442079268
+        },
+        "deep": {
+          "users": 515,
+          "recall_at_10": 0.17439667128987518,
+          "ndcg_at_10": 0.11911780154948555
+        }
+      },
+      "6-10": {
+        "watch": {
+          "users": 795,
+          "recall_at_10": 0.11415750263565562,
+          "ndcg_at_10": 0.09290426211841858
+        },
+        "deep": {
+          "users": 477,
+          "recall_at_10": 0.1456768046042238,
+          "ndcg_at_10": 0.11793365212468672
+        }
+      },
+      "11+": {
+        "watch": {
+          "users": 1252,
+          "recall_at_10": 0.07556069243225523,
+          "ndcg_at_10": 0.06291102458542276
+        },
+        "deep": {
+          "users": 836,
+          "recall_at_10": 0.09507666074371154,
+          "ndcg_at_10": 0.06939458162383115
+        }
+      }
+    }
+  },
+  "test": {
+    "control": {
+      "all": {
+        "watch": {
+          "users": 3000,
+          "recall_at_10": 0.109718446240674,
+          "ndcg_at_10": 0.08390438878259517
+        },
+        "deep": {
+          "users": 1764,
+          "recall_at_10": 0.12802900682474927,
+          "ndcg_at_10": 0.0943597875892637
+        }
+      },
+      "3-5": {
+        "watch": {
+          "users": 914,
+          "recall_at_10": 0.15711546329852213,
+          "ndcg_at_10": 0.11475819064153454
+        },
+        "deep": {
+          "users": 485,
+          "recall_at_10": 0.1674079528718704,
+          "ndcg_at_10": 0.11643554283336545
+        }
+      },
+      "6-10": {
+        "watch": {
+          "users": 767,
+          "recall_at_10": 0.1052011614104183,
+          "ndcg_at_10": 0.07895940910509078
+        },
+        "deep": {
+          "users": 425,
+          "recall_at_10": 0.12845938375350144,
+          "ndcg_at_10": 0.08982195526249295
+        }
+      },
+      "11+": {
+        "watch": {
+          "users": 1319,
+          "recall_at_10": 0.07950152726715878,
+          "ndcg_at_10": 0.06539978265187142
+        },
+        "deep": {
+          "users": 854,
+          "recall_at_10": 0.10545090491892556,
+          "ndcg_at_10": 0.08408090871981205
+        }
+      }
+    },
+    "weighted": {
+      "all": {
+        "watch": {
+          "users": 3000,
+          "recall_at_10": 0.10583312758464614,
+          "ndcg_at_10": 0.08293333414270579
+        },
+        "deep": {
+          "users": 1764,
+          "recall_at_10": 0.12400968745679046,
+          "ndcg_at_10": 0.09277091005890431
+        }
+      },
+      "3-5": {
+        "watch": {
+          "users": 914,
+          "recall_at_10": 0.15519823695569407,
+          "ndcg_at_10": 0.11340598852479358
+        },
+        "deep": {
+          "users": 485,
+          "recall_at_10": 0.16139420716740305,
+          "ndcg_at_10": 0.11557943940685758
+        }
+      },
+      "6-10": {
+        "watch": {
+          "users": 767,
+          "recall_at_10": 0.09896965750942281,
+          "ndcg_at_10": 0.07703440782898699
+        },
+        "deep": {
+          "users": 425,
+          "recall_at_10": 0.12356115779645192,
+          "ndcg_at_10": 0.0884843157458394
+        }
+      },
+      "11+": {
+        "watch": {
+          "users": 1319,
+          "recall_at_10": 0.07561672999750337,
+          "ndcg_at_10": 0.06524756490646169
+        },
+        "deep": {
+          "users": 854,
+          "recall_at_10": 0.10300164652704427,
+          "ndcg_at_10": 0.08195084665058508
+        }
+      }
+    },
+    "itemknn": {
+      "all": {
+        "watch": {
+          "users": 3000,
+          "recall_at_10": 0.11837241905002313,
+          "ndcg_at_10": 0.08673330643014904
+        },
+        "deep": {
+          "users": 1764,
+          "recall_at_10": 0.14102514364507093,
+          "ndcg_at_10": 0.1002104321276139
+        }
+      },
+      "3-5": {
+        "watch": {
+          "users": 914,
+          "recall_at_10": 0.16042422298036718,
+          "ndcg_at_10": 0.10661010635346509
+        },
+        "deep": {
+          "users": 485,
+          "recall_at_10": 0.17582719685812467,
+          "ndcg_at_10": 0.11330032662133849
+        }
+      },
+      "6-10": {
+        "watch": {
+          "users": 767,
+          "recall_at_10": 0.112872687937877,
+          "ndcg_at_10": 0.08314438870298484
+        },
+        "deep": {
+          "users": 425,
+          "recall_at_10": 0.13984500466853408,
+          "ndcg_at_10": 0.09805846594913795
+        }
+      },
+      "11+": {
+        "watch": {
+          "users": 1319,
+          "recall_at_10": 0.09243075488829615,
+          "ndcg_at_10": 0.07504665348611855
+        },
+        "deep": {
+          "users": 854,
+          "recall_at_10": 0.12184781724776073,
+          "ndcg_at_10": 0.09384741900863952
+        }
+      }
+    }
+  },
+  "trial_sha256": "d3d4ae48dac8b816e75ba43ee48c7c1616e2a3b084f3ed67d31f0cfa4ac3d790",
+  "weighted_checkpoint_sha256": "412edf63e2984ab3c5bd63b77fe1465d6879e3887332e1d33e43d9d20c804080",
+  "control_test_sha256": "5a9a908365573ad16ffeb074c8bc92e823fa3a3dcd0ead403a5ca9fda86b7573"
+}

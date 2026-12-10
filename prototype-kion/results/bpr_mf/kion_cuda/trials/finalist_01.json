@@ -1,0 +1,605 @@
+{
+  "status": "complete",
+  "config": {
+    "dimensions": 64,
+    "regularization": 0.0001,
+    "batch_size": 32768,
+    "seed": 42,
+    "learning_rate": 0.005
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.22000-SP0",
+    "python": "3.13.12",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "device": "cuda",
+    "threads": 3,
+    "optimizer": "fused Adam",
+    "initialization": "normal(mean=0, std=0.1)",
+    "negative_sampling": "uniform train complement",
+    "positive_sampling": "each train edge once per epoch, shuffled",
+    "cuda": {
+      "runtime_version": "12.8",
+      "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "total_memory_bytes": 4294443008
+    }
+  },
+  "epoch_limit": 12,
+  "eval_batch_size": 128,
+  "history": [
+    {
+      "epoch": 1,
+      "steps": 102,
+      "triples_seen": 3341444,
+      "mean_loss": 0.6831736518702692,
+      "train_seconds": 1.2707519000014145,
+      "validation": {
+        "watch": {
+          "all": {
+            "users": 3000,
+            "recall_at_10": 0.059530672849395755,
+            "ndcg_at_10": 0.04320463223671263,
+            "hits_outside_train_top100": 24
+          },
+          "3-5": {
+            "users": 953,
+            "recall_at_10": 0.07137652192741385,
+            "ndcg_at_10": 0.04396896275138401,
+            "hits_outside_train_top100": 10
+          },
+          "6-10": {
+            "users": 795,
+            "recall_at_10": 0.0646237794351002,
+            "ndcg_at_10": 0.05323354804253393,
+            "hits_outside_train_top100": 4
+          },
+          "11+": {
+            "users": 1252,
+            "recall_at_10": 0.047279783147330105,
+            "ndcg_at_10": 0.03625463619349397,
+            "hits_outside_train_top100": 10
+          }
+        },
+        "seconds": 0.6165720999997575
+      },
+      "memory": {
+        "cuda": {
+          "allocated_bytes": 513933312,
+          "reserved_bytes": 1243611136,
+          "peak_allocated_bytes": 707336192,
+          "peak_reserved_bytes": 1243611136
+        }
+      }
+    },
+    {
+      "epoch": 2,
+      "steps": 204,
+      "triples_seen": 6682888,
+      "mean_loss": 0.3316892337564239,
+      "train_seconds": 1.402421000000686,
+      "validation": {
+        "watch": {
+          "all": {
+            "users": 3000,
+            "recall_at_10": 0.09982459378603463,
+            "ndcg_at_10": 0.07981143088449953,
+            "hits_outside_train_top100": 4
+          },
+          "3-5": {
+            "users": 953,
+            "recall_at_10": 0.14178252273277273,
+            "ndcg_at_10": 0.10785591047746199,
+            "hits_outside_train_top100": 0
+          },
+          "6-10": {
+            "users": 795,
+            "recall_at_10": 0.10721698223436064,
+            "ndcg_at_10": 0.08793075623384657,
+            "hits_outside_train_top100": 0
+          },
+          "11+": {
+            "users": 1252,
+            "recall_at_10": 0.06319292038135388,
+            "ndcg_at_10": 0.053308832877451216,
+            "hits_outside_train_top100": 4
+          }
+        },
+        "seconds": 0.6824999000000389
+      },
+      "memory": {
+        "cuda": {
+          "allocated_bytes": 513933312,
+          "reserved_bytes": 1243611136,
+          "peak_allocated_bytes": 707336192,
+          "peak_reserved_bytes": 1243611136
+        }
+      }
+    },
+    {
+      "epoch": 3,
+      "steps": 306,
+      "triples_seen": 10024332,
+      "mean_loss": 0.13667137620741213,
+      "train_seconds": 1.293941599999016,
+      "validation": {
+        "watch": {
+          "all": {
+            "users": 3000,
+            "recall_at_10": 0.10133125631912138,
+            "ndcg_at_10": 0.08006067322762954,
+            "hits_outside_train_top100": 11
+          },
+          "3-5": {
+            "users": 953,
+            "recall_at_10": 0.14637324330985216,
+            "ndcg_at_10": 0.1096788163401622,
+            "hits_outside_train_top100": 2
+          },
+          "6-10": {
+            "users": 795,
+            "recall_at_10": 0.10437764367009655,
+            "ndcg_at_10": 0.08658896133783442,
+            "hits_outside_train_top100": 2
+          },
+          "11+": {
+            "users": 1252,
+            "recall_at_10": 0.06511169438126867,
+            "ndcg_at_10": 0.0533705139354117,
+            "hits_outside_train_top100": 7
+          }
+        },
+        "seconds": 0.6230968999989273
+      },
+      "memory": {
+        "cuda": {
+          "allocated_bytes": 513933312,
+          "reserved_bytes": 1243611136,
+          "peak_allocated_bytes": 707336192,
+          "peak_reserved_bytes": 1243611136
+        }
+      }
+    },
+    {
+      "epoch": 4,
+      "steps": 408,
+      "triples_seen": 13365776,
+      "mean_loss": 0.10573285269781567,
+      "train_seconds": 1.358877399999983,
+      "validation": {
+        "watch": {
+          "all": {
+            "users": 3000,
+            "recall_at_10": 0.10404383059125447,
+            "ndcg_at_10": 0.0811029271995863,
+            "hits_outside_train_top100": 18
+          },
+          "3-5": {
+            "users": 953,
+            "recall_at_10": 0.1518172425891085,
+            "ndcg_at_10": 0.1120273401346056,
+            "hits_outside_train_top100": 3
+          },
+          "6-10": {
+            "users": 795,
+            "recall_at_10": 0.10831487345638295,
+            "ndcg_at_10": 0.08631036983042066,
+            "hits_outside_train_top100": 2
+          },
+          "11+": {
+            "users": 1252,
+            "recall_at_10": 0.06496752011862517,
+            "ndcg_at_10": 0.05425717446908555,
+            "hits_outside_train_top100": 13
+          }
+        },
+        "seconds": 0.8030237000002671
+      },
+      "memory": {
+        "cuda": {
+          "allocated_bytes": 513933312,
+          "reserved_bytes": 1243611136,
+          "peak_allocated_bytes": 707336192,
+          "peak_reserved_bytes": 1243611136
+        }
+      }
+    },
+    {
+      "epoch": 5,
+      "steps": 510,
+      "triples_seen": 16707220,
+      "mean_loss": 0.08866236984668904,
+      "train_seconds": 1.740791199999876,
+      "validation": {
+        "watch": {
+          "all": {
+            "users": 3000,
+            "recall_at_10": 0.1077950509691052,
+            "ndcg_at_10": 0.0824146852814369,
+            "hits_outside_train_top100": 37
+          },
+          "3-5": {
+            "users": 953,
+            "recall_at_10": 0.15293772639584624,
+            "ndcg_at_10": 0.1122312274272253,
+            "hits_outside_train_top100": 6
+          },
+          "6-10": {
+            "users": 795,
+            "recall_at_10": 0.11355965313512491,
+            "ndcg_at_10": 0.08783656077203486,
+            "hits_outside_train_top100": 7
+          },
+          "11+": {
+            "users": 1252,
+            "recall_at_10": 0.06977282380962475,
+            "ndcg_at_10": 0.05627606253386339,
+            "hits_outside_train_top100": 24
+          }
+        },
+        "seconds": 0.6942772000002151
+      },
+      "memory": {
+        "cuda": {
+          "allocated_bytes": 513933312,
+          "reserved_bytes": 1243611136,
+          "peak_allocated_bytes": 707336192,
+          "peak_reserved_bytes": 1243611136
+        }
+      }
+    },
+    {
+      "epoch": 6,
+      "steps": 612,
+      "triples_seen": 20048664,
+      "mean_loss": 0.07542607795462082,
+      "train_seconds": 1.6472438999990118,
+      "validation": {
+        "watch": {
+          "all": {
+            "users": 3000,
+            "recall_at_10": 0.10949088644933963,
+            "ndcg_at_10": 0.08431444820166868,
+            "hits_outside_train_top100": 48
+          },
+          "3-5": {
+            "users": 953,
+            "recall_at_10": 0.1559686729472545,
+            "ndcg_at_10": 0.11545069777364152,
+            "hits_outside_train_top100": 11
+          },
+          "6-10": {
+            "users": 795,
+            "recall_at_10": 0.11242154246871237,
+            "ndcg_at_10": 0.08754784217585258,
+            "hits_outside_train_top100": 11
+          },
+          "11+": {
+            "users": 1252,
+            "recall_at_10": 0.07225190716186862,
+            "ndcg_at_10": 0.0585609385758168,
+            "hits_outside_train_top100": 26
+          }
+        },
+        "seconds": 0.9122079000007943
+      },
+      "memory": {
+        "cuda": {
+          "allocated_bytes": 513933312,
+          "reserved_bytes": 1243611136,
+          "peak_allocated_bytes": 707336192,
+          "peak_reserved_bytes": 1243611136
+        }
+      }
+    },
+    {
+      "epoch": 7,
+      "steps": 714,
+      "triples_seen": 23390108,
+      "mean_loss": 0.06520668440799846,
+      "train_seconds": 1.9830579999998008,
+      "validation": {
+        "watch": {
+          "all": {
+            "users": 3000,
+            "recall_at_10": 0.110737402543993,
+            "ndcg_at_10": 0.08546876863528445,
+            "hits_outside_train_top100": 62
+          },
+          "3-5": {
+            "users": 953,
+            "recall_at_10": 0.154082815421313,
+            "ndcg_at_10": 0.11446513188253081,
+            "hits_outside_train_top100": 14
+          },
+          "6-10": {
+            "users": 795,
+            "recall_at_10": 0.11557547623585367,
+            "ndcg_at_10": 0.08902439791030804,
+            "hits_outside_train_top100": 12
+          },
+          "11+": {
+            "users": 1252,
+            "recall_at_10": 0.07467155026195241,
+            "ndcg_at_10": 0.06113948792580372,
+            "hits_outside_train_top100": 36
+          }
+        },
+        "seconds": 0.7445445000012114
+      },
+      "memory": {
+        "cuda": {
+          "allocated_bytes": 513933312,
+          "reserved_bytes": 1243611136,
+          "peak_allocated_bytes": 707336192,
+          "peak_reserved_bytes": 1243611136
+        }
+      }
+    },
+    {
+      "epoch": 8,
+      "steps": 816,
+      "triples_seen": 26731552,
+      "mean_loss": 0.05742049694682898,
+      "train_seconds": 2.721017700001539,
+      "validation": {
+        "watch": {
+          "all": {
+            "users": 3000,
+            "recall_at_10": 0.1128423815021312,
+            "ndcg_at_10": 0.0867037218089423,
+            "hits_outside_train_top100": 80
+          },
+          "3-5": {
+            "users": 953,
+            "recall_at_10": 0.1570921093802397,
+            "ndcg_at_10": 0.11550901806254013,
+            "hits_outside_train_top100": 20
+          },
+          "6-10": {
+            "users": 795,
+            "recall_at_10": 0.11829061050759174,
+            "ndcg_at_10": 0.09037044439392704,
+            "hits_outside_train_top100": 14
+          },
+          "11+": {
+            "users": 1252,
+            "recall_at_10": 0.07570074194368208,
+            "ndcg_at_10": 0.062449335399404,
+            "hits_outside_train_top100": 46
+          }
+        },
+        "seconds": 0.8778605999996216
+      },
+      "memory": {
+        "cuda": {
+          "allocated_bytes": 513933312,
+          "reserved_bytes": 1243611136,
+          "peak_allocated_bytes": 707336192,
+          "peak_reserved_bytes": 1243611136
+        }
+      }
+    },
+    {
+      "epoch": 9,
+      "steps": 918,
+      "triples_seen": 30072996,
+      "mean_loss": 0.050990146400777626,
+      "train_seconds": 1.870515599999635,
+      "validation": {
+        "watch": {
+          "all": {
+            "users": 3000,
+            "recall_at_10": 0.11435715081606455,
+            "ndcg_at_10": 0.08602323645775091,
+            "hits_outside_train_top100": 92
+          },
+          "3-5": {
+            "users": 953,
+            "recall_at_10": 0.15673575767551448,
+            "ndcg_at_10": 0.11372585968485256,
+            "hits_outside_train_top100": 24
+          },
+          "6-10": {
+            "users": 795,
+            "recall_at_10": 0.12100406581538665,
+            "ndcg_at_10": 0.09104549886451614,
+            "hits_outside_train_top100": 14
+          },
+          "11+": {
+            "users": 1252,
+            "recall_at_10": 0.07787862864232936,
+            "ndcg_at_10": 0.06174743889480645,
+            "hits_outside_train_top100": 54
+          }
+        },
+        "seconds": 0.7444964999995136
+      },
+      "memory": {
+        "cuda": {
+          "allocated_bytes": 513933312,
+          "reserved_bytes": 1243611136,
+          "peak_allocated_bytes": 707336192,
+          "peak_reserved_bytes": 1243611136
+        }
+      }
+    },
+    {
+      "epoch": 10,
+      "steps": 1020,
+      "triples_seen": 33414440,
+      "mean_loss": 0.046413602360237075,
+      "train_seconds": 1.4159712999990006,
+      "validation": {
+        "watch": {
+          "all": {
+            "users": 3000,
+            "recall_at_10": 0.1123382024985868,
+            "ndcg_at_10": 0.08469080567134665,
+            "hits_outside_train_top100": 102
+          },
+          "3-5": {
+            "users": 953,
+            "recall_at_10": 0.15076255692267052,
+            "ndcg_at_10": 0.11110155671339705,
+            "hits_outside_train_top100": 22
+          },
+          "6-10": {
+            "users": 795,
+            "recall_at_10": 0.11728412572752202,
+            "ndcg_at_10": 0.0880110804671182,
+            "hits_outside_train_top100": 20
+          },
+          "11+": {
+            "users": 1252,
+            "recall_at_10": 0.0799496891334472,
+            "ndcg_at_10": 0.06247909304697557,
+            "hits_outside_train_top100": 60
+          }
+        },
+        "seconds": 0.7425184000003355
+      },
+      "memory": {
+        "cuda": {
+          "allocated_bytes": 513933312,
+          "reserved_bytes": 1243611136,
+          "peak_allocated_bytes": 707336192,
+          "peak_reserved_bytes": 1243611136
+        }
+      }
+    },
+    {
+      "epoch": 11,
+      "steps": 1122,
+      "triples_seen": 36755884,
+      "mean_loss": 0.04238299557017864,
+      "train_seconds": 1.5117862000006426,
+      "validation": {
+        "watch": {
+          "all": {
+            "users": 3000,
+            "recall_at_10": 0.11573450428403328,
+            "ndcg_at_10": 0.08526624187811366,
+            "hits_outside_train_top100": 102
+          },
+          "3-5": {
+            "users": 953,
+            "recall_at_10": 0.15578679117040947,
+            "ndcg_at_10": 0.11180036544116166,
+            "hits_outside_train_top100": 25
+          },
+          "6-10": {
+            "users": 795,
+            "recall_at_10": 0.1185089892637063,
+            "ndcg_at_10": 0.08552176867217712,
+            "hits_outside_train_top100": 17
+          },
+          "11+": {
+            "users": 1252,
+            "recall_at_10": 0.08348566645531445,
+            "ndcg_at_10": 0.06490668632151188,
+            "hits_outside_train_top100": 60
+          }
+        },
+        "seconds": 0.8132102999989002
+      },
+      "memory": {
+        "cuda": {
+          "allocated_bytes": 513933312,
+          "reserved_bytes": 1243611136,
+          "peak_allocated_bytes": 707336192,
+          "peak_reserved_bytes": 1243611136
+        }
+      }
+    },
+    {
+      "epoch": 12,
+      "steps": 1224,
+      "triples_seen": 40097328,
+      "mean_loss": 0.03954388338544653,
+      "train_seconds": 2.8278040000004694,
+      "validation": {
+        "watch": {
+          "all": {
+            "users": 3000,
+            "recall_at_10": 0.11455767000991965,
+            "ndcg_at_10": 0.08298986648196341,
+            "hits_outside_train_top100": 110
+          },
+          "3-5": {
+            "users": 953,
+            "recall_at_10": 0.1552104990935927,
+            "ndcg_at_10": 0.10981356248181881,
+            "hits_outside_train_top100": 24
+          },
+          "6-10": {
+            "users": 795,
+            "recall_at_10": 0.11741528911340236,
+            "ndcg_at_10": 0.08500648414551262,
+            "hits_outside_train_top100": 24
+          },
+          "11+": {
+            "users": 1252,
+            "recall_at_10": 0.08179892136454522,
+            "ndcg_at_10": 0.06129162899763106,
+            "hits_outside_train_top100": 62
+          }
+        },
+        "seconds": 0.9206771000008303
+      },
+      "memory": {
+        "cuda": {
+          "allocated_bytes": 513933312,
+          "reserved_bytes": 1243611136,
+          "peak_allocated_bytes": 707336192,
+          "peak_reserved_bytes": 1243611136
+        }
+      }
+    }
+  ],
+  "best": {
+    "epoch": 8,
+    "steps": 816,
+    "triples_seen": 26731552,
+    "mean_loss": 0.05742049694682898,
+    "train_seconds": 2.721017700001539,
+    "validation": {
+      "watch": {
+        "all": {
+          "users": 3000,
+          "recall_at_10": 0.1128423815021312,
+          "ndcg_at_10": 0.0867037218089423,
+          "hits_outside_train_top100": 80
+        },
+        "3-5": {
+          "users": 953,
+          "recall_at_10": 0.1570921093802397,
+          "ndcg_at_10": 0.11550901806254013,
+          "hits_outside_train_top100": 20
+        },
+        "6-10": {
+          "users": 795,
+          "recall_at_10": 0.11829061050759174,
+          "ndcg_at_10": 0.09037044439392704,
+          "hits_outside_train_top100": 14
+        },
+        "11+": {
+          "users": 1252,
+          "recall_at_10": 0.07570074194368208,
+          "ndcg_at_10": 0.062449335399404,
+          "hits_outside_train_top100": 46
+        }
+      },
+      "seconds": 0.8778605999996216
+    },
+    "memory": {
+      "cuda": {
+        "allocated_bytes": 513933312,
+        "reserved_bytes": 1243611136,
+        "peak_allocated_bytes": 707336192,
+        "peak_reserved_bytes": 1243611136
+      }
+    }
+  },
+  "elapsed_seconds": 30.801208200000474
+}

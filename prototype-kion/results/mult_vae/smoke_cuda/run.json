@@ -1,0 +1,31 @@
+{
+  "dataset_sha256": "synthetic-toy",
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "torch": "2.11.0+cu128",
+    "os": "Windows-11-10.0.22000-SP0",
+    "device": "cuda",
+    "cpu": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "cuda_runtime": "12.8",
+    "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+    "threads": 3,
+    "argv": [
+      "prototype-kion/mult_vae.py",
+      "smoke",
+      "--out",
+      "prototype-kion/results/mult_vae/smoke_cuda",
+      "--device",
+      "cuda",
+      "--threads",
+      "3",
+      "--hidden",
+      "200",
+      "--latent",
+      "64",
+      "--batch-size",
+      "512"
+    ]
+  }
+}

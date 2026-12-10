@@ -1,0 +1,1502 @@
+{
+  "dataset": "Kion data_en.zip; full films-only training split",
+  "dataset_sha256": "fddc5b2215bfff49bcfa21e464441f1fc6dc30f8f4afe41d3f23bf3fc45f3542",
+  "dates": {
+    "train_end": "2021-08-04",
+    "validation_end": "2021-08-14",
+    "test_start": "2021-08-15"
+  },
+  "protocol": {
+    "cohort_seed": 42,
+    "max_users_each_split": 3000,
+    "user_min_train_interactions": 3,
+    "candidate_items": 11531,
+    "train_seen_items_excluded": true,
+    "positive_deep_watched_pct_gte": 50,
+    "user_sampling": "sort eligible warm-future user IDs; NumPy default_rng(42) without replacement per split; sort sampled IDs",
+    "ranking": "full training film catalog, no sampled negatives",
+    "selection": "maximum validation watch NDCG@10, earliest epoch on ties"
+  },
+  "counts": {
+    "train_users": 645560,
+    "train_items": 11531,
+    "train_interactions": 3341444,
+    "validation_interactions": 420872,
+    "test_interactions": 374818,
+    "validation_sampled_users": 3000,
+    "validation_sampled_future_interactions": 10431,
+    "test_sampled_users": 3000,
+    "test_sampled_future_interactions": 9001
+  },
+  "config": {
+    "device": "cpu",
+    "dimensions": 16,
+    "layers": 2,
+    "batch_size": 65536,
+    "eval_batch_size": 128,
+    "learning_rate": 0.005,
+    "regularization": 0.0001,
+    "epochs": 18,
+    "patience": 4,
+    "threads": 4,
+    "seed": 42,
+    "resolved_device": "cpu",
+    "device_name": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "framework": {
+      "python": "3.11.16",
+      "torch": "2.14.0+cpu",
+      "numpy": "2.4.6",
+      "pandas": "3.0.6",
+      "cuda": null
+    },
+    "initializer": "normal(mean=0, std=0.1)",
+    "graph": "binary symmetric degree-normalized adjacency; mean of layers including layer zero",
+    "optimizer": "Adam, fused",
+    "loss": "BPR plus half squared L2 of the sampled layer-zero embeddings per triple",
+    "training_sampling": "all training edges shuffled each epoch; one uniform train-unseen film per edge",
+    "optimizer_steps_per_epoch": 51,
+    "completed_epochs": 18
+  },
+  "timings": {
+    "load_and_prepare_seconds": 5.0070153000051505,
+    "fit_with_validation_seconds": 602.9931159999978
+  },
+  "selected_epoch": 16,
+  "validation_history": [
+    {
+      "epoch": 1,
+      "mean_regularized_bpr": 0.43336986195189864,
+      "train_seconds": 22.989755200003856,
+      "validation_propagation_seconds": 0.07784209999954328,
+      "validation": {
+        "elapsed_seconds": 0.1612537999972119,
+        "watch": {
+          "users": 3000,
+          "recall_at_10": 0.09147884054317613,
+          "ndcg_at_10": 0.07173921026290495
+        },
+        "deep": {
+          "users": 1828,
+          "recall_at_10": 0.10786663173568238,
+          "ndcg_at_10": 0.07833446361319009
+        },
+        "examples": [
+          {
+            "user_id": 647,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              6809,
+              4740,
+              142,
+              8636,
+              11237,
+              1844,
+              7571,
+              14741
+            ]
+          },
+          {
+            "user_id": 1003,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              6809,
+              4740,
+              142,
+              8636,
+              11237,
+              14431,
+              4495,
+              4457
+            ]
+          },
+          {
+            "user_id": 1243,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              6809,
+              4740,
+              8636,
+              11237,
+              1844,
+              7571,
+              14741,
+              14431
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "epoch": 2,
+      "mean_regularized_bpr": 0.18457729278120477,
+      "train_seconds": 41.145157999999356,
+      "validation_propagation_seconds": 0.14935500000137836,
+      "validation": {
+        "elapsed_seconds": 0.2972836999979336,
+        "watch": {
+          "users": 3000,
+          "recall_at_10": 0.09240488671922233,
+          "ndcg_at_10": 0.07254459627198681
+        },
+        "deep": {
+          "users": 1828,
+          "recall_at_10": 0.10814015471161235,
+          "ndcg_at_10": 0.07899688749071404
+        },
+        "examples": [
+          {
+            "user_id": 647,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              6809,
+              142,
+              8636,
+              4740,
+              11237,
+              1844,
+              7571,
+              14741
+            ]
+          },
+          {
+            "user_id": 1003,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              6809,
+              142,
+              8636,
+              4740,
+              11237,
+              14431,
+              12995,
+              4495
+            ]
+          },
+          {
+            "user_id": 1243,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              6809,
+              8636,
+              4740,
+              11237,
+              1844,
+              7571,
+              14741,
+              14431
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "epoch": 3,
+      "mean_regularized_bpr": 0.17078692251014832,
+      "train_seconds": 45.985296999999264,
+      "validation_propagation_seconds": 0.21403570000256877,
+      "validation": {
+        "elapsed_seconds": 0.6257584999984829,
+        "watch": {
+          "users": 3000,
+          "recall_at_10": 0.09129933116366674,
+          "ndcg_at_10": 0.07226713337971256
+        },
+        "deep": {
+          "users": 1828,
+          "recall_at_10": 0.10797300178187738,
+          "ndcg_at_10": 0.07963484335753443
+        },
+        "examples": [
+          {
+            "user_id": 647,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              142,
+              6809,
+              8636,
+              11237,
+              1844,
+              7571,
+              4740,
+              14741
+            ]
+          },
+          {
+            "user_id": 1003,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              142,
+              6809,
+              8636,
+              11237,
+              4740,
+              14431,
+              12995,
+              4457
+            ]
+          },
+          {
+            "user_id": 1243,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              6809,
+              8636,
+              11237,
+              7571,
+              1844,
+              4740,
+              14741,
+              14431
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "epoch": 4,
+      "mean_regularized_bpr": 0.1636620462590425,
+      "train_seconds": 59.334327600001416,
+      "validation_propagation_seconds": 0.22968399999808753,
+      "validation": {
+        "elapsed_seconds": 0.4243352999983472,
+        "watch": {
+          "users": 3000,
+          "recall_at_10": 0.09117955001888557,
+          "ndcg_at_10": 0.07207814313288537
+        },
+        "deep": {
+          "users": 1828,
+          "recall_at_10": 0.1081818010059939,
+          "ndcg_at_10": 0.08005147504044752
+        },
+        "examples": [
+          {
+            "user_id": 647,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              142,
+              6809,
+              8636,
+              11237,
+              7571,
+              1844,
+              14741,
+              14431
+            ]
+          },
+          {
+            "user_id": 1003,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              142,
+              6809,
+              8636,
+              11237,
+              14431,
+              12995,
+              4457,
+              4495
+            ]
+          },
+          {
+            "user_id": 1243,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              6809,
+              8636,
+              11237,
+              7571,
+              1844,
+              14741,
+              14431,
+              12995
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "epoch": 5,
+      "mean_regularized_bpr": 0.1592683619716506,
+      "train_seconds": 44.05117259999679,
+      "validation_propagation_seconds": 0.1550349000026472,
+      "validation": {
+        "elapsed_seconds": 0.30665549999685027,
+        "watch": {
+          "users": 3000,
+          "recall_at_10": 0.09130917964851519,
+          "ndcg_at_10": 0.07227457152613283
+        },
+        "deep": {
+          "users": 1828,
+          "recall_at_10": 0.10845532398192388,
+          "ndcg_at_10": 0.0803036560139021
+        },
+        "examples": [
+          {
+            "user_id": 647,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              142,
+              8636,
+              6809,
+              1844,
+              7571,
+              11237,
+              14741,
+              14431
+            ]
+          },
+          {
+            "user_id": 1003,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              142,
+              6809,
+              8636,
+              11237,
+              14431,
+              12995,
+              4495,
+              4457
+            ]
+          },
+          {
+            "user_id": 1243,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              8636,
+              6809,
+              11237,
+              7571,
+              1844,
+              14741,
+              14431,
+              12995
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "epoch": 6,
+      "mean_regularized_bpr": 0.155156348572653,
+      "train_seconds": 34.62249090000114,
+      "validation_propagation_seconds": 0.10200169999734499,
+      "validation": {
+        "elapsed_seconds": 0.25404990000242833,
+        "watch": {
+          "users": 3000,
+          "recall_at_10": 0.09124477906371987,
+          "ndcg_at_10": 0.07264689768914223
+        },
+        "deep": {
+          "users": 1828,
+          "recall_at_10": 0.10782061040957353,
+          "ndcg_at_10": 0.0805479925071906
+        },
+        "examples": [
+          {
+            "user_id": 647,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              142,
+              8636,
+              11237,
+              7571,
+              1844,
+              6809,
+              14741,
+              14431
+            ]
+          },
+          {
+            "user_id": 1003,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              142,
+              8636,
+              6809,
+              11237,
+              14431,
+              4495,
+              12995,
+              4457
+            ]
+          },
+          {
+            "user_id": 1243,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              8636,
+              6809,
+              11237,
+              7571,
+              1844,
+              14741,
+              14431,
+              4495
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "epoch": 7,
+      "mean_regularized_bpr": 0.15130261609950668,
+      "train_seconds": 31.44083469999896,
+      "validation_propagation_seconds": 0.11826750000182074,
+      "validation": {
+        "elapsed_seconds": 0.22125809999852208,
+        "watch": {
+          "users": 3000,
+          "recall_at_10": 0.08918493067137151,
+          "ndcg_at_10": 0.07142056570668866
+        },
+        "deep": {
+          "users": 1828,
+          "recall_at_10": 0.10748366617219167,
+          "ndcg_at_10": 0.08031443315610444
+        },
+        "examples": [
+          {
+            "user_id": 647,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              142,
+              8636,
+              7571,
+              1844,
+              11237,
+              14741,
+              14431,
+              12995
+            ]
+          },
+          {
+            "user_id": 1003,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              142,
+              8636,
+              11237,
+              14431,
+              12995,
+              6809,
+              4495,
+              4457
+            ]
+          },
+          {
+            "user_id": 1243,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              8636,
+              11237,
+              7571,
+              1844,
+              14741,
+              14431,
+              12995,
+              6809
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "epoch": 8,
+      "mean_regularized_bpr": 0.14854788453734374,
+      "train_seconds": 35.8742127000005,
+      "validation_propagation_seconds": 0.10281849999591941,
+      "validation": {
+        "elapsed_seconds": 0.24415220000082627,
+        "watch": {
+          "users": 3000,
+          "recall_at_10": 0.08858419714563799,
+          "ndcg_at_10": 0.07377786450736791
+        },
+        "deep": {
+          "users": 1828,
+          "recall_at_10": 0.10772592937944393,
+          "ndcg_at_10": 0.08322504878788742
+        },
+        "examples": [
+          {
+            "user_id": 647,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              142,
+              8636,
+              1844,
+              7571,
+              11237,
+              14741,
+              14431,
+              12995
+            ]
+          },
+          {
+            "user_id": 1003,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              142,
+              8636,
+              11237,
+              14431,
+              12995,
+              4457,
+              4495,
+              4436
+            ]
+          },
+          {
+            "user_id": 1243,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              8636,
+              1844,
+              11237,
+              7571,
+              14741,
+              14431,
+              12995,
+              4457
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "epoch": 9,
+      "mean_regularized_bpr": 0.14322843095679594,
+      "train_seconds": 28.074066600005608,
+      "validation_propagation_seconds": 0.0998159000009764,
+      "validation": {
+        "elapsed_seconds": 0.16041009999753442,
+        "watch": {
+          "users": 3000,
+          "recall_at_10": 0.08945081507936117,
+          "ndcg_at_10": 0.07345310093258439
+        },
+        "deep": {
+          "users": 1828,
+          "recall_at_10": 0.10827297533130388,
+          "ndcg_at_10": 0.08273451150776447
+        },
+        "examples": [
+          {
+            "user_id": 647,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              142,
+              8636,
+              7571,
+              1844,
+              11237,
+              14741,
+              14431,
+              4457
+            ]
+          },
+          {
+            "user_id": 1003,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              142,
+              8636,
+              11237,
+              14431,
+              12995,
+              4457,
+              4495,
+              4436
+            ]
+          },
+          {
+            "user_id": 1243,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              8636,
+              1844,
+              7571,
+              14741,
+              11237,
+              14431,
+              12995,
+              4457
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "epoch": 10,
+      "mean_regularized_bpr": 0.13828807059163642,
+      "train_seconds": 27.017545099995914,
+      "validation_propagation_seconds": 0.08916920000046957,
+      "validation": {
+        "elapsed_seconds": 0.17593420000048354,
+        "watch": {
+          "users": 3000,
+          "recall_at_10": 0.09074301454656065,
+          "ndcg_at_10": 0.07595945410713488
+        },
+        "deep": {
+          "users": 1828,
+          "recall_at_10": 0.11111761428097566,
+          "ndcg_at_10": 0.0856913138676994
+        },
+        "examples": [
+          {
+            "user_id": 647,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              142,
+              7571,
+              8636,
+              1844,
+              14431,
+              14741,
+              11237,
+              4457
+            ]
+          },
+          {
+            "user_id": 1003,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              142,
+              8636,
+              14431,
+              11237,
+              12995,
+              4457,
+              4436,
+              4495
+            ]
+          },
+          {
+            "user_id": 1243,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              8636,
+              1844,
+              14741,
+              7571,
+              14431,
+              11237,
+              12995,
+              4457
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "epoch": 11,
+      "mean_regularized_bpr": 0.13115502047917008,
+      "train_seconds": 27.112997299998824,
+      "validation_propagation_seconds": 0.0941711999985273,
+      "validation": {
+        "elapsed_seconds": 0.15371289999893634,
+        "watch": {
+          "users": 3000,
+          "recall_at_10": 0.09259060713915324,
+          "ndcg_at_10": 0.0771206030236667
+        },
+        "deep": {
+          "users": 1828,
+          "recall_at_10": 0.11379115943263897,
+          "ndcg_at_10": 0.0874543493092385
+        },
+        "examples": [
+          {
+            "user_id": 647,
+            "recommended_item_ids": [
+              3734,
+              13865,
+              7571,
+              142,
+              8636,
+              14431,
+              1844,
+              14741,
+              13018,
+              11237
+            ]
+          },
+          {
+            "user_id": 1003,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              142,
+              8636,
+              14431,
+              12995,
+              4457,
+              4436,
+              11237,
+              849
+            ]
+          },
+          {
+            "user_id": 1243,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              8636,
+              1844,
+              14741,
+              14431,
+              12995,
+              7571,
+              4457,
+              6809
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "epoch": 12,
+      "mean_regularized_bpr": 0.12366769800720886,
+      "train_seconds": 27.56657979999727,
+      "validation_propagation_seconds": 0.09971339999901829,
+      "validation": {
+        "elapsed_seconds": 0.17186280000169063,
+        "watch": {
+          "users": 3000,
+          "recall_at_10": 0.09633687274002413,
+          "ndcg_at_10": 0.07866683240919771
+        },
+        "deep": {
+          "users": 1828,
+          "recall_at_10": 0.12049034099505904,
+          "ndcg_at_10": 0.08934672138589225
+        },
+        "examples": [
+          {
+            "user_id": 647,
+            "recommended_item_ids": [
+              3734,
+              7571,
+              13865,
+              142,
+              13018,
+              14431,
+              7626,
+              1844,
+              8636,
+              12173
+            ]
+          },
+          {
+            "user_id": 1003,
+            "recommended_item_ids": [
+              3734,
+              13865,
+              142,
+              8636,
+              14431,
+              12995,
+              4457,
+              4436,
+              849,
+              14703
+            ]
+          },
+          {
+            "user_id": 1243,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              1844,
+              8636,
+              14741,
+              6809,
+              14431,
+              12995,
+              4457,
+              4436
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "epoch": 13,
+      "mean_regularized_bpr": 0.1161265533703393,
+      "train_seconds": 32.25370010000188,
+      "validation_propagation_seconds": 0.09998579999955837,
+      "validation": {
+        "elapsed_seconds": 0.17102059999888297,
+        "watch": {
+          "users": 3000,
+          "recall_at_10": 0.1027221294423861,
+          "ndcg_at_10": 0.08084610414982657
+        },
+        "deep": {
+          "users": 1828,
+          "recall_at_10": 0.12820544828795497,
+          "ndcg_at_10": 0.09213537426211454
+        },
+        "examples": [
+          {
+            "user_id": 647,
+            "recommended_item_ids": [
+              3734,
+              7571,
+              13018,
+              7626,
+              13915,
+              4718,
+              14431,
+              7582,
+              13159,
+              10761
+            ]
+          },
+          {
+            "user_id": 1003,
+            "recommended_item_ids": [
+              3734,
+              13865,
+              142,
+              14431,
+              8636,
+              12995,
+              4457,
+              4436,
+              849,
+              12173
+            ]
+          },
+          {
+            "user_id": 1243,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              1844,
+              14431,
+              14741,
+              12995,
+              4457,
+              8636,
+              4436,
+              6809
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "epoch": 14,
+      "mean_regularized_bpr": 0.10891813352251302,
+      "train_seconds": 28.600088400002278,
+      "validation_propagation_seconds": 0.096246399996744,
+      "validation": {
+        "elapsed_seconds": 0.19406229999731295,
+        "watch": {
+          "users": 3000,
+          "recall_at_10": 0.10431426366265496,
+          "ndcg_at_10": 0.08100360375501002
+        },
+        "deep": {
+          "users": 1828,
+          "recall_at_10": 0.12943318255798453,
+          "ndcg_at_10": 0.09271357520919796
+        },
+        "examples": [
+          {
+            "user_id": 647,
+            "recommended_item_ids": [
+              7571,
+              3734,
+              13018,
+              13915,
+              4718,
+              7582,
+              7626,
+              13159,
+              10761,
+              4475
+            ]
+          },
+          {
+            "user_id": 1003,
+            "recommended_item_ids": [
+              3734,
+              13865,
+              142,
+              14431,
+              4436,
+              4457,
+              12995,
+              7626,
+              12173,
+              8636
+            ]
+          },
+          {
+            "user_id": 1243,
+            "recommended_item_ids": [
+              3734,
+              13865,
+              14431,
+              14741,
+              12995,
+              1844,
+              4457,
+              4436,
+              6809,
+              14703
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "epoch": 15,
+      "mean_regularized_bpr": 0.10247540995749144,
+      "train_seconds": 27.391940499997872,
+      "validation_propagation_seconds": 0.0936954999997397,
+      "validation": {
+        "elapsed_seconds": 0.15569089999917196,
+        "watch": {
+          "users": 3000,
+          "recall_at_10": 0.10708829156457754,
+          "ndcg_at_10": 0.08189058048661817
+        },
+        "deep": {
+          "users": 1828,
+          "recall_at_10": 0.13105201640466302,
+          "ndcg_at_10": 0.09328587737907429
+        },
+        "examples": [
+          {
+            "user_id": 647,
+            "recommended_item_ids": [
+              7571,
+              3734,
+              13018,
+              4718,
+              13915,
+              7582,
+              10761,
+              13159,
+              15266,
+              11749
+            ]
+          },
+          {
+            "user_id": 1003,
+            "recommended_item_ids": [
+              3734,
+              13865,
+              142,
+              14431,
+              4436,
+              12173,
+              4457,
+              7626,
+              12995,
+              849
+            ]
+          },
+          {
+            "user_id": 1243,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              14431,
+              12995,
+              14741,
+              4436,
+              4457,
+              1844,
+              6809,
+              14703
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "epoch": 16,
+      "mean_regularized_bpr": 0.09665677099481541,
+      "train_seconds": 26.816958600000362,
+      "validation_propagation_seconds": 0.10597880000568694,
+      "validation": {
+        "elapsed_seconds": 0.19727609999972628,
+        "watch": {
+          "users": 3000,
+          "recall_at_10": 0.10855009675285335,
+          "ndcg_at_10": 0.08332341113671485
+        },
+        "deep": {
+          "users": 1828,
+          "recall_at_10": 0.1351842004739368,
+          "ndcg_at_10": 0.09654928969853747
+        },
+        "examples": [
+          {
+            "user_id": 647,
+            "recommended_item_ids": [
+              7571,
+              13915,
+              4718,
+              13018,
+              7582,
+              13159,
+              10761,
+              11749,
+              13243,
+              15266
+            ]
+          },
+          {
+            "user_id": 1003,
+            "recommended_item_ids": [
+              3734,
+              142,
+              13865,
+              14431,
+              4436,
+              12173,
+              4740,
+              7626,
+              849,
+              16361
+            ]
+          },
+          {
+            "user_id": 1243,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              14431,
+              12995,
+              4436,
+              14741,
+              4457,
+              12173,
+              14703,
+              16361
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "epoch": 17,
+      "mean_regularized_bpr": 0.09202028374559024,
+      "train_seconds": 26.737671000002592,
+      "validation_propagation_seconds": 0.09170429999358021,
+      "validation": {
+        "elapsed_seconds": 0.164086299999326,
+        "watch": {
+          "users": 3000,
+          "recall_at_10": 0.11211329162543288,
+          "ndcg_at_10": 0.08290130880989412
+        },
+        "deep": {
+          "users": 1828,
+          "recall_at_10": 0.13587423648946517,
+          "ndcg_at_10": 0.09501873233385405
+        },
+        "examples": [
+          {
+            "user_id": 647,
+            "recommended_item_ids": [
+              7571,
+              13915,
+              4718,
+              7582,
+              13159,
+              11749,
+              13018,
+              10761,
+              15266,
+              13243
+            ]
+          },
+          {
+            "user_id": 1003,
+            "recommended_item_ids": [
+              3734,
+              13865,
+              142,
+              4740,
+              14431,
+              4436,
+              12173,
+              16361,
+              7626,
+              849
+            ]
+          },
+          {
+            "user_id": 1243,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              14431,
+              12995,
+              4740,
+              4436,
+              16361,
+              4457,
+              849,
+              14741
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "epoch": 18,
+      "mean_regularized_bpr": 0.0875189925373581,
+      "train_seconds": 27.352084499994817,
+      "validation_propagation_seconds": 0.10776950000581564,
+      "validation": {
+        "elapsed_seconds": 0.20046410000213655,
+        "watch": {
+          "users": 3000,
+          "recall_at_10": 0.11230315517319112,
+          "ndcg_at_10": 0.08175986588565147
+        },
+        "deep": {
+          "users": 1828,
+          "recall_at_10": 0.13688779107249457,
+          "ndcg_at_10": 0.09405680139707788
+        },
+        "examples": [
+          {
+            "user_id": 647,
+            "recommended_item_ids": [
+              7571,
+              13915,
+              4718,
+              7582,
+              13159,
+              11749,
+              10761,
+              13018,
+              15266,
+              13243
+            ]
+          },
+          {
+            "user_id": 1003,
+            "recommended_item_ids": [
+              4740,
+              13865,
+              142,
+              3734,
+              14431,
+              16361,
+              4436,
+              849,
+              12173,
+              7626
+            ]
+          },
+          {
+            "user_id": 1243,
+            "recommended_item_ids": [
+              13865,
+              4740,
+              3734,
+              16361,
+              14431,
+              849,
+              12995,
+              4436,
+              6809,
+              12173
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "validation": {
+    "popularity": {
+      "elapsed_seconds": 0.14755829999921843,
+      "watch": {
+        "users": 3000,
+        "recall_at_10": 0.09252369013802574,
+        "ndcg_at_10": 0.07237035197522682
+      },
+      "deep": {
+        "users": 1828,
+        "recall_at_10": 0.10861011691571022,
+        "ndcg_at_10": 0.0791641837878905
+      },
+      "examples": [
+        {
+          "user_id": 647,
+          "recommended_item_ids": [
+            13865,
+            3734,
+            142,
+            6809,
+            4740,
+            8636,
+            11237,
+            1844,
+            7571,
+            12995
+          ]
+        },
+        {
+          "user_id": 1003,
+          "recommended_item_ids": [
+            13865,
+            3734,
+            142,
+            6809,
+            4740,
+            8636,
+            11237,
+            12995,
+            14431,
+            4457
+          ]
+        },
+        {
+          "user_id": 1243,
+          "recommended_item_ids": [
+            13865,
+            3734,
+            6809,
+            4740,
+            8636,
+            11237,
+            1844,
+            7571,
+            12995,
+            14741
+          ]
+        }
+      ]
+    },
+    "lightgcn": {
+      "elapsed_seconds": 0.19727609999972628,
+      "watch": {
+        "users": 3000,
+        "recall_at_10": 0.10855009675285335,
+        "ndcg_at_10": 0.08332341113671485
+      },
+      "deep": {
+        "users": 1828,
+        "recall_at_10": 0.1351842004739368,
+        "ndcg_at_10": 0.09654928969853747
+      },
+      "examples": [
+        {
+          "user_id": 647,
+          "recommended_item_ids": [
+            7571,
+            13915,
+            4718,
+            13018,
+            7582,
+            13159,
+            10761,
+            11749,
+            13243,
+            15266
+          ]
+        },
+        {
+          "user_id": 1003,
+          "recommended_item_ids": [
+            3734,
+            142,
+            13865,
+            14431,
+            4436,
+            12173,
+            4740,
+            7626,
+            849,
+            16361
+          ]
+        },
+        {
+          "user_id": 1243,
+          "recommended_item_ids": [
+            13865,
+            3734,
+            14431,
+            12995,
+            4436,
+            14741,
+            4457,
+            12173,
+            14703,
+            16361
+          ]
+        }
+      ]
+    }
+  },
+  "test": {
+    "popularity": {
+      "elapsed_seconds": 0.2406148000009125,
+      "watch": {
+        "users": 3000,
+        "recall_at_10": 0.0932460411000709,
+        "ndcg_at_10": 0.07066708071960298
+      },
+      "deep": {
+        "users": 1764,
+        "recall_at_10": 0.10884330963647178,
+        "ndcg_at_10": 0.07966834102040339
+      },
+      "examples": [
+        {
+          "user_id": 515,
+          "recommended_item_ids": [
+            142,
+            6809,
+            4740,
+            8636,
+            11237,
+            1844,
+            7571,
+            12995,
+            14741,
+            14431
+          ]
+        },
+        {
+          "user_id": 897,
+          "recommended_item_ids": [
+            9728,
+            3734,
+            142,
+            6809,
+            4740,
+            8636,
+            11237,
+            1844,
+            7571,
+            12995
+          ]
+        },
+        {
+          "user_id": 1103,
+          "recommended_item_ids": [
+            13865,
+            9728,
+            3734,
+            142,
+            6809,
+            4740,
+            8636,
+            11237,
+            1844,
+            7571
+          ]
+        }
+      ]
+    },
+    "lightgcn": {
+      "elapsed_seconds": 0.17138059999706456,
+      "watch": {
+        "users": 3000,
+        "recall_at_10": 0.10723756820660553,
+        "ndcg_at_10": 0.08125574108286368
+      },
+      "deep": {
+        "users": 1764,
+        "recall_at_10": 0.1254911055410997,
+        "ndcg_at_10": 0.09249422487822369
+      },
+      "examples": [
+        {
+          "user_id": 515,
+          "recommended_item_ids": [
+            4495,
+            142,
+            8636,
+            3784,
+            12995,
+            7793,
+            7829,
+            6809,
+            1844,
+            7102
+          ]
+        },
+        {
+          "user_id": 897,
+          "recommended_item_ids": [
+            9728,
+            3734,
+            142,
+            7571,
+            8636,
+            1844,
+            4495,
+            4740,
+            12995,
+            14431
+          ]
+        },
+        {
+          "user_id": 1103,
+          "recommended_item_ids": [
+            7571,
+            16166,
+            3182,
+            16270,
+            5411,
+            7582,
+            13915,
+            4718,
+            10761,
+            13159
+          ]
+        }
+      ]
+    }
+  },
+  "artifact": "embeddings.npz",
+  "artifact_sha256": "59ef82136bad7146d9a3b311d185f284694e3077a28e7fb1a96f0783b61602a9",
+  "elapsed_seconds": 608.8991605000047
+}

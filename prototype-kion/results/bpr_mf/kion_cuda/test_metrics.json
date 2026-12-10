@@ -1,0 +1,69 @@
+{
+  "selection_sha256": "3d2c8afc88d41ca86502c5132faed825bc0483cd3251193363ec9516b7b1d93c",
+  "config": {
+    "dimensions": 64,
+    "regularization": 1e-05,
+    "batch_size": 32768,
+    "seed": 42,
+    "learning_rate": 0.005
+  },
+  "epoch": 8,
+  "steps": 816,
+  "test_cohort_sha256": "741bb773713cc1ef9ba277356e4aeea007026a826ccf0766bb89b3473171f0a4",
+  "test_top10_sha256": "f4dab11d67d138c05d2a9e12c9d6a9fc35b490568417d2b14cefa3fd39ec2769",
+  "environment": {
+    "platform": "Windows-11-10.0.22000-SP0",
+    "python": "3.13.12",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "device": "cuda",
+    "threads": 3,
+    "optimizer": "fused Adam",
+    "initialization": "normal(mean=0, std=0.1)",
+    "negative_sampling": "uniform train complement",
+    "positive_sampling": "each train edge once per epoch, shuffled",
+    "cuda": {
+      "runtime_version": "12.8",
+      "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "total_memory_bytes": 4294443008
+    }
+  },
+  "load_seconds": 3.7527892000016436,
+  "test_scoring_and_export_seconds": 1.0762605999989319,
+  "memory": {
+    "cuda": {
+      "allocated_bytes": 176735232,
+      "reserved_bytes": 192937984,
+      "peak_allocated_bytes": 182672896,
+      "peak_reserved_bytes": 192937984
+    }
+  },
+  "watch": {
+    "all": {
+      "users": 3000,
+      "recall_at_10": 0.10066557825604965,
+      "ndcg_at_10": 0.0768576804329135,
+      "hits_outside_train_top100": 43
+    },
+    "3-5": {
+      "users": 914,
+      "recall_at_10": 0.14571239907673164,
+      "ndcg_at_10": 0.10427537547823366,
+      "hits_outside_train_top100": 8
+    },
+    "6-10": {
+      "users": 767,
+      "recall_at_10": 0.09410608224167552,
+      "ndcg_at_10": 0.07292998832454407,
+      "hits_outside_train_top100": 4
+    },
+    "11+": {
+      "users": 1319,
+      "recall_at_10": 0.07326477402020551,
+      "ndcg_at_10": 0.06014256790501102,
+      "hits_outside_train_top100": 31
+    }
+  },
+  "seconds": 0.7128763000000617
+}

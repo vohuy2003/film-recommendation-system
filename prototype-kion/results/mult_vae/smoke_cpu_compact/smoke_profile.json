@@ -1,0 +1,55 @@
+{
+  "toy_checks": "passed",
+  "profile_is_synthetic": true,
+  "environment": {
+    "python": "3.11.16",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "torch": "2.14.0+cpu",
+    "os": "Windows-10-10.0.22000-SP0",
+    "device": "cpu",
+    "cpu": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "cuda_runtime": null,
+    "gpu": null,
+    "threads": 2,
+    "argv": [
+      "prototype-kion/mult_vae.py",
+      "smoke",
+      "--out",
+      "prototype-kion/results/mult_vae/smoke_cpu_compact",
+      "--device",
+      "cpu",
+      "--threads",
+      "2",
+      "--hidden",
+      "96",
+      "--latent",
+      "48",
+      "--batch-size",
+      "256"
+    ]
+  },
+  "profile_config": {
+    "hidden": 96,
+    "latent": 48,
+    "dropout": 0.5,
+    "batch_size": 256,
+    "eval_batch_size": 128,
+    "learning_rate": 0.001,
+    "beta_cap": 0.2,
+    "warmup_steps": 50,
+    "max_epochs": 1,
+    "patience": 1,
+    "seed": 42
+  },
+  "warmup_batches": 8,
+  "timed_batches": 48,
+  "timed_training_seconds": 4.189010499998403,
+  "train_seconds_per_step": 0.08727105208330006,
+  "evaluation_users": 3000,
+  "evaluation_seconds": 0.8389850000003207,
+  "estimated_full_epoch_fit_seconds": 220.09759335408276,
+  "memory": {
+    "process_peak_rss_mib": 412.765625
+  }
+}

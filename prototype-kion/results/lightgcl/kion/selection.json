@@ -1,0 +1,136 @@
+{
+  "trial": "trial_01",
+  "checkpoint": "trial_01/best.pt",
+  "config": {
+    "dimensions": 32,
+    "layers": 2,
+    "rank": 5,
+    "power_iterations": 2,
+    "temperature": 0.2,
+    "lambda_cl": 0.02,
+    "lambda_l2": 1e-07,
+    "learning_rate": 0.005,
+    "batch_size": 65536,
+    "query_block": 64,
+    "candidate_block": 32768,
+    "anchor_budget": 64,
+    "epochs": 16,
+    "patience": 4,
+    "seed": 42
+  },
+  "variant": "sampled-anchors-all-node",
+  "epoch": 9,
+  "step": 459,
+  "validation_ndcg_at_10": 0.07420051793599101,
+  "input": {
+    "counts": {
+      "train_users": 645560,
+      "train_items": 11531,
+      "train_interactions": 3341444,
+      "validation_interactions": 420872,
+      "test_interactions": 374818
+    },
+    "user_ids_sha256": "b7fcbaf3efd986561dbb17077f3a2b6fe939e525799c2e8c4e0057dad7505ff5",
+    "film_ids_sha256": "4024a2f9aabec92ad100be9008092e334bdcdda0909caedd689124402727e874",
+    "edge_users_sha256": "f25246d7cb0264dc456aeecc34d5afef93b6975d0fd175ca90afe380dd0109fa",
+    "edge_films_sha256": "4e6927d10b1f14a997d8598847b7edfc3a2fd8fb9f14c33067b6f84679a18350",
+    "validation_users_sha256": "4b36c5f3767f6989dd6b1a2d89b28c6fd61c1d78070117b4446389fd9af12046",
+    "archive_sha256": "fddc5b2215bfff49bcfa21e464441f1fc6dc30f8f4afe41d3f23bf3fc45f3542"
+  },
+  "eval_batch_size": 128,
+  "checkpoint_sha256": "d8bc4a3359ac859fd2791960e509015af9bf1175079e755a78193b4fbfef7395",
+  "validation": {
+    "watch": {
+      "all": {
+        "users": 3000,
+        "recall_at_10": 0.10091793032107402,
+        "ndcg_at_10": 0.07420051793599101,
+        "outside_top100_hits": 60,
+        "outside_top100_users_with_hit": 52,
+        "outside_top100_recall_contribution": 0.005760143647488849,
+        "outside_top100_ndcg_contribution": 0.003142125916833358
+      },
+      "3-5": {
+        "users": 953,
+        "recall_at_10": 0.12923846424957466,
+        "ndcg_at_10": 0.09230883673613183,
+        "outside_top100_hits": 19,
+        "outside_top100_users_with_hit": 15,
+        "outside_top100_recall_contribution": 0.008185134208219202,
+        "outside_top100_ndcg_contribution": 0.004179629105129733
+      },
+      "6-10": {
+        "users": 795,
+        "recall_at_10": 0.11518997645114824,
+        "ndcg_at_10": 0.08354968054894926,
+        "outside_top100_hits": 11,
+        "outside_top100_users_with_hit": 8,
+        "outside_top100_recall_contribution": 0.0039016061359656196,
+        "outside_top100_ndcg_contribution": 0.002475562546309171
+      },
+      "11+": {
+        "users": 1252,
+        "recall_at_10": 0.07029832528331834,
+        "ndcg_at_10": 0.05448022073644149,
+        "outside_top100_hits": 30,
+        "outside_top100_users_with_hit": 29,
+        "outside_top100_recall_contribution": 0.005094425849793113,
+        "outside_top100_ndcg_contribution": 0.0027756541445652133
+      }
+    },
+    "deep": {
+      "all": {
+        "users": 1828,
+        "recall_at_10": 0.1194328999492787,
+        "ndcg_at_10": 0.08247858107231865,
+        "outside_top100_hits": 31,
+        "outside_top100_users_with_hit": 29,
+        "outside_top100_recall_contribution": 0.007720077454760168,
+        "outside_top100_ndcg_contribution": 0.004027982719048132
+      },
+      "3-5": {
+        "users": 515,
+        "recall_at_10": 0.15336954846663584,
+        "ndcg_at_10": 0.10259353116216112,
+        "outside_top100_hits": 10,
+        "outside_top100_users_with_hit": 9,
+        "outside_top100_recall_contribution": 0.010420711974110033,
+        "outside_top100_ndcg_contribution": 0.005644937202597612
+      },
+      "6-10": {
+        "users": 477,
+        "recall_at_10": 0.14798943842190362,
+        "ndcg_at_10": 0.10491484232215408,
+        "outside_top100_hits": 6,
+        "outside_top100_users_with_hit": 6,
+        "outside_top100_recall_contribution": 0.006254367575122292,
+        "outside_top100_ndcg_contribution": 0.003960604667922993
+      },
+      "11+": {
+        "users": 836,
+        "recall_at_10": 0.08223332717669377,
+        "ndcg_at_10": 0.057285643378011994,
+        "outside_top100_hits": 15,
+        "outside_top100_users_with_hit": 14,
+        "outside_top100_recall_contribution": 0.006892705247968406,
+        "outside_top100_ndcg_contribution": 0.0030703365125394093
+      }
+    },
+    "coverage": {
+      "distinct_films": 703,
+      "outside_top100_slot_fraction": 0.09846666666666666
+    }
+  },
+  "environment": {
+    "model_source": "HKUDS/LightGCL@5590453ad86782f58017e58d0b698d7f32175be3",
+    "platform": "Windows-11-10.0.22000-SP0",
+    "python": "3.13.12",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "torch": "2.11.0+cu128",
+    "device": "cuda",
+    "threads": 3,
+    "torch_cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+  }
+}

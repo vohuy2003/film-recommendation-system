@@ -1,0 +1,90 @@
+{
+  "config": {
+    "dimensions": 4,
+    "layers": 2,
+    "rank": 2,
+    "power_iterations": 2,
+    "temperature": 0.2,
+    "lambda_cl": 0.02,
+    "lambda_l2": 1e-07,
+    "learning_rate": 0.001,
+    "batch_size": 8,
+    "query_block": 3,
+    "candidate_block": 5,
+    "anchor_budget": 3,
+    "epochs": 2,
+    "patience": 2,
+    "seed": 42
+  },
+  "environment": {
+    "model_source": "HKUDS/LightGCL@5590453ad86782f58017e58d0b698d7f32175be3",
+    "platform": "Windows-10-10.0.22000-SP0",
+    "python": "3.11.16",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "torch": "2.14.0+cpu",
+    "device": "cpu",
+    "threads": 2,
+    "torch_cuda": null,
+    "gpu": null
+  },
+  "input": {
+    "counts": {
+      "train_users": 8,
+      "train_items": 16,
+      "train_interactions": 32,
+      "validation_interactions": 8,
+      "test_interactions": 8
+    },
+    "user_ids_sha256": "c2f7f51007d1fca6e2141103c2008c4c6c81a665ff348209e30889f344279dc8",
+    "film_ids_sha256": "c2c7a604f4c998c1488fe32c0fa88d8c80460e29b5a48877d85ac6743fd0dfcf",
+    "edge_users_sha256": "cd26986df8428de8b21aa7c829378d63cca09d9e5e5c5c16f0d336f8fd8dc700",
+    "edge_films_sha256": "8c67b544b87a13cd40183644e71af718b8335f5086d76ed04e7d830db3f3b1fc",
+    "validation_users_sha256": "c2f7f51007d1fca6e2141103c2008c4c6c81a665ff348209e30889f344279dc8"
+  },
+  "load_seconds": 0.06762840000010328,
+  "graph_seconds": 0.00012040000001434237,
+  "svd_seconds": 0.0005877999992662808,
+  "preparation_memory": {
+    "process_rss_peak_bytes": 320520192,
+    "process_rss_bytes": 320520192
+  },
+  "batches": [
+    {
+      "step": 1,
+      "edges": 8,
+      "unique_user_anchors_before_budget": 5,
+      "unique_item_anchors_before_budget": 11,
+      "forward_seconds": 0.0011653000001388136,
+      "backward_seconds": 0.00109369999881892,
+      "optimizer_seconds": 0.0002066000015474856,
+      "total_bpr_cl": [
+        0.6160056591033936,
+        0.53034907579422,
+        4.282768726348877
+      ],
+      "memory": {
+        "process_rss_peak_bytes": 320569344,
+        "process_rss_bytes": 320569344
+      }
+    },
+    {
+      "step": 2,
+      "edges": 8,
+      "unique_user_anchors_before_budget": 6,
+      "unique_item_anchors_before_budget": 12,
+      "forward_seconds": 0.00113229999988107,
+      "backward_seconds": 0.001021500000206288,
+      "optimizer_seconds": 0.00016039999900385737,
+      "total_bpr_cl": [
+        0.640995442867279,
+        0.5420443415641785,
+        4.947494983673096
+      ],
+      "memory": {
+        "process_rss_peak_bytes": 320573440,
+        "process_rss_bytes": 320573440
+      }
+    }
+  ]
+}

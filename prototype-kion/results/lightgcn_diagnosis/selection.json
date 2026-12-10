@@ -1,0 +1,10 @@
+{
+  "rule": "maximum shared-rank validation watch NDCG@10; d16 on ties",
+  "validation_ndcg_at_10": {
+    "d16": 0.08332341113671485,
+    "d32": 0.08472771895182857
+  },
+  "selected": "d32",
+  "trial_sha256": "5eaaebf2652a6b8a005e41b1876c31c42c7761e5e5a23b1b4d8cfdf39e8cffba",
+  "audit_sha256": "d35bb016ab881a8bc0145dde1f9379af7212ab08d55b1257860546a2fddfbc43"
+}

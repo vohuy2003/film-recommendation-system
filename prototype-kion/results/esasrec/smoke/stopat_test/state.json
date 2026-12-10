@@ -1,0 +1,90 @@
+{
+  "name": "stopat_test",
+  "config": {
+    "n_factors": 256,
+    "n_blocks": 2,
+    "n_heads": 2,
+    "dropout_rate": 0.1,
+    "session_max_len": 50,
+    "lr": 0.001,
+    "batch_size": 128,
+    "loss": "sampled_softmax",
+    "n_negatives": 256,
+    "gbce_t": 0.2,
+    "layers": "ligr",
+    "use_key_padding_mask": true,
+    "train_min_user_interactions": 2,
+    "epochs": 100,
+    "max_steps_per_epoch": 150,
+    "seed": 42,
+    "cutoff": "selection",
+    "validate": true,
+    "select_cohort": "val3k",
+    "eval_batch_size": 512,
+    "similarity": "matmul_gather"
+  },
+  "status": "stopped",
+  "epoch": 1,
+  "epochs": 100,
+  "steps_per_epoch": 150,
+  "full_steps_per_epoch": 3139,
+  "train_sequences": 401743,
+  "model_items": 11532,
+  "items_added_outside_train_window": 489,
+  "parameters": 5329408,
+  "history": [
+    {
+      "epoch": 1,
+      "steps": 150,
+      "loss": 3.613011598587036,
+      "fit_seconds": 16.4,
+      "seconds_per_step": 0.10930019999999786,
+      "train_peak_reserved_mib": 1524.0,
+      "train_peak_allocated_mib": 1227.1,
+      "val_cohort": "val3k",
+      "val_ndcg_at_10": 0.08705861786530127,
+      "val_recall_at_10": 0.11072821352098944,
+      "val_seconds": 1.16,
+      "val_watch": {
+        "3+": {
+          "users": 3000,
+          "recall_at_10": 0.11072821352098944,
+          "ndcg_at_10": 0.08705861786530127,
+          "hits_outside_train_top100": 1,
+          "ndcg_at_10_outside_train_top100": 0.00010515495892857625
+        },
+        "3-5": {
+          "users": 953,
+          "recall_at_10": 0.15249834532687442,
+          "ndcg_at_10": 0.1189159449866061,
+          "hits_outside_train_top100": 0,
+          "ndcg_at_10_outside_train_top100": 0.0
+        },
+        "6-10": {
+          "users": 795,
+          "recall_at_10": 0.12134384419141132,
+          "ndcg_at_10": 0.0946584410651939,
+          "hits_outside_train_top100": 0,
+          "ndcg_at_10_outside_train_top100": 0.0
+        },
+        "11+": {
+          "users": 1252,
+          "recall_at_10": 0.07219278061843891,
+          "ndcg_at_10": 0.05798362410290611,
+          "hits_outside_train_top100": 1,
+          "ndcg_at_10_outside_train_top100": 0.00025196875142630094
+        }
+      },
+      "peak_reserved_mib": 1524.0
+    }
+  ],
+  "best": {
+    "epoch": 1,
+    "val_ndcg_at_10": 0.08705861786530127,
+    "val_recall_at_10": 0.11072821352098944
+  },
+  "resumed_from": null,
+  "pid": 21896,
+  "updated": "2026-12-10T22:46:46",
+  "stop_reason": "stop_at 2026-12-10 22:47"
+}

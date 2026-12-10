@@ -1,0 +1,90 @@
+{
+  "trial": "finalist_02",
+  "config": {
+    "dimensions": 64,
+    "regularization": 1e-05,
+    "batch_size": 32768,
+    "seed": 42,
+    "learning_rate": 0.005
+  },
+  "best": {
+    "epoch": 8,
+    "steps": 816,
+    "triples_seen": 26731552,
+    "mean_loss": 0.055361960465295845,
+    "train_seconds": 1.3309195000001637,
+    "validation": {
+      "watch": {
+        "all": {
+          "users": 3000,
+          "recall_at_10": 0.11260079901054873,
+          "ndcg_at_10": 0.0869605407863507,
+          "hits_outside_train_top100": 76
+        },
+        "3-5": {
+          "users": 953,
+          "recall_at_10": 0.1579744903780457,
+          "ndcg_at_10": 0.11715904573909992,
+          "hits_outside_train_top100": 19
+        },
+        "6-10": {
+          "users": 795,
+          "recall_at_10": 0.11703274887237161,
+          "ndcg_at_10": 0.09025244878302081,
+          "hits_outside_train_top100": 14
+        },
+        "11+": {
+          "users": 1252,
+          "recall_at_10": 0.07524893957494681,
+          "ndcg_at_10": 0.0618836701175623,
+          "hits_outside_train_top100": 43
+        }
+      },
+      "seconds": 0.714941700000054
+    },
+    "memory": {
+      "cuda": {
+        "allocated_bytes": 513933312,
+        "reserved_bytes": 1243611136,
+        "peak_allocated_bytes": 707336192,
+        "peak_reserved_bytes": 1243611136
+      }
+    }
+  },
+  "input": {
+    "dataset_sha256": "fddc5b2215bfff49bcfa21e464441f1fc6dc30f8f4afe41d3f23bf3fc45f3542",
+    "validation_cohort_sha256": "4b36c5f3767f6989dd6b1a2d89b28c6fd61c1d78070117b4446389fd9af12046",
+    "counts": {
+      "train_users": 645560,
+      "train_items": 11531,
+      "train_interactions": 3341444,
+      "validation_interactions": 420872
+    },
+    "load_seconds": 5.23229160000119
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.22000-SP0",
+    "python": "3.13.12",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "device": "cuda",
+    "threads": 3,
+    "optimizer": "fused Adam",
+    "initialization": "normal(mean=0, std=0.1)",
+    "negative_sampling": "uniform train complement",
+    "positive_sampling": "each train edge once per epoch, shuffled",
+    "cuda": {
+      "runtime_version": "12.8",
+      "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "total_memory_bytes": 4294443008
+    }
+  },
+  "eval_batch_size": 128,
+  "criterion": "validation watch NDCG@10",
+  "screening_trials": 9,
+  "finalist_trials": 2,
+  "elapsed_seconds": 127.15403289999995,
+  "embeddings_sha256": "3aa5a2be72c44eeb11267511f7f1b7e5d8ff3abc215d999871a8ddc38c62b162",
+  "validation_top10_sha256": "2b4347883a40766260963b9124fca4db6b10065e272ea4168a062e0f8fab0091"
+}

@@ -1,0 +1,60 @@
+{
+  "metric": "validation 3+ watch NDCG@10",
+  "ties": "earlier epoch, then earlier trial",
+  "config": {
+    "hidden": 16,
+    "latent": 4,
+    "dropout": 0.5,
+    "batch_size": 8,
+    "eval_batch_size": 2,
+    "learning_rate": 0.001,
+    "beta_cap": 0.2,
+    "warmup_steps": 3,
+    "max_epochs": 2,
+    "patience": 2,
+    "seed": 42
+  },
+  "trial": "trial_01",
+  "best_epoch": 1,
+  "optimizer_steps": 3,
+  "beta": 0.13333333333333333,
+  "validation_watch": {
+    "3+": {
+      "users": 4,
+      "recall_at_10": 0.0,
+      "ndcg_at_10": 0.0,
+      "hits_outside_train_top100": 0,
+      "ndcg_at_10_outside_train_top100": 0.0
+    },
+    "3-5": {
+      "users": 4,
+      "recall_at_10": 0.0,
+      "ndcg_at_10": 0.0,
+      "hits_outside_train_top100": 0,
+      "ndcg_at_10_outside_train_top100": 0.0
+    },
+    "6-10": {
+      "users": 0,
+      "recall_at_10": null,
+      "ndcg_at_10": null,
+      "hits_outside_train_top100": 0,
+      "ndcg_at_10_outside_train_top100": null
+    },
+    "11+": {
+      "users": 0,
+      "recall_at_10": null,
+      "ndcg_at_10": null,
+      "hits_outside_train_top100": 0,
+      "ndcg_at_10_outside_train_top100": null
+    }
+  },
+  "dataset_sha256": "synthetic-toy",
+  "validation_cohort_sha256": "6664984b176c620f22c3cddbbdfb65f8c0c1852c896e81cc7d8bd6c514235e06",
+  "catalog_sha256": "1a4882e1f207b160aab77a4bbb2cd3ab1e531113dc921f8149e684a989891e7b",
+  "checkpoint_sha256": "5434ddb8ed95db046c74c56ba61e6c0f786a7ac4eaf5b2d630dd8ce3ed088251",
+  "validation_top10_sha256": "9f0a6febd28d075f6e86702a97de761dbb45ce0c9c5b8ec0feae8fe88fecfffb",
+  "tune_seconds_after_load": 0.05084109999916109,
+  "memory": {
+    "process_peak_rss_mib": 303.16796875
+  }
+}

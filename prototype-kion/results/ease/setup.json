@@ -1,0 +1,96 @@
+{
+  "read_and_csr_seconds": 6.799450099999376,
+  "gram_seconds": 1.4717993000012939,
+  "memory_initial": {
+    "working_set_mib": 97.2,
+    "process_peak_working_set_mib": 97.2,
+    "process_peak_commit_mib": 560.5,
+    "system_available_ram_mib": 1342.6,
+    "system_free_swap_mib": 10217.8
+  },
+  "memory_after_gram": {
+    "working_set_mib": 170.4,
+    "process_peak_working_set_mib": 710.3,
+    "process_peak_commit_mib": 699.3,
+    "system_available_ram_mib": 1192.1,
+    "system_free_swap_mib": 10218.3
+  },
+  "provenance": {
+    "dataset_sha256": "fddc5b2215bfff49bcfa21e464441f1fc6dc30f8f4afe41d3f23bf3fc45f3542",
+    "counts": {
+      "train_users": 645560,
+      "train_items": 11531,
+      "train_interactions": 3341444,
+      "validation_interactions": 420872,
+      "test_interactions": 374818
+    },
+    "dates": {
+      "train_start": "2021-03-13",
+      "train_end": "2021-08-04",
+      "validation_start": "2021-08-05",
+      "validation_end": "2021-08-14",
+      "test_start": "2021-08-15",
+      "test_end": "2021-08-22"
+    },
+    "cohort_seed": 42,
+    "catalog_sha256": "4024a2f9aabec92ad100be9008092e334bdcdda0909caedd689124402727e874",
+    "cohort_sha256": {
+      "validation": "4b36c5f3767f6989dd6b1a2d89b28c6fd61c1d78070117b4446389fd9af12046",
+      "test": "741bb773713cc1ef9ba277356e4aeea007026a826ccf0766bb89b3473171f0a4"
+    }
+  },
+  "code_sha256": "19adab8433b724bc28d8c31d8a0196445714bf0dbbaf7da308521d28b31d9f37",
+  "environment": {
+    "python": "3.13.12 | packaged by Anaconda, Inc. | (main, Feb 24 2026, 16:05:56) [MSC v.1942 64 bit (AMD64)]",
+    "executable": "C:\\Users\\ADMIN\\miniconda3\\python.exe",
+    "os": "Windows-11-10.0.22000-SP0",
+    "numpy": "2.4.2",
+    "scipy": "1.17.1",
+    "pandas": "3.0.1",
+    "blas": [
+      {
+        "user_api": "blas",
+        "internal_api": "mkl",
+        "num_threads": 4,
+        "prefix": "mkl_rt",
+        "filepath": "C:\\Users\\ADMIN\\miniconda3\\Library\\bin\\mkl_rt.2.dll",
+        "version": "2025.0-Product",
+        "threading_layer": "intel"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 16,
+        "prefix": "libiomp",
+        "filepath": "C:\\Users\\ADMIN\\miniconda3\\Library\\bin\\libiomp5md.dll",
+        "version": null
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 4,
+        "prefix": "libscipy_openblas",
+        "filepath": "C:\\Users\\ADMIN\\miniconda3\\Lib\\site-packages\\scipy.libs\\libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll",
+        "version": "0.3.30",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      }
+    ],
+    "cpu_threads_limit": 4
+  },
+  "model": {
+    "fit": "float32 lower triangle POTRF/POTRI in one file-mapped array",
+    "score_dtype": "float64",
+    "gram_block": 192,
+    "score_block": 384,
+    "steps_per_lambda": 1,
+    "epochs": 0,
+    "lambdas": [
+      100.0,
+      500.0,
+      2000.0,
+      8000.0
+    ],
+    "seed": 42
+  }
+}

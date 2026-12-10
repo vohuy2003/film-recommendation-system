@@ -1,0 +1,90 @@
+{
+  "name": "esasrec_1ep",
+  "config": {
+    "n_factors": 256,
+    "n_blocks": 2,
+    "n_heads": 2,
+    "dropout_rate": 0.1,
+    "session_max_len": 50,
+    "lr": 0.001,
+    "batch_size": 128,
+    "loss": "sampled_softmax",
+    "n_negatives": 256,
+    "gbce_t": 0.2,
+    "layers": "ligr",
+    "use_key_padding_mask": true,
+    "train_min_user_interactions": 2,
+    "epochs": 1,
+    "max_steps_per_epoch": null,
+    "seed": 42,
+    "cutoff": "selection",
+    "validate": true,
+    "select_cohort": "val3k",
+    "eval_batch_size": 512,
+    "similarity": "matmul_gather"
+  },
+  "status": "complete",
+  "epoch": 1,
+  "epochs": 1,
+  "steps_per_epoch": 3139,
+  "full_steps_per_epoch": 3139,
+  "train_sequences": 401743,
+  "model_items": 11532,
+  "items_added_outside_train_window": 489,
+  "parameters": 5329408,
+  "history": [
+    {
+      "epoch": 1,
+      "steps": 3139,
+      "loss": 2.9648449420928955,
+      "fit_seconds": 450.54,
+      "seconds_per_step": 0.14352993093341807,
+      "train_peak_reserved_mib": 1524.0,
+      "train_peak_allocated_mib": 1227.1,
+      "val_cohort": "val3k",
+      "val_ndcg_at_10": 0.12649779504715117,
+      "val_recall_at_10": 0.1769328922198876,
+      "val_seconds": 1.35,
+      "val_watch": {
+        "3+": {
+          "users": 3000,
+          "recall_at_10": 0.1769328922198876,
+          "ndcg_at_10": 0.12649779504715117,
+          "hits_outside_train_top100": 306,
+          "ndcg_at_10_outside_train_top100": 0.021801415543968857
+        },
+        "3-5": {
+          "users": 953,
+          "recall_at_10": 0.20890737687170002,
+          "ndcg_at_10": 0.14322791110973113,
+          "hits_outside_train_top100": 46,
+          "ndcg_at_10_outside_train_top100": 0.0134812931161976
+        },
+        "6-10": {
+          "users": 795,
+          "recall_at_10": 0.1918771362515156,
+          "ndcg_at_10": 0.1331413457502826,
+          "hits_outside_train_top100": 66,
+          "ndcg_at_10_outside_train_top100": 0.020271072058690973
+        },
+        "11+": {
+          "users": 1252,
+          "recall_at_10": 0.14310513033624447,
+          "ndcg_at_10": 0.10954458145559497,
+          "hits_outside_train_top100": 194,
+          "ndcg_at_10_outside_train_top100": 0.02910628754433778
+        }
+      },
+      "peak_reserved_mib": 1524.0
+    }
+  ],
+  "best": {
+    "epoch": 1,
+    "val_ndcg_at_10": 0.12649779504715117,
+    "val_recall_at_10": 0.1769328922198876
+  },
+  "resumed_from": null,
+  "pid": 7568,
+  "updated": "2026-12-10T22:38:00",
+  "stop_reason": null
+}

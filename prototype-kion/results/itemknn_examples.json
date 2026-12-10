@@ -1,0 +1,402 @@
+{
+  "split": "test",
+  "baseline": "genre_watched_pct",
+  "selection": "Largest positive and negative per-user watch NDCG@10 differences within each sampled warm cohort",
+  "groups": {
+    "1-2": {
+      "improved": {
+        "user_id": 78692,
+        "train_watched": 1,
+        "test_watch_item_ids": [
+          7102
+        ],
+        "test_deep_item_ids": [],
+        "itemknn_minus_genre_watched_pct_ndcg_at_10": 1.0,
+        "methods": {
+          "popularity": {
+            "recommended_item_ids": [
+              13865,
+              9728,
+              3734,
+              142,
+              6809,
+              4740,
+              8636,
+              11237,
+              1844,
+              7571
+            ],
+            "watch_hits": [],
+            "recall_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "genre_uniform": {
+            "recommended_item_ids": [
+              9728,
+              13865,
+              3734,
+              142,
+              6809,
+              4740,
+              8636,
+              12995,
+              7102,
+              12324
+            ],
+            "watch_hits": [
+              {
+                "rank": 9,
+                "item_id": 7102,
+                "title": "The Wolf's Daughter",
+                "watched_pct_gte_50": false
+              }
+            ],
+            "recall_at_10": 1.0,
+            "ndcg_at_10": 0.3010299956639812
+          },
+          "genre_watched_pct": {
+            "recommended_item_ids": [
+              9728,
+              13865,
+              3734,
+              142,
+              6809,
+              4740,
+              8636,
+              11237,
+              1844,
+              7571
+            ],
+            "watch_hits": [],
+            "recall_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "itemknn": {
+            "recommended_item_ids": [
+              7102,
+              12995,
+              13865,
+              9728,
+              12324,
+              10219,
+              3734,
+              12981,
+              4495,
+              13787
+            ],
+            "watch_hits": [
+              {
+                "rank": 1,
+                "item_id": 7102,
+                "title": "The Wolf's Daughter",
+                "watched_pct_gte_50": false
+              }
+            ],
+            "recall_at_10": 1.0,
+            "ndcg_at_10": 1.0
+          }
+        }
+      },
+      "worse": {
+        "user_id": 43531,
+        "train_watched": 2,
+        "test_watch_item_ids": [
+          13865
+        ],
+        "test_deep_item_ids": [
+          13865
+        ],
+        "itemknn_minus_genre_watched_pct_ndcg_at_10": -1.0,
+        "methods": {
+          "popularity": {
+            "recommended_item_ids": [
+              13865,
+              9728,
+              3734,
+              142,
+              6809,
+              4740,
+              8636,
+              11237,
+              1844,
+              7571
+            ],
+            "watch_hits": [
+              {
+                "rank": 1,
+                "item_id": 13865,
+                "title": "Devyataev",
+                "watched_pct_gte_50": true
+              }
+            ],
+            "recall_at_10": 1.0,
+            "ndcg_at_10": 1.0
+          },
+          "genre_uniform": {
+            "recommended_item_ids": [
+              13865,
+              9728,
+              3734,
+              142,
+              6809,
+              8636,
+              4740,
+              1844,
+              7571,
+              11237
+            ],
+            "watch_hits": [
+              {
+                "rank": 1,
+                "item_id": 13865,
+                "title": "Devyataev",
+                "watched_pct_gte_50": true
+              }
+            ],
+            "recall_at_10": 1.0,
+            "ndcg_at_10": 1.0
+          },
+          "genre_watched_pct": {
+            "recommended_item_ids": [
+              13865,
+              9728,
+              3734,
+              142,
+              6809,
+              8636,
+              4740,
+              1844,
+              7571,
+              11237
+            ],
+            "watch_hits": [
+              {
+                "rank": 1,
+                "item_id": 13865,
+                "title": "Devyataev",
+                "watched_pct_gte_50": true
+              }
+            ],
+            "recall_at_10": 1.0,
+            "ndcg_at_10": 1.0
+          },
+          "itemknn": {
+            "recommended_item_ids": [
+              7582,
+              1105,
+              10761,
+              334,
+              16166,
+              13243,
+              3182,
+              5569,
+              13185,
+              13159
+            ],
+            "watch_hits": [],
+            "recall_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          }
+        }
+      }
+    },
+    "3+": {
+      "improved": {
+        "user_id": 105470,
+        "train_watched": 5,
+        "test_watch_item_ids": [
+          7626,
+          12173
+        ],
+        "test_deep_item_ids": [
+          7626,
+          12173
+        ],
+        "itemknn_minus_genre_watched_pct_ndcg_at_10": 1.0,
+        "methods": {
+          "popularity": {
+            "recommended_item_ids": [
+              13865,
+              9728,
+              3734,
+              142,
+              6809,
+              4740,
+              8636,
+              11237,
+              1844,
+              7571
+            ],
+            "watch_hits": [],
+            "recall_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "genre_uniform": {
+            "recommended_item_ids": [
+              9728,
+              13865,
+              3734,
+              142,
+              6809,
+              4740,
+              8636,
+              11237,
+              1844,
+              7571
+            ],
+            "watch_hits": [],
+            "recall_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "genre_watched_pct": {
+            "recommended_item_ids": [
+              9728,
+              13865,
+              3734,
+              142,
+              6809,
+              4740,
+              8636,
+              11237,
+              1844,
+              14741
+            ],
+            "watch_hits": [],
+            "recall_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "itemknn": {
+            "recommended_item_ids": [
+              12173,
+              7626,
+              10942,
+              9728,
+              7210,
+              6738,
+              3940,
+              682,
+              9298,
+              5754
+            ],
+            "watch_hits": [
+              {
+                "rank": 1,
+                "item_id": 12173,
+                "title": "Avengers: Infinity War",
+                "watched_pct_gte_50": true
+              },
+              {
+                "rank": 2,
+                "item_id": 7626,
+                "title": "Avengers: Infinity War",
+                "watched_pct_gte_50": true
+              }
+            ],
+            "recall_at_10": 1.0,
+            "ndcg_at_10": 1.0
+          }
+        }
+      },
+      "worse": {
+        "user_id": 118106,
+        "train_watched": 10,
+        "test_watch_item_ids": [
+          13865
+        ],
+        "test_deep_item_ids": [],
+        "itemknn_minus_genre_watched_pct_ndcg_at_10": -1.0,
+        "methods": {
+          "popularity": {
+            "recommended_item_ids": [
+              13865,
+              9728,
+              3734,
+              142,
+              6809,
+              4740,
+              8636,
+              11237,
+              1844,
+              12995
+            ],
+            "watch_hits": [
+              {
+                "rank": 1,
+                "item_id": 13865,
+                "title": "Devyataev",
+                "watched_pct_gte_50": false
+              }
+            ],
+            "recall_at_10": 1.0,
+            "ndcg_at_10": 1.0
+          },
+          "genre_uniform": {
+            "recommended_item_ids": [
+              13865,
+              9728,
+              3734,
+              142,
+              6809,
+              8636,
+              4740,
+              11237,
+              1844,
+              12995
+            ],
+            "watch_hits": [
+              {
+                "rank": 1,
+                "item_id": 13865,
+                "title": "Devyataev",
+                "watched_pct_gte_50": false
+              }
+            ],
+            "recall_at_10": 1.0,
+            "ndcg_at_10": 1.0
+          },
+          "genre_watched_pct": {
+            "recommended_item_ids": [
+              13865,
+              9728,
+              3734,
+              142,
+              6809,
+              8636,
+              4740,
+              11237,
+              1844,
+              12995
+            ],
+            "watch_hits": [
+              {
+                "rank": 1,
+                "item_id": 13865,
+                "title": "Devyataev",
+                "watched_pct_gte_50": false
+              }
+            ],
+            "recall_at_10": 1.0,
+            "ndcg_at_10": 1.0
+          },
+          "itemknn": {
+            "recommended_item_ids": [
+              8892,
+              16166,
+              3182,
+              13243,
+              11985,
+              10761,
+              15266,
+              13915,
+              9728,
+              10605
+            ],
+            "watch_hits": [],
+            "recall_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "code_sha256": "19adab8433b724bc28d8c31d8a0196445714bf0dbbaf7da308521d28b31d9f37",
+  "toy": {
+    "kronecker_ridge_and_hand_values": "pass",
+    "seen_negative_and_tied_ranking": "pass"
+  },
+  "smoke": {
+    "counts": {
+      "train_users": 475,
+      "train_items": 1909,
+      "train_interactions": 5520,
+      "validation_interactions": 611,
+      "test_interactions": 477
+    },
+    "validation": {
+      "watch": {
+        "users": 114,
+        "recall_at_10": 0.14656084656084656,
+        "ndcg_at_10": 0.10591494592426061,
+        "hits_outside_train_top100": 2
+      },
+      "groups": {
+        "3-5": {
+          "users": 28,
+          "recall_at_10": 0.29889455782312924,
+          "ndcg_at_10": 0.1915079818899766,
+          "hits_outside_train_top100": 2
+        },
+        "6-10": {
+          "users": 34,
+          "recall_at_10": 0.1311858076563959,
+          "ndcg_at_10": 0.11753629655118715,
+          "hits_outside_train_top100": 0
+        },
+        "11+": {
+          "users": 52,
+          "recall_at_10": 0.07458791208791209,
+          "ndcg_at_10": 0.05222781268665386,
+          "hits_outside_train_top100": 0
+        }
+      }
+    },
+    "read_seconds": 0.04909399999996822,
+    "score_seconds": 0.11232269999891287,
+    "first_20_ranks_equal_to_unblocked_scoring": true,
+    "numerics": {
+      "fit_seconds_including_check_and_checkpoint_flush": 0.14064180000059423,
+      "checked_item_rows": [
+        170,
+        1104,
+        1249,
+        1476,
+        1591
+      ],
+      "refined_solution_max_abs_residual": 2.220446049250313e-16,
+      "inverse_max_abs_difference": 1.707211155430044e-09,
+      "weights_max_abs_difference": 1.1353134610203597e-07
+    }
+  },
+  "elapsed_seconds": 0.5514951999994082,
+  "memory": {
+    "working_set_mib": 157.0,
+    "process_peak_working_set_mib": 172.9,
+    "process_peak_commit_mib": 638.2,
+    "system_available_ram_mib": 557.6,
+    "system_free_swap_mib": 10208.4
+  }
+}

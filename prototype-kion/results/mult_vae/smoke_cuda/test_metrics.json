@@ -1,0 +1,71 @@
+{
+  "selection_sha256": "f666eb8d2398bd16011096634fd5b1eb496717352765131620641dc57f6ccf97",
+  "checkpoint_sha256": "11a39f3ddabdf1a9677667b982035a0ebae3bb71c2cf19d160b1b5eaddf46766",
+  "test_cohort_sha256": "956c7e89bfa941194703694219cc86c8da71bffc8b176c936e12b71648387b97",
+  "test_top10_sha256": "e810c8bbeeb8f869032496df57741248ac7c0174cf18c8c298ad43d838d43ddf",
+  "test_watch": {
+    "3+": {
+      "users": 4,
+      "recall_at_10": 0.25,
+      "ndcg_at_10": 0.15773243839286438,
+      "hits_outside_train_top100": 0,
+      "ndcg_at_10_outside_train_top100": 0.0
+    },
+    "3-5": {
+      "users": 4,
+      "recall_at_10": 0.25,
+      "ndcg_at_10": 0.15773243839286438,
+      "hits_outside_train_top100": 0,
+      "ndcg_at_10_outside_train_top100": 0.0
+    },
+    "6-10": {
+      "users": 0,
+      "recall_at_10": null,
+      "ndcg_at_10": null,
+      "hits_outside_train_top100": 0,
+      "ndcg_at_10_outside_train_top100": null
+    },
+    "11+": {
+      "users": 0,
+      "recall_at_10": null,
+      "ndcg_at_10": null,
+      "hits_outside_train_top100": 0,
+      "ndcg_at_10_outside_train_top100": null
+    }
+  },
+  "data_load_seconds": 0.0,
+  "test_seconds_after_load": 0.014017100000273786,
+  "memory": {
+    "process_peak_rss_mib": 1231.390625,
+    "cuda_peak_allocated_mib": 65.123046875,
+    "cuda_peak_reserved_mib": 66.0
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "torch": "2.11.0+cu128",
+    "os": "Windows-11-10.0.22000-SP0",
+    "device": "cuda",
+    "cpu": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "cuda_runtime": "12.8",
+    "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+    "threads": 3,
+    "argv": [
+      "prototype-kion/mult_vae.py",
+      "smoke",
+      "--out",
+      "prototype-kion/results/mult_vae/smoke_cuda",
+      "--device",
+      "cuda",
+      "--threads",
+      "3",
+      "--hidden",
+      "200",
+      "--latent",
+      "64",
+      "--batch-size",
+      "512"
+    ]
+  }
+}

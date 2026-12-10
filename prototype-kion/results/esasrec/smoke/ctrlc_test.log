@@ -1,0 +1,125 @@
+  cutoff: 2021-08-05
+  train_events: 3341444
+  train_users: 645560
+  train_items: 11531
+  max_train_datetime: 2021-08-04 00:10:42
+  pop7_window: [2021-07-29, 2021-08-05)
+  pop7_events: 285910
+  pop7_nonzero_items: 5815
+  val3k_users: 3000
+  val3k_positives: 10431
+  val3k_sha256: 4b36c5f3767f6989dd6b1a2d89b28c6fd61c1d78070117b4446389fd9af12046
+  val_full_users: 66747
+  val_full_positives: 220684
+  val_full_sha256: 62c3145fd475ed164747c12e3165ae8bc69c3abd8abebcf6821ad9316c1410ee
+  load_seconds: 13.8
+ctrlc_test:   0%|          | 0/3 [00:00<?, ?epoch/s]
+ctrlc_test ep 1/3:   0%|          | 0/150 [00:00<?, ?step/s][A
+ctrlc_test ep 1/3:   1%|          | 1/150 [00:01<03:59,  1.61s/step][A
+ctrlc_test ep 1/3:   8%|8         | 12/150 [00:02<00:25,  5.37step/s][A
+ctrlc_test ep 1/3:  15%|#5        | 23/150 [00:03<00:17,  7.41step/s][A
+[stop] interrupt received: finishing this epoch, then saving and exiting. Press Ctrl+C again to exit immediately.
+
+ctrlc_test ep 1/3:  22%|##2       | 33/150 [00:04<00:14,  8.33step/s][A
+ctrlc_test ep 1/3:  29%|##8       | 43/150 [00:05<00:12,  8.83step/s][A
+ctrlc_test ep 1/3:  33%|###3      | 50/150 [00:06<00:11,  8.83step/s, loss=3.8942][A
+ctrlc_test ep 1/3:  35%|###5      | 53/150 [00:06<00:10,  9.12step/s, loss=3.8942][A
+ctrlc_test ep 1/3:  42%|####2     | 63/150 [00:07<00:09,  9.29step/s, loss=3.8942][A
+ctrlc_test ep 1/3:  49%|####8     | 73/150 [00:08<00:08,  9.38step/s, loss=3.8942][A
+ctrlc_test ep 1/3:  55%|#####5    | 83/150 [00:09<00:07,  9.43step/s, loss=3.8942][A
+ctrlc_test ep 1/3:  62%|######2   | 93/150 [00:10<00:06,  9.47step/s, loss=3.8942][A
+ctrlc_test ep 1/3:  67%|######6   | 100/150 [00:11<00:05,  9.47step/s, loss=3.6923][A
+ctrlc_test ep 1/3:  69%|######8   | 103/150 [00:12<00:05,  9.36step/s, loss=3.6923][A
+ctrlc_test ep 1/3:  75%|#######5  | 113/150 [00:13<00:03,  9.29step/s, loss=3.6923][A
+ctrlc_test ep 1/3:  82%|########2 | 123/150 [00:14<00:02,  9.25step/s, loss=3.6923][A
+ctrlc_test ep 1/3:  89%|########8 | 133/150 [00:15<00:01,  9.21step/s, loss=3.6923][A
+ctrlc_test ep 1/3:  95%|#########5| 143/150 [00:16<00:00,  9.19step/s, loss=3.6923][A
+ctrlc_test ep 1/3: 100%|##########| 150/150 [00:17<00:00,  9.19step/s, loss=3.6130][A
+                                                                                   [A
+score val3k:   0%|          | 0/3000 [00:00<?, ?user/s][A
+score val3k:  17%|#7        | 512/3000 [00:00<00:01, 1952.30user/s][A
+score val3k:  34%|###4      | 1024/3000 [00:00<00:01, 1938.29user/s][A
+score val3k:  51%|#####1    | 1536/3000 [00:00<00:00, 2119.60user/s][A
+score val3k:  68%|######8   | 2048/3000 [00:00<00:00, 2221.26user/s][A
+score val3k:  85%|########5 | 2560/3000 [00:01<00:00, 2193.26user/s][A
+score val3k: 100%|##########| 3000/3000 [00:01<00:00, 1567.05user/s][A
+                                                                    [A                                                    ctrlc_test:   0%|          | 0/3 [00:54<?, ?epoch/s]ctrlc_test:  33%|###3      | 1/3 [00:54<01:49, 54.92s/epoch][ctrlc_test] epoch 1/3 | loss 3.6130 | val NDCG@10 0.08706 (recall 0.1107) | best epoch 1 (0.08706) | VRAM peak 1524 MiB | fit 17s (150 steps, 115 ms/step)
+[ctrlc_test] stopped cleanly: interrupt. Run again with the same --out to resume.
+ctrlc_test:  33%|###3      | 1/3 [00:54<01:49, 54.92s/epoch]
+[ctrlc_test] stopped at epoch 1; best {'epoch': 1, 'val_ndcg_at_10': np.float64(0.08705861786530127), 'val_recall_at_10': np.float64(0.11072821352098944)}
+  cutoff: 2021-08-05
+  train_events: 3341444
+  train_users: 645560
+  train_items: 11531
+  max_train_datetime: 2021-08-04 00:10:42
+  pop7_window: [2021-07-29, 2021-08-05)
+  pop7_events: 285910
+  pop7_nonzero_items: 5815
+  val3k_users: 3000
+  val3k_positives: 10431
+  val3k_sha256: 4b36c5f3767f6989dd6b1a2d89b28c6fd61c1d78070117b4446389fd9af12046
+  val_full_users: 66747
+  val_full_positives: 220684
+  val_full_sha256: 62c3145fd475ed164747c12e3165ae8bc69c3abd8abebcf6821ad9316c1410ee
+  load_seconds: 12.8
+ctrlc_test:   0%|          | 0/3 [00:00<?, ?epoch/s][ctrlc_test] resumed from epoch 1
+ctrlc_test:  33%|###3      | 1/3 [00:28<00:57, 28.65s/epoch]
+ctrlc_test ep 2/3:   0%|          | 0/150 [00:00<?, ?step/s][A
+ctrlc_test ep 2/3:   1%|          | 1/150 [00:01<03:12,  1.29s/step][A
+ctrlc_test ep 2/3:   8%|8         | 12/150 [00:02<00:22,  6.01step/s][A
+ctrlc_test ep 2/3:  15%|#5        | 23/150 [00:03<00:16,  7.90step/s][A
+ctrlc_test ep 2/3:  22%|##2       | 33/150 [00:04<00:13,  8.60step/s][A
+ctrlc_test ep 2/3:  29%|##9       | 44/150 [00:05<00:11,  9.13step/s][A
+ctrlc_test ep 2/3:  33%|###3      | 50/150 [00:06<00:10,  9.13step/s, loss=3.4328][A
+ctrlc_test ep 2/3:  36%|###6      | 54/150 [00:06<00:10,  9.28step/s, loss=3.4328][A
+ctrlc_test ep 2/3:  43%|####2     | 64/150 [00:07<00:09,  9.41step/s, loss=3.4328][A
+ctrlc_test ep 2/3:  49%|####9     | 74/150 [00:08<00:08,  9.49step/s, loss=3.4328][A
+ctrlc_test ep 2/3:  56%|#####6    | 84/150 [00:09<00:06,  9.58step/s, loss=3.4328][A
+ctrlc_test ep 2/3:  63%|######2   | 94/150 [00:10<00:05,  9.46step/s, loss=3.4328][A
+ctrlc_test ep 2/3:  67%|######6   | 100/150 [00:11<00:05,  9.46step/s, loss=3.4015][A
+ctrlc_test ep 2/3:  69%|######9   | 104/150 [00:11<00:04,  9.34step/s, loss=3.4015][A
+ctrlc_test ep 2/3:  76%|#######6  | 114/150 [00:12<00:03,  9.32step/s, loss=3.4015][A
+ctrlc_test ep 2/3:  83%|########2 | 124/150 [00:13<00:02,  9.30step/s, loss=3.4015][A
+ctrlc_test ep 2/3:  89%|########9 | 134/150 [00:15<00:01,  9.30step/s, loss=3.4015][A
+ctrlc_test ep 2/3:  96%|#########6| 144/150 [00:16<00:00,  9.28step/s, loss=3.4015][A
+ctrlc_test ep 2/3: 100%|##########| 150/150 [00:16<00:00,  9.28step/s, loss=3.3541][A
+                                                                                   [A
+score val3k:   0%|          | 0/3000 [00:00<?, ?user/s][A
+score val3k:  17%|#7        | 512/3000 [00:00<00:00, 2980.72user/s][A
+score val3k:  34%|###4      | 1024/3000 [00:00<00:00, 3012.05user/s][A
+score val3k:  51%|#####1    | 1536/3000 [00:00<00:00, 3070.11user/s][A
+score val3k:  68%|######8   | 2048/3000 [00:00<00:00, 3089.84user/s][A
+score val3k:  85%|########5 | 2560/3000 [00:00<00:00, 3081.86user/s][A
+score val3k: 100%|##########| 3000/3000 [00:00<00:00, 3162.42user/s][A
+                                                                    [A                                                            ctrlc_test:  33%|###3      | 1/3 [00:46<00:57, 28.65s/epoch]ctrlc_test:  67%|######6   | 2/3 [00:46<00:22, 22.49s/epoch][ctrlc_test] epoch 2/3 | loss 3.3541 | val NDCG@10 0.10222 (recall 0.1451) | best epoch 2 (0.10222) | VRAM peak 1548 MiB | fit 17s (150 steps, 113 ms/step)
+
+ctrlc_test ep 3/3:   0%|          | 0/150 [00:00<?, ?step/s][A
+ctrlc_test ep 3/3:   7%|6         | 10/150 [00:01<00:14,  9.88step/s][A
+ctrlc_test ep 3/3:  13%|#3        | 20/150 [00:02<00:13,  9.55step/s][A
+ctrlc_test ep 3/3:  20%|##        | 30/150 [00:03<00:12,  9.37step/s][A
+ctrlc_test ep 3/3:  27%|##6       | 40/150 [00:04<00:11,  9.31step/s][A
+ctrlc_test ep 3/3:  33%|###3      | 50/150 [00:05<00:10,  9.27step/s][A
+ctrlc_test ep 3/3:  33%|###3      | 50/150 [00:05<00:10,  9.27step/s, loss=3.2479][A
+ctrlc_test ep 3/3:  40%|####      | 60/150 [00:06<00:09,  9.20step/s, loss=3.2479][A
+ctrlc_test ep 3/3:  47%|####6     | 70/150 [00:07<00:08,  9.13step/s, loss=3.2479][A
+ctrlc_test ep 3/3:  53%|#####3    | 80/150 [00:08<00:07,  9.14step/s, loss=3.2479][A
+ctrlc_test ep 3/3:  60%|######    | 90/150 [00:09<00:06,  9.13step/s, loss=3.2479][A
+ctrlc_test ep 3/3:  67%|######6   | 100/150 [00:10<00:05,  9.00step/s, loss=3.2479][A
+ctrlc_test ep 3/3:  67%|######6   | 100/150 [00:10<00:05,  9.00step/s, loss=3.2043][A
+ctrlc_test ep 3/3:  73%|#######3  | 110/150 [00:12<00:04,  9.01step/s, loss=3.2043][A
+ctrlc_test ep 3/3:  80%|########  | 120/150 [00:13<00:03,  8.81step/s, loss=3.2043][A
+ctrlc_test ep 3/3:  86%|########6 | 129/150 [00:14<00:02,  8.80step/s, loss=3.2043][A
+ctrlc_test ep 3/3:  92%|#########2| 138/150 [00:15<00:01,  8.79step/s, loss=3.2043][A
+ctrlc_test ep 3/3:  98%|#########8| 147/150 [00:16<00:00,  8.80step/s, loss=3.2043][A
+ctrlc_test ep 3/3: 100%|##########| 150/150 [00:16<00:00,  8.80step/s, loss=3.1892][A
+                                                                                   [A
+score val3k:   0%|          | 0/3000 [00:00<?, ?user/s][A
+score val3k:  17%|#7        | 512/3000 [00:00<00:00, 2951.96user/s][A
+score val3k:  34%|###4      | 1024/3000 [00:00<00:00, 2967.91user/s][A
+score val3k:  51%|#####1    | 1536/3000 [00:00<00:00, 2989.86user/s][A
+score val3k:  68%|######8   | 2048/3000 [00:00<00:00, 3064.96user/s][A
+score val3k:  85%|########5 | 2560/3000 [00:00<00:00, 3120.52user/s][A
+score val3k: 100%|##########| 3000/3000 [00:00<00:00, 3103.68user/s][A
+                                                                    [A                                                            ctrlc_test:  67%|######6   | 2/3 [01:04<00:22, 22.49s/epoch]ctrlc_test: 100%|##########| 3/3 [01:04<00:00, 20.40s/epoch]ctrlc_test: 100%|##########| 3/3 [01:04<00:00, 21.58s/epoch]
+[ctrlc_test] epoch 3/3 | loss 3.1892 | val NDCG@10 0.09770 (recall 0.1298) | best epoch 2 (0.10222) | VRAM peak 1548 MiB | fit 17s (150 steps, 111 ms/step)
+[ctrlc_test] complete at epoch 3; best {'epoch': 2, 'val_ndcg_at_10': np.float64(0.10222060615823561), 'val_recall_at_10': np.float64(0.14514800985070508)}

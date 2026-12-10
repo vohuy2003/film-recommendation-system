@@ -1,0 +1,338 @@
+% !TeX program = xelatex
+\documentclass[a4paper,11pt]{article}
+\usepackage[a4paper,left=21mm,right=21mm,top=19mm,bottom=19mm]{geometry}
+\usepackage{fontspec,amsmath}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}[Scale=MatchLowercase]
+\usepackage{graphicx,xcolor,booktabs,longtable,array,calc}
+\usepackage{enumitem,titlesec,fancyhdr,hyperref,bookmark}
+\definecolor{ink}{HTML}{172D40}
+\definecolor{rule}{HTML}{9DABB5}
+\hypersetup{
+  colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Báo cáo quá trình Graduation Research 2},
+  pdfauthor={Võ Chiến Huy},pdflang={vi-VN}
+}
+\linespread{1.08}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\LTpre}{4pt}
+\setlength{\LTpost}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\setlist{leftmargin=*,topsep=3pt,itemsep=3pt,parsep=0pt}
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\providecommand{\real}[1]{#1}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.45ex plus 0.4ex}{0.7ex}
+\titlespacing*{\subsection}{0pt}{1.1ex plus 0.3ex}{0.5ex}
+\setlength{\headheight}{14pt}
+\setlength{\footskip}{22pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{\footnotesize\color{ink} Graduation Research 2}
+\fancyfoot[R]{\footnotesize\color{ink} Trang \thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.35pt}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\reportimage}[3]{%
+  \par\smallskip
+  \noindent\begin{minipage}{\linewidth}
+    \centering
+    \includegraphics[width=#1\linewidth]{#2}\par
+    \smallskip
+    {\footnotesize #3\par}
+  \end{minipage}
+  \par\smallskip
+}
+
+\begin{document}
+
+{\small\bfseries\color{ink} GRADUATION RESEARCH 2\hfill 25/11/2026\par}
+\vspace{6pt}
+{\LARGE\bfseries Báo cáo quá trình\par}
+{\large Hệ gợi ý phim ứng dụng Graph Database\par}
+\vspace{5pt}
+\textbf{Sinh viên} Võ Chiến Huy \hspace{1.15em} \textbf{MSSV} 20215208\par
+{\color{rule}\rule{\linewidth}{0.5pt}}\par
+
+\section{Giới thiệu dự án và kết quả đã thực hiện}\label{giux1edbi-thiux1ec7u-dux1ef1-uxe1n-vuxe0-kux1ebft-quux1ea3-ux111uxe3-thux1ef1c-hiux1ec7n}
+
+Đồ án xây dựng một ứng dụng chọn ra những phim mà mỗi người có khả năng muốn xem. Với một kho phim chung, người mới có thể chọn thể loại yêu thích để nhận gợi ý đầu tiên. Khi có lịch sử, hệ thống dùng những phim họ đã tương tác để tính lại thứ tự. Người dùng có thể nhận gợi ý ngay cả khi họ chỉ xem phim và ít khi để lại đánh giá.
+
+Đến nay, đồ án đã hoàn thành bốn việc.
+
+\begin{itemize}
+\tightlist
+\item
+  Chuẩn bị hơn \textbf{4,1 triệu bản ghi tương tác phim} từ Kion cho thực nghiệm và đưa một mẫu nhỏ vào Neo4j để chạy ứng dụng.
+\item
+  Xây dựng các cách gợi ý theo độ phổ biến, theo thể loại và theo hành vi đồng xem. Huấn luyện thêm LightGCN để so sánh với các cách này.
+\item
+  Đánh giá trên dữ liệu chia theo thời gian. Kết quả là cơ sở để dùng cách gợi ý khác nhau tùy số phim trong lịch sử của người dùng.
+\item
+  Tích hợp bộ gợi ý vào ứng dụng demo. Ứng dụng lưu được thể loại đã chọn, thao tác mở phim và Yêu thích. Danh sách thay đổi sau tương tác và lịch sử vẫn còn khi mở lại hồ sơ.
+\end{itemize}
+
+\section{Kỹ thuật đã sử dụng và cách áp dụng}\label{kux1ef9-thuux1eadt-ux111uxe3-sux1eed-dux1ee5ng-vuxe0-cuxe1ch-uxe1p-dux1ee5ng}
+
+\subsection{Neo4j và Cypher}\label{neo4j-vuxe0-cypher}
+
+\textbf{Neo4j} là hệ quản trị cơ sở dữ liệu đồ thị (Graph Database) thuộc nhóm \textbf{NoSQL}. Đồ án dùng Neo4j để lưu người dùng và phim dưới dạng nút, còn các lượt xem và thao tác Yêu thích được lưu dưới dạng quan hệ nối các nút đó. \cite{neo4j}
+
+\textbf{Cypher} là ngôn ngữ truy vấn của Neo4j. Ứng dụng dùng Cypher để tìm phim theo mã, đọc lịch sử của một hồ sơ và ghi quan hệ mới khi người dùng tương tác. \cite{cypher}
+
+\subsection{Bốn phương pháp gợi ý}\label{bux1ed1n-phux1b0ux1a1ng-phuxe1p-gux1ee3i-uxfd}
+
+\textbf{a. Độ phổ biến tạo danh sách khởi đầu.} Đây là cách xếp phim theo số người đã xem. Hệ thống đếm số người khác nhau có bản ghi xem mỗi phim trong Kion, rồi xếp phim có nhiều người xem lên trước. Khi người dùng bỏ qua bước chọn thể loại, ứng dụng dùng thứ tự này trên toàn kho demo. Độ phổ biến cũng là mốc so sánh để xem việc cá nhân hóa cải thiện kết quả đến đâu.
+
+\textbf{b. Gợi ý theo thể loại tìm phim hợp với nội dung người dùng quan tâm.} Đây là phương pháp dựa trên nội dung phim. Hệ thống đọc các nhãn như hài, phiêu lưu hoặc trinh thám, rồi tính điểm cho từng thể loại dựa trên các phim trong lịch sử. Chẳng hạn, với dữ liệu Kion, phim được xem 90\% đóng góp nhiều hơn phim được xem 10\%. Khi hồ sơ có 1--2 phim khác nhau, hệ thống kết hợp mức độ trùng thể loại với độ phổ biến để xếp hạng.
+
+\clearpage
+
+\textbf{c.~ItemKNN tìm phim thường được xem cùng.} Đây là phương pháp lọc cộng tác, tức dùng hành vi của nhiều người để gợi ý cho một người. Từ dữ liệu huấn luyện, hệ thống đếm số người đã xem cả hai phim rồi điều chỉnh theo số người xem từng phim. Mỗi phim được lưu kèm tối đa 120 phim có điểm tương đồng cao. Khi hồ sơ có từ 3 phim khác nhau, ứng dụng tra bảng này. Nếu một ứng viên tương đồng với nhiều phim trong lịch sử, điểm từ các phim đó được cộng lại. \cite{itemknn}
+
+\textbf{d.~LightGCN học cách xếp hạng từ các liên kết xem.} LightGCN là mô hình học sâu trên đồ thị người dùng--phim. Đồ án dựng đồ thị huấn luyện từ các bản ghi Kion. Mô hình biểu diễn mỗi người và mỗi phim bằng một dãy số, rồi thu thập thông tin từ các nút lân cận qua hai bước trên đồ thị. Khi huấn luyện bằng PyTorch, mô hình học cách chấm điểm phim đã xem cao hơn phim chưa có bản ghi xem. Sau huấn luyện, đồ án dùng các điểm đó để xếp hạng và so sánh với ItemKNN cùng các phương pháp còn lại. \cite{lightgcn}
+
+Phần khảo sát phương pháp mới cũng tìm hiểu \emph{Beyond Immediate Click} (RecSys 2025), một nghiên cứu về gợi ý phim theo chuỗi hành vi có xét mức độ xem. \cite{beyond}
+
+\section{Dữ liệu dùng để xây dựng và mô phỏng hệ thống}\label{dux1eef-liux1ec7u-duxf9ng-ux111ux1ec3-xuxe2y-dux1ef1ng-vuxe0-muxf4-phux1ecfng-hux1ec7-thux1ed1ng}
+
+Đồ án đã tìm hiểu MovieLens-1M, bộ dữ liệu lưu điểm đánh giá phim. \textbf{Kion là bộ dữ liệu chính} vì có hành vi xem từ một dịch vụ phát video, gồm ngày xem, thời lượng và tỷ lệ đã xem. Những thông tin đó phù hợp với câu hỏi của đồ án về việc gợi ý từ lịch sử xem. \cite{movielens}\cite{kion}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2174}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.7826}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Thành phần
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Nội dung dùng trong hệ thống
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Danh mục phim} & \texttt{item\_id} là mã phim. Các cột tên phim, năm phát hành và thể loại cung cấp thông tin hiển thị và dữ liệu cho cách gợi ý theo thể loại. \\
+\textbf{Hồ sơ người dùng} & \texttt{user\_id} là mã người dùng. App dùng mã này để lấy lịch sử đúng hồ sơ. \\
+\textbf{Bản ghi tương tác} & \texttt{user\_id} và \texttt{item\_id} nối một người với một phim. \texttt{last\_watch\_dt} ghi ngày xem gần nhất, \texttt{total\_dur} ghi tổng thời lượng xem và \texttt{watched\_pct} ghi tỷ lệ phim đã xem. \\
+\end{longtable}
+
+\textbf{Ví dụ từ dữ liệu mẫu.} Mã phim \texttt{5732} xuất hiện trong cả danh mục và bản ghi xem ở Hình 1. Nhờ mã này, Neo4j có thể nối người dùng \texttt{705} với phim \emph{The Secret Attraction} và lưu ngày xem cùng tỷ lệ đã xem trên quan hệ giữa hai nút.
+
+\reportimage{0.94}{images/mau-du-lieu-kion.png}{\textbf{Hình 1.} Một dòng từ danh mục phim và một dòng từ mẫu tương tác Kion. Mã phim chung nối hai bản ghi.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Quy mô thực nghiệm.} Phần Kion đã lọc theo nội dung loại phim có \textbf{4.137.134 bản ghi tương tác, 759.559 người dùng và 11.813 phim} trong toàn kỳ.
+\item
+  \textbf{Quy mô demo.} Lấy ngẫu nhiên \textbf{500 người dùng} trong nhóm có ít nhất 5 bản ghi phim, dùng seed 42 để chọn lại được cùng mẫu. Giữ các bản ghi phim của họ, thu được \textbf{2.118 phim và 6.608 bản ghi xem} để đưa vào Neo4j. Khi chạy demo, ứng dụng ghi thêm thể loại khởi đầu, lượt mở phim mô phỏng và Yêu thích vào hồ sơ. Tỷ lệ xem dùng trong thực nghiệm đến từ bản ghi Kion.
+\end{itemize}
+
+\clearpage
+
+\section{Quy trình gợi ý từ hồ sơ mới đến khi có lịch sử}\label{quy-truxecnh-gux1ee3i-uxfd-tux1eeb-hux1ed3-sux1a1-mux1edbi-ux111ux1ebfn-khi-cuxf3-lux1ecbch-sux1eed}
+
+\subsection{Hồ sơ mới nhận danh sách đầu tiên}\label{hux1ed3-sux1a1-mux1edbi-nhux1eadn-danh-suxe1ch-ux111ux1ea7u-tiuxean}
+
+Trong demo, người dùng bắt đầu bằng một mã hồ sơ. Nếu hồ sơ chưa có lịch sử và chưa hoàn thành bước khởi đầu, ứng dụng cho chọn tối đa ba thể loại có trong kho phim.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nếu chọn thể loại}, ứng dụng giữ các phim thuộc ít nhất một thể loại đã chọn và xếp các phim đó theo độ phổ biến. Ví dụ, người dùng chọn Hoạt hình, Phiêu lưu và Hài thì một phim có nhãn Phiêu lưu đã đủ điều kiện xuất hiện. Danh sách có tối đa 10 phim. Nếu kho chỉ có ít phim phù hợp, ứng dụng hiển thị số phim tìm được.
+\item
+  \textbf{Nếu bấm Bỏ qua}, ứng dụng xếp theo độ phổ biến trong toàn bộ kho demo.
+\end{itemize}
+
+Neo4j lưu cả thể loại đã chọn và quyết định bỏ qua để lần mở lại hồ sơ có thể hiển thị danh sách ngay.
+
+\subsection{Tương tác đầu tiên tạo lịch sử cho hồ sơ}\label{tux1b0ux1a1ng-tuxe1c-ux111ux1ea7u-tiuxean-tux1ea1o-lux1ecbch-sux1eed-cho-hux1ed3-sux1a1}
+
+Khi người dùng bấm \textbf{Xem phim} hoặc \textbf{Yêu thích}, ứng dụng lưu phim và loại thao tác vào Neo4j. Trong demo, nút Xem phim mô phỏng lượt mở phim. Tỷ lệ phim đã xem của các hồ sơ Kion đến từ dữ liệu gốc.
+
+Với \textbf{1--2 phim khác nhau} trong lịch sử, ứng dụng quay lại xét toàn bộ kho phim. Hệ thống tính mức độ phù hợp dựa trên thể loại của các phim đã tương tác, trong đó thao tác \textbf{Yêu thích} được tính mạnh hơn một lượt mở. Ví dụ, thêm một phim hành động vào Yêu thích giúp các phim hành động khác có thêm điểm thể loại. Ứng dụng kết hợp điểm đó với độ phổ biến, lọc các phim đã tương tác và hiển thị danh sách mới.
+
+\subsection{Từ ba phim khác nhau, ItemKNN khai thác hành vi đồng xem}\label{tux1eeb-ba-phim-khuxe1c-nhau-itemknn-khai-thuxe1c-huxe0nh-vi-ux111ux1ed3ng-xem}
+
+Ứng dụng lấy các phim trong lịch sử làm điểm xuất phát và tra bảng tương đồng ItemKNN. Ví dụ, nếu phim D thường được xem cùng phim A và phim B trong lịch sử, D có thể nhận điểm từ cả A lẫn B. Sau khi cộng điểm, ứng dụng loại các phim đã tương tác và xếp các phim còn lại. Nếu số phim có điểm tương đồng còn ít, hệ thống bổ sung phim phổ biến vào các vị trí còn trống.
+
+Hệ thống đếm \textbf{số phim khác nhau}. Nếu người dùng mở rồi thêm cùng một phim vào Yêu thích, hệ thống vẫn tính phim đó một lần. Mốc ba phim là điểm chuyển sang ItemKNN dựa trên kết quả ở mục 5. Khi người dùng mở lại ứng dụng, Neo4j cung cấp lựa chọn ban đầu hoặc lịch sử đã lưu để ứng dụng tính danh sách tương ứng.
+
+\textbf{Vai trò của LightGCN.} Đồ án đã huấn luyện mô hình học sâu này trên Kion và dùng nó để tạo danh sách gợi ý trong thí nghiệm. Bản demo dùng ItemKNN ở mốc từ ba phim vì phương pháp này đạt điểm cao hơn LightGCN trên cùng nhóm người dùng. Kết quả được trình bày ở mục 5.
+
+\clearpage
+
+\section{Đánh giá kết quả dự đoán}\label{ux111uxe1nh-giuxe1-kux1ebft-quux1ea3-dux1ef1-ux111ouxe1n}
+
+\subsection{Cho hệ thống biết lịch sử cũ, rồi kiểm tra bằng dữ liệu về sau}\label{cho-hux1ec7-thux1ed1ng-biux1ebft-lux1ecbch-sux1eed-cux169-rux1ed3i-kiux1ec3m-tra-bux1eb1ng-dux1eef-liux1ec7u-vux1ec1-sau}
+
+Ví dụ, ta chỉ cho hệ thống biết Mai từng xem gì đến đầu tháng 8 và yêu cầu gợi ý 10 phim. Sau khi có danh sách, ta mở dữ liệu về sau để xem Mai thực sự có bản ghi xem những phim nào. Trong bài thử này, một gợi ý được tính là đúng khi phim đó xuất hiện trong phần dữ liệu dùng để kiểm tra.
+
+Đồ án thực hiện bài thử này trên Kion theo ba khoảng thời gian trong năm 2021.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2421}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.7579}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Khoảng thời gian
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Vai trò
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Đến hết \textbf{04/08} & Dùng lịch sử xem để huấn luyện các phương pháp và lập kho \textbf{11.531 phim} đã xuất hiện trong tập huấn luyện. \\
+\textbf{05--14/08} & Thử và chọn cấu hình, chẳng hạn trọng số của điểm thể loại hoặc số phim tương đồng dùng trong ItemKNN. \\
+\textbf{15--22/08} & Giữ cấu hình đã chọn và chấm điểm trên các bản ghi xem ở khoảng thời gian này. \\
+\end{longtable}
+
+Với mỗi người, các phương pháp xếp hạng cùng một kho phim và loại các phim đã có trong lịch sử huấn luyện của người đó. Phần dùng để chấm gồm những phim người đó có bản ghi xem trong kỳ kiểm tra và thuộc kho ứng viên. Mỗi người được đưa vào phép chấm có ít nhất một phim như vậy.
+
+\subsection{Chấm một danh sách gợi ý}\label{chux1ea5m-mux1ed9t-danh-suxe1ch-gux1ee3i-uxfd}
+
+Giả sử Mai có \textbf{4 phim} trong phần dữ liệu dùng để chấm. Danh sách A tìm đúng 2 phim ở hạng \textbf{1 và 3}. Danh sách B cũng tìm đúng 2 phim nhưng ở hạng \textbf{7 và 10}. Hai câu hỏi dưới đây cho thấy vì sao cần cả hai chỉ số.
+
+\textbf{Recall@10 đo danh sách tìm lại được bao nhiêu phim.} Gọi \(H\) là số phim đúng trong 10 gợi ý đầu và \(M\) là tổng số phim của người dùng trong phần dữ liệu dùng để chấm. Công thức là \(\mathrm{Recall}@10=H/M\). Cả A và B đều có Recall@10 bằng \textbf{2/4 = 0,50}. \cite{recall}
+
+\textbf{NDCG@10 đo phim đúng được xếp cao đến đâu.} Một phim đúng ở hạng \(r\) đóng góp \(1/\log_2(r+1)\) điểm. Phim ở hạng 1 đóng góp 1 điểm, phim ở hạng 3 đóng góp 0,5 điểm. Cộng các điểm trong 10 vị trí đầu được \textbf{DCG@10}. Sau đó chia cho \textbf{IDCG@10}, tức số điểm nếu xếp các phim đúng lên những vị trí đầu tiên. Bước này đưa kết quả về thang từ 0 đến 1. \cite{ndcg}\cite{ndcgmath}
+
+\[
+\mathrm{DCG}@10=\sum_{r=1}^{10}\frac{y_r}{\log_2(r+1)}
+\qquad
+\mathrm{NDCG}@10=\frac{\mathrm{DCG}@10}{\mathrm{IDCG}@10}
+\]
+
+Trong công thức, \(y_r\) bằng 1 nếu phim ở hạng \(r\) là phim đúng và bằng 0 với các vị trí còn lại. Với Mai, điểm lý tưởng là \textbf{2,562}, tính bằng cách đặt cả 4 phim đúng vào hạng 1 đến 4. Chia điểm thực tế cho cùng mức lý tưởng này cho kết quả sau.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2222}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2222}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2222}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Danh sách
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Hạng của hai phim đúng
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Recall@10
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Điểm DCG@10
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+NDCG@10
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A & 1 và 3 & 0,50 & 1,500 & 0,586 \\
+B & 7 và 10 & 0,50 & 0,622 & 0,243 \\
+\end{longtable}
+
+Hai danh sách tìm đúng số phim như nhau. NDCG@10 chấm A cao hơn vì Mai thấy các phim đúng sớm hơn khi đọc từ đầu danh sách.
+
+\clearpage
+
+\subsection{Từ điểm của từng người đến kết quả thực nghiệm}\label{tux1eeb-ux111iux1ec3m-cux1ee7a-tux1eebng-ngux1b0ux1eddi-ux111ux1ebfn-kux1ebft-quux1ea3-thux1ef1c-nghiux1ec7m}
+
+Hệ thống tính Recall@10 và NDCG@10 riêng cho từng người rồi lấy trung bình trong nhóm. Ví dụ, Recall@10 \textbf{0,11837} của ItemKNN là trung bình của các tỷ lệ tìm lại phim trên \textbf{3.000 người} có từ ba phim trong lịch sử huấn luyện. Bốn phương pháp dưới đây được chấm trên cùng 3.000 người và cùng kho phim.
+
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+Phương pháp & Recall@10 & NDCG@10 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Độ phổ biến & 0,09325 & 0,07067 \\
+Thể loại và độ phổ biến, có xét tỷ lệ xem & 0,09691 & 0,07460 \\
+LightGCN & 0,10724 & 0,08126 \\
+\textbf{ItemKNN} & \textbf{0,11837} & \textbf{0,08673} \\
+\end{longtable}
+
+\subsection{Kết quả dẫn đến lựa chọn nào trong ứng dụng?}\label{kux1ebft-quux1ea3-dux1eabn-ux111ux1ebfn-lux1ef1a-chux1ecdn-nuxe0o-trong-ux1ee9ng-dux1ee5ng}
+
+\textbf{ItemKNN đạt kết quả cao hơn LightGCN trong phép thử này.} Trên cùng 3.000 người có từ ba phim trong lịch sử, ItemKNN đạt điểm cao hơn ở cả Recall@10 và NDCG@10. NDCG@10 là \textbf{0,08673} với ItemKNN và \textbf{0,08126} với LightGCN, chênh khoảng \textbf{0,00548 điểm}.
+
+Với nhóm \textbf{1--2 phim}, cách theo thể loại đạt NDCG@10 \textbf{0,12726}, cao hơn ItemKNN \textbf{0,10241}. Đồ án chọn quy tắc theo kết quả ở tập chọn cấu hình và dùng tập kiểm tra để đo lại. Quy tắc đưa vào ứng dụng là dùng thể loại khi lịch sử còn ngắn và chuyển sang ItemKNN từ phim thứ ba.
+
+Trên mẫu kiểm tra \textbf{9.000 người}, mỗi nhóm lịch sử có 3.000 người, quy tắc này đạt NDCG@10 \textbf{0,12425}. Dùng độ phổ biến cho cả ba nhóm đạt \textbf{0,11781}. Mức tăng tương đối là khoảng \textbf{5,47\%}, tính bằng cách lấy chênh lệch \((0{,}12425-0{,}11781)\) chia cho mốc so sánh \(0{,}11781\).
+
+\reportimage{1.00}{images/ket-qua-ndcg-kion.png}{\textbf{Hình 2.} NDCG@10 từ các lần chạy thực nghiệm. Bên trái so sánh bốn cách trên cùng nhóm 3.000 người. Bên phải so sánh quy tắc chọn theo lịch sử với độ phổ biến trên mẫu 9.000 người chia đều ba nhóm.}
+
+Kion lưu \textbf{ngày xem gần nhất} theo cặp người dùng và phim. Vì vậy, kết quả phản ánh khả năng xếp hạng phim có bản ghi xem ở kỳ sau. Bước chọn thể loại của hồ sơ mới được kiểm tra qua luồng demo ở mục 6. \cite{kion}
+
+\clearpage
+
+\section{Demo một hồ sơ từ đầu đến cuối}\label{demo-mux1ed9t-hux1ed3-sux1a1-tux1eeb-ux111ux1ea7u-ux111ux1ebfn-cuux1ed1i}
+
+Luồng dưới đây được kiểm thử qua giao diện Streamlit trên một Neo4j tạm, với mẫu Kion 2.118 phim và bảng tương đồng ItemKNN đã tạo. Hồ sơ \texttt{20000001} bắt đầu với lịch sử trống.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1600}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3300}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5100}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Bước
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Thao tác
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Kết quả quan sát được
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{0 phim} & Chọn Hoạt hình, Phiêu lưu và Hài. & Cả 10 phim gợi ý đều khớp ít nhất một lựa chọn. \emph{Devyataev} đứng đầu và khớp thể loại Phiêu lưu. \\
+\textbf{1 phim} & Bấm Xem phim đối với \emph{Devyataev}. & Neo4j lưu lượt mở. App loại phim vừa mở và cập nhật danh sách theo lịch sử. \emph{The Wrath of Man} lên đầu. \\
+\textbf{2 phim} & Thêm \emph{The Wrath of Man} vào Yêu thích. & App vẫn xếp hạng theo thể loại. \emph{Eight Hundred} đứng hạng 6. \\
+\textbf{3 phim} & Bấm Xem phim đối với \emph{The Great-Grandmother of Easy Behavior}. & App chuyển sang ItemKNN. \emph{Eight Hundred} lên hạng 1 với lý do gợi ý là tương đồng với \emph{The Wrath of Man}, phim hồ sơ vừa thêm vào Yêu thích. \\
+\textbf{Mở phiên mới} & Mở lại cùng mã hồ sơ. & Neo4j giữ lịch sử và ứng dụng trả lại cùng thứ tự top 10 ở mốc ba phim. \\
+\end{longtable}
+
+\reportimage{1.00}{images/demo-01-chon-the-loai.png}{\textbf{Hình 3a.} Hồ sơ mới chọn ba thể loại trên ứng dụng.}
+
+\reportimage{1.00}{images/demo-02-goi-y-ban-dau.png}{\textbf{Hình 3b.} Danh sách đầu tiên ghi rõ thể loại đã chọn làm lý do gợi ý.}
+
+\reportimage{1.00}{images/demo-truoc-itemknn.png}{\textbf{Hình 4a.} Sau hai phim tương tác, Eight Hundred ở hạng 6.}
+
+\reportimage{1.00}{images/demo-03-sau-ba-phim.png}{\textbf{Hình 4b.} Từ phim thứ ba, ItemKNN đưa Eight Hundred lên hạng 1 nhờ tín hiệu đồng xem với The Wrath of Man.}
+
+Một ca kiểm tra riêng xác nhận rằng bấm \textbf{Bỏ qua} cho đúng top 10 phim phổ biến và lần mở sau vẫn nhớ lựa chọn đó. Luồng cập nhật theo lịch sử ở phiên bản trước đã chạy trên \texttt{kion-learning}. Bước chọn thể loại mới được xác nhận trên Neo4j tạm và còn chờ chạy lại trên \texttt{kion-learning}.
+
+\section{Dự định trong tương lai}\label{dux1ef1-ux111ux1ecbnh-trong-tux1b0ux1a1ng-lai}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Tìm hiểu vì sao LightGCN đạt điểm thấp hơn ItemKNN trong phép thử hiện tại.} Giữ nguyên dữ liệu và cách đánh giá trên Kion, thử các cấu hình LightGCN khác về số lớp và số chiều biểu diễn. So sánh kết quả theo độ dài lịch sử để xem chênh lệch xuất hiện ở những nhóm người dùng nào.
+\item
+  \textbf{Phát triển bản demo thành ứng dụng hoàn chỉnh.} Hoàn thiện luồng tạo hồ sơ và chọn thể loại, thêm tìm kiếm và trang chi tiết phim, đồng thời cho người dùng xem lại lịch sử và quản lý danh sách Yêu thích. Kiểm tra một người có thể cài đặt ứng dụng trên máy khác và đi hết luồng từ tạo hồ sơ đến nhận danh sách đã cập nhật.
+\item
+  \textbf{Thử thêm các phương pháp gợi ý.} Khảo sát \textbf{EASE}, một mô hình tuyến tính học mối liên hệ giữa các phim từ lịch sử tương tác, và \textbf{SASRec}, một mô hình dùng thứ tự các phim đã tương tác để dự đoán phim tiếp theo. Đánh giá các phương pháp trên cùng các mốc thời gian và kho phim với ItemKNN để xem cách nào cải thiện kết quả. \cite{ease}\cite{sasrec}
+\end{enumerate}
+
+\begin{thebibliography}{99}
+\bibitem{neo4j} Neo4j. \href{https://neo4j.com/docs/getting-started/appendix/graphdb-concepts/graphdb-vs-nosql/}{\emph{Transition from NoSQL to graph database.}}
+\bibitem{cypher} Neo4j. \href{https://neo4j.com/docs/getting-started/cypher/}{\emph{What is Cypher?}}
+\bibitem{itemknn} Sarwar, B. và cộng sự (2001). \href{https://doi.org/10.1145/371920.372071}{\emph{Item-Based Collaborative Filtering Recommendation Algorithms.}}
+\bibitem{lightgcn} He, X. và cộng sự (2020). \href{https://arxiv.org/abs/2002.02126}{\emph{LightGCN: Simplifying and Powering Graph Convolution Network for Recommendation.}}
+\bibitem{beyond} Jiang, H. và cộng sự (2025). \href{https://doi.org/10.1145/3705328.3748076}{\emph{Beyond Immediate Click: Engagement-Aware and MoE-Enhanced Transformers for Sequential Movie Recommendation.}}
+\bibitem{movielens} GroupLens. \href{https://grouplens.org/datasets/movielens/1m/}{\emph{MovieLens 1M Dataset.}}
+\bibitem{kion} Petrov, A. và cộng sự (2022). \href{https://github.com/irsafilo/KION_DATASET}{\emph{MTS Kion Implicit Contextualised Sequential Dataset for Movie Recommendation.}}
+\bibitem{recall} Manning, C. D., Raghavan, P. và Schütze, H. (2008). \href{https://nlp.stanford.edu/IR-book/pdf/irbookonlinereading.pdf}{\emph{Introduction to Information Retrieval, mục 8.3.}}
+\bibitem{ndcg} Järvelin, K. và Kekäläinen, J. (2002). \href{https://doi.org/10.1145/582415.582418}{\emph{Cumulated Gain-Based Evaluation of IR Techniques.}}
+\bibitem{ndcgmath} Wang, Y. và cộng sự (2013). \href{https://proceedings.mlr.press/v30/Wang13.pdf}{\emph{A Theoretical Analysis of NDCG Type Ranking Measures.}}
+\bibitem{ease} Steck, H. (2019). \href{https://arxiv.org/abs/1905.03375}{\emph{Embarrassingly Shallow Autoencoders for Sparse Data.}}
+\bibitem{sasrec} Kang, W.-C. và McAuley, J. (2018). \href{https://arxiv.org/abs/1808.09781}{\emph{Self-Attentive Sequential Recommendation.}}
+\end{thebibliography}
+\end{document}

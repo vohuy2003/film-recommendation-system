@@ -1,0 +1,65 @@
+{
+  "selection_sha256": "c1f32386886fe866a0d221bbcbd3b6436cf27d735ca97fa3f3c4bd6987f57523",
+  "checkpoint_sha256": "010413a108245aaaafd78e8a2fc432e4bfef1436fb9f49cff3479032c7ba982c",
+  "test_cohort_sha256": "741bb773713cc1ef9ba277356e4aeea007026a826ccf0766bb89b3473171f0a4",
+  "test_top10_sha256": "49443fe404f47f3071a968072ed11214b668206c975e5b8254a97d161523a290",
+  "test_watch": {
+    "3+": {
+      "users": 3000,
+      "recall_at_10": 0.12611972111121247,
+      "ndcg_at_10": 0.09201872693167026,
+      "hits_outside_train_top100": 179,
+      "ndcg_at_10_outside_train_top100": 0.01154526906989413
+    },
+    "3-5": {
+      "users": 914,
+      "recall_at_10": 0.1761787122304801,
+      "ndcg_at_10": 0.12498309632990312,
+      "hits_outside_train_top100": 21,
+      "ndcg_at_10_outside_train_top100": 0.006312159048812919
+    },
+    "6-10": {
+      "users": 767,
+      "recall_at_10": 0.11593389347626638,
+      "ndcg_at_10": 0.08380578725183656,
+      "hits_outside_train_top100": 28,
+      "ndcg_at_10_outside_train_top100": 0.006961125594706609
+    },
+    "11+": {
+      "users": 1319,
+      "recall_at_10": 0.09735445341825862,
+      "ndcg_at_10": 0.0739519271624872,
+      "hits_outside_train_top100": 130,
+      "ndcg_at_10_outside_train_top100": 0.017837233137170123
+    }
+  },
+  "data_load_seconds": 4.3420582999988255,
+  "test_seconds_after_load": 1.700655500000721,
+  "memory": {
+    "process_peak_rss_mib": 967.4296875,
+    "cuda_peak_allocated_mib": 67.84033203125,
+    "cuda_peak_reserved_mib": 74.0
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "torch": "2.11.0+cu128",
+    "os": "Windows-11-10.0.22000-SP0",
+    "device": "cuda",
+    "cpu": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "cuda_runtime": "12.8",
+    "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+    "threads": 3,
+    "argv": [
+      "prototype-kion/mult_vae.py",
+      "test",
+      "--out",
+      "prototype-kion/results/mult_vae/seed_43",
+      "--device",
+      "cuda",
+      "--threads",
+      "3"
+    ]
+  }
+}

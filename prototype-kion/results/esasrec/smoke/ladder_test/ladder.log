@@ -1,0 +1,30 @@
+2026-12-10 23:15:44 ladder run (pid 9772)
+2026-12-10 23:15:44 E0: Popular-7-days
+2026-12-10 23:16:13 E0: val_full NDCG@10 0.10723, val3k 0.11162
+2026-12-10 23:16:13 E2: start (eSASRec base: LiGR, sampled softmax 256, d256, 2x2, len 50)
+2026-12-10 23:17:34 E2: done | best val_full NDCG@10 0.07391 (val3k 0.07373) at epoch 1 of 2 | 0.9 min
+2026-12-10 23:17:34 E2: KEPT; current best = E2
+2026-12-10 23:17:34 E3a: start (loss = full softmax)
+2026-12-10 23:18:59 E3a: done | best val_full NDCG@10 0.07799 (val3k 0.07801) at epoch 1 of 2 | 1.0 min
+2026-12-10 23:19:04 E3a: KEPT (gain +0.00408, CI +0.00352..+0.00463 vs E2); current best = E3a
+2026-12-10 23:19:04 E3b: start (loss = gBCE t=0.75, 256 neg)
+2026-12-10 23:20:26 E3b: done | best val_full NDCG@10 0.04291 (val3k 0.04447) at epoch 1 of 2 | 0.9 min
+2026-12-10 23:20:32 E3b: not kept (gain -0.03508, CI -0.03647..-0.03369 vs E3a); current best = E3a
+2026-12-10 23:20:32 E3c: start (sampled softmax, 1024 negatives)
+2026-12-10 23:21:58 E3c: done | best val_full NDCG@10 0.07788 (val3k 0.07800) at epoch 1 of 2 | 1.0 min
+2026-12-10 23:22:04 E3c: not kept (gain -0.00011, CI -0.00028..+0.00006 vs E3a); current best = E3a
+2026-12-10 23:22:04 E4: start (+ CatFeaturesItemNet (static metadata))
+2026-12-10 23:23:35 E4: done | best val_full NDCG@10 0.09069 (val3k 0.09221) at epoch 2 of 2 | 1.0 min
+2026-12-10 23:23:41 E4: KEPT (gain +0.01269, CI +0.01170..+0.01368 vs E3a); current best = E4
+2026-12-10 23:23:41 E6: start (session_max_len 100)
+2026-12-10 23:25:35 E6: done | best val_full NDCG@10 0.08899 (val3k 0.08879) at epoch 2 of 2 | 1.5 min
+2026-12-10 23:25:42 E6: not kept (gain -0.00169, CI -0.00238..-0.00101 vs E4); current best = E4
+2026-12-10 23:25:42 E7: popularity blend on E4 best checkpoint
+2026-12-10 23:28:39 E7: lambda*=1.0 | half B gain +0.01747 CI [0.015905666695725296, 0.019031957565448822] | val_full NDCG@10 0.10927 (lambda 0: 0.09069) | KEPT
+2026-12-10 23:28:39 E9: start (inputs without watched_pct < 15 events (labels unchanged))
+2026-12-10 23:30:00 E9: done | best val_full NDCG@10 0.08675 (val3k 0.08900) at epoch 2 of 2 | 1.0 min
+2026-12-10 23:30:06 E9: not kept (gain -0.00393, CI -0.00476..-0.00312 vs E4); current best = E4
+2026-12-10 23:30:06 E1: start (ablation: vanilla SASRec layers, sampled softmax 256, IDs only)
+2026-12-10 23:31:24 E1: done | best val_full NDCG@10 0.07825 (val3k 0.07902) at epoch 1 of 2 | 0.9 min
+2026-12-10 23:31:30 E1: not kept (gain -0.01243, CI -0.01335..-0.01152 vs E4); current best = E4
+2026-12-10 23:32:44 ladder finished: SUMMARY.md, candidate_config.json and exports written

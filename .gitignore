@@ -1,0 +1,59 @@
+# ---- Môi trường & bí mật ----
+.venv*/
+venv/
+.env
+.env.*
+!.env.example
+*.dpapi
+*.pem
+*.key
+
+# ---- Không thuộc repo này ----
+_archive/
+web-app/
+tools/
+
+# ---- Dữ liệu (tải riêng, xem README) ----
+data/**
+!data/
+!data/kion-learning/
+!data/kion-learning/README.md
+!data/kion-learning/prepare_sample.py
+recall-investigation/_transfer/
+*.zip
+*.csv
+*.dat
+*.pkl
+*.parquet
+
+# ---- Checkpoint / trọng số / kết quả lớn ----
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+!prototype-kion/results/itemknn_neighbors.npz
+*.run.lock
+
+# ---- Build / tạm ----
+__pycache__/
+*.py[cod]
+node_modules/
+build/
+roadmap-giai-doan-1/build/
+*.aux
+*.log
+!prototype-kion/results/**/*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.inspect.ndjson
+**/.slide-build/**/*.png
+**/.slide-build/**/*.pptx
+**/.codex-ppt-build/**/*.png
+**/.codex-ppt-build/**/*.pptx
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+.claude/

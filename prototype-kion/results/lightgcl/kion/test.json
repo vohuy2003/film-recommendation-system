@@ -1,0 +1,126 @@
+{
+  "trial": "trial_01",
+  "config": {
+    "dimensions": 32,
+    "layers": 2,
+    "rank": 5,
+    "power_iterations": 2,
+    "temperature": 0.2,
+    "lambda_cl": 0.02,
+    "lambda_l2": 1e-07,
+    "learning_rate": 0.005,
+    "batch_size": 65536,
+    "query_block": 64,
+    "candidate_block": 32768,
+    "anchor_budget": 64,
+    "epochs": 16,
+    "patience": 4,
+    "seed": 42
+  },
+  "epoch": 9,
+  "step": 459,
+  "variant": "sampled-anchors-all-node",
+  "environment": {
+    "model_source": "HKUDS/LightGCL@5590453ad86782f58017e58d0b698d7f32175be3",
+    "platform": "Windows-11-10.0.22000-SP0",
+    "python": "3.13.12",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "torch": "2.11.0+cu128",
+    "device": "cuda",
+    "threads": 3,
+    "torch_cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+  },
+  "preparation_seconds": 0.664588099998582,
+  "ranking_and_metrics_seconds": 1.0562702000006539,
+  "test_cohort_sha256": "741bb773713cc1ef9ba277356e4aeea007026a826ccf0766bb89b3473171f0a4",
+  "memory": {
+    "process_rss_peak_bytes": 892461056,
+    "process_rss_bytes": 882163712,
+    "cuda_allocated_peak_bytes": 479921152,
+    "cuda_reserved_peak_bytes": 507510784
+  },
+  "test": {
+    "watch": {
+      "all": {
+        "users": 3000,
+        "recall_at_10": 0.09881493097360902,
+        "ndcg_at_10": 0.07118233585774689,
+        "outside_top100_hits": 33,
+        "outside_top100_users_with_hit": 32,
+        "outside_top100_recall_contribution": 0.0027797389157683274,
+        "outside_top100_ndcg_contribution": 0.0016640401840985568
+      },
+      "3-5": {
+        "users": 914,
+        "recall_at_10": 0.13751890169027103,
+        "ndcg_at_10": 0.09419527288640608,
+        "outside_top100_hits": 8,
+        "outside_top100_users_with_hit": 8,
+        "outside_top100_recall_contribution": 0.003355688804266485,
+        "outside_top100_ndcg_contribution": 0.0020250671274649927
+      },
+      "6-10": {
+        "users": 767,
+        "recall_at_10": 0.09622791677876423,
+        "ndcg_at_10": 0.07061836663215836,
+        "outside_top100_hits": 9,
+        "outside_top100_users_with_hit": 8,
+        "outside_top100_recall_contribution": 0.0028176155294799368,
+        "outside_top100_ndcg_contribution": 0.0015118271636813917
+      },
+      "11+": {
+        "users": 1319,
+        "recall_at_10": 0.07349939697240877,
+        "ndcg_at_10": 0.055563488209401116,
+        "outside_top100_hits": 16,
+        "outside_top100_users_with_hit": 16,
+        "outside_top100_recall_contribution": 0.0023586096050752874,
+        "outside_top100_ndcg_contribution": 0.001502378895564094
+      }
+    },
+    "deep": {
+      "all": {
+        "users": 1764,
+        "recall_at_10": 0.11485154449886169,
+        "ndcg_at_10": 0.07874724509914094,
+        "outside_top100_hits": 14,
+        "outside_top100_users_with_hit": 14,
+        "outside_top100_recall_contribution": 0.0026463996555481425,
+        "outside_top100_ndcg_contribution": 0.0016953676318897655
+      },
+      "3-5": {
+        "users": 485,
+        "recall_at_10": 0.15420962199312716,
+        "ndcg_at_10": 0.09945988930195004,
+        "outside_top100_hits": 3,
+        "outside_top100_users_with_hit": 3,
+        "outside_top100_recall_contribution": 0.0033505154639175256,
+        "outside_top100_ndcg_contribution": 0.0028670916988792153
+      },
+      "6-10": {
+        "users": 425,
+        "recall_at_10": 0.11722604193192426,
+        "ndcg_at_10": 0.07893103357430356,
+        "outside_top100_hits": 3,
+        "outside_top100_users_with_hit": 3,
+        "outside_top100_recall_contribution": 0.003155080213903743,
+        "outside_top100_ndcg_contribution": 0.001377941351328242
+      },
+      "11+": {
+        "users": 854,
+        "recall_at_10": 0.09131778689491514,
+        "ndcg_at_10": 0.06689274563742371,
+        "outside_top100_hits": 8,
+        "outside_top100_users_with_hit": 8,
+        "outside_top100_recall_contribution": 0.0019933722499740425,
+        "outside_top100_ndcg_contribution": 0.0011878969020873824
+      }
+    },
+    "coverage": {
+      "distinct_films": 690,
+      "outside_top100_slot_fraction": 0.09743333333333333
+    }
+  }
+}

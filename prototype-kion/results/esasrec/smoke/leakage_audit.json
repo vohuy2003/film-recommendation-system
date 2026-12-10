@@ -1,0 +1,48 @@
+{
+  "cutoff": "2021-08-05",
+  "offsets": {
+    "max_offset_seconds": 1024,
+    "all_offsets_within_same_day": true,
+    "max_event_datetime": "2021-08-04 00:10:42",
+    "max_event_date": "2021-08-04 00:00:00"
+  },
+  "datasets": {
+    "rectools_dataset_max_datetime": "2021-08-04 00:10:42",
+    "preparator_train_max_datetime": "2021-08-04 00:10:42"
+  },
+  "scoring_inputs": {
+    "val3k": {
+      "users": 3000,
+      "scoring_inputs_checked": 40605,
+      "latest_input_date": "2021-08-04 00:00:00",
+      "label_seen_overlap": 0
+    },
+    "val_full": {
+      "users": 66747,
+      "scoring_inputs_checked": 905340,
+      "latest_input_date": "2021-08-04 00:00:00",
+      "label_seen_overlap": 0
+    }
+  },
+  "mult_vae_val3k_rescored": {
+    "ndcg_at_10": 0.10631086455058562,
+    "recall_at_10": 0.14565439400908659,
+    "expected_ndcg_at_10": 0.10631086455058562
+  },
+  "pop7": {
+    "val3k": {
+      "ndcg_at_10": 0.11161681648932097,
+      "recall_at_10": 0.15186721936224043
+    },
+    "val_full": {
+      "ndcg_at_10": 0.10722664209261926,
+      "recall_at_10": 0.14681154921934228
+    }
+  },
+  "esasrec_1ep_rescored_val3k": {
+    "device": "cpu",
+    "ndcg_at_10": 0.12649779504715117,
+    "recall_at_10": 0.1769328922198876,
+    "logged_ndcg_at_10": 0.12649779504715117
+  }
+}

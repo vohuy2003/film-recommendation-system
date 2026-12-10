@@ -1,0 +1,74 @@
+{
+  "input": {
+    "counts": {
+      "train_users": 645560,
+      "train_items": 11531,
+      "train_interactions": 3341444,
+      "validation_interactions": 420872,
+      "test_interactions": 374818
+    },
+    "user_ids_sha256": "b7fcbaf3efd986561dbb17077f3a2b6fe939e525799c2e8c4e0057dad7505ff5",
+    "film_ids_sha256": "4024a2f9aabec92ad100be9008092e334bdcdda0909caedd689124402727e874",
+    "edge_users_sha256": "f25246d7cb0264dc456aeecc34d5afef93b6975d0fd175ca90afe380dd0109fa",
+    "edge_films_sha256": "4e6927d10b1f14a997d8598847b7edfc3a2fd8fb9f14c33067b6f84679a18350",
+    "validation_users_sha256": "4b36c5f3767f6989dd6b1a2d89b28c6fd61c1d78070117b4446389fd9af12046",
+    "archive_sha256": "fddc5b2215bfff49bcfa21e464441f1fc6dc30f8f4afe41d3f23bf3fc45f3542"
+  },
+  "environment": {
+    "model_source": "HKUDS/LightGCL@5590453ad86782f58017e58d0b698d7f32175be3",
+    "platform": "Windows-11-10.0.22000-SP0",
+    "python": "3.13.12",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "torch": "2.11.0+cu128",
+    "device": "cuda",
+    "threads": 3,
+    "torch_cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+  },
+  "load_seconds": 3.6667517999994743,
+  "graph_seconds": 0.5225382000007812,
+  "svd_seconds": 0.8974106000005122,
+  "memory": {
+    "process_rss_peak_bytes": 968491008,
+    "process_rss_bytes": 942329856,
+    "cuda_allocated_peak_bytes": 70297600,
+    "cuda_reserved_peak_bytes": 77594624
+  },
+  "planned_configs": [
+    {
+      "dimensions": 32,
+      "layers": 2,
+      "rank": 5,
+      "power_iterations": 2,
+      "temperature": 0.2,
+      "lambda_cl": 0.02,
+      "lambda_l2": 1e-07,
+      "learning_rate": 0.005,
+      "batch_size": 65536,
+      "query_block": 64,
+      "candidate_block": 32768,
+      "anchor_budget": 64,
+      "epochs": 16,
+      "patience": 4,
+      "seed": 42
+    },
+    {
+      "dimensions": 32,
+      "layers": 2,
+      "rank": 5,
+      "power_iterations": 2,
+      "temperature": 0.2,
+      "lambda_cl": 0.2,
+      "lambda_l2": 1e-07,
+      "learning_rate": 0.005,
+      "batch_size": 65536,
+      "query_block": 64,
+      "candidate_block": 32768,
+      "anchor_budget": 64,
+      "epochs": 16,
+      "patience": 4,
+      "seed": 42
+    }
+  ]
+}

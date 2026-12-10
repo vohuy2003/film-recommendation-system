@@ -1,0 +1,25 @@
+{
+  "dataset_sha256": "synthetic-toy",
+  "environment": {
+    "python": "3.11.16",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "torch": "2.14.0+cpu",
+    "os": "Windows-10-10.0.22000-SP0",
+    "device": "cpu",
+    "cpu": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "cuda_runtime": null,
+    "gpu": null,
+    "threads": 2,
+    "argv": [
+      "prototype-kion/mult_vae.py",
+      "smoke",
+      "--out",
+      "prototype-kion/results/mult_vae/smoke_cpu",
+      "--device",
+      "cpu",
+      "--threads",
+      "2"
+    ]
+  }
+}

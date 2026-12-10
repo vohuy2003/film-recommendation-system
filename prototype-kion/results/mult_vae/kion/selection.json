@@ -1,0 +1,62 @@
+{
+  "metric": "validation 3+ watch NDCG@10",
+  "ties": "earlier epoch, then earlier trial",
+  "config": {
+    "hidden": 200,
+    "latent": 64,
+    "dropout": 0.5,
+    "batch_size": 512,
+    "eval_batch_size": 128,
+    "learning_rate": 0.001,
+    "beta_cap": 0.2,
+    "warmup_steps": 3783,
+    "max_epochs": 8,
+    "patience": 3,
+    "seed": 42
+  },
+  "trial": "trial_01",
+  "best_epoch": 8,
+  "optimizer_steps": 10088,
+  "beta": 0.2,
+  "validation_watch": {
+    "3+": {
+      "users": 3000,
+      "recall_at_10": 0.14565439400908659,
+      "ndcg_at_10": 0.10631086455058562,
+      "hits_outside_train_top100": 269,
+      "ndcg_at_10_outside_train_top100": 0.01783397106338464
+    },
+    "3-5": {
+      "users": 953,
+      "recall_at_10": 0.18569295866777502,
+      "ndcg_at_10": 0.13114957886973685,
+      "hits_outside_train_top100": 41,
+      "ndcg_at_10_outside_train_top100": 0.01124874738479567
+    },
+    "6-10": {
+      "users": 795,
+      "recall_at_10": 0.15217967741552652,
+      "ndcg_at_10": 0.10960859928261792,
+      "hits_outside_train_top100": 49,
+      "ndcg_at_10_outside_train_top100": 0.011897849881490702
+    },
+    "11+": {
+      "users": 1252,
+      "recall_at_10": 0.11103430421048548,
+      "ndcg_at_10": 0.08531007073419797,
+      "hits_outside_train_top100": 179,
+      "ndcg_at_10_outside_train_top100": 0.026615867633113854
+    }
+  },
+  "dataset_sha256": "fddc5b2215bfff49bcfa21e464441f1fc6dc30f8f4afe41d3f23bf3fc45f3542",
+  "validation_cohort_sha256": "4b36c5f3767f6989dd6b1a2d89b28c6fd61c1d78070117b4446389fd9af12046",
+  "catalog_sha256": "4024a2f9aabec92ad100be9008092e334bdcdda0909caedd689124402727e874",
+  "checkpoint_sha256": "52d8e564e86c5cc18e130d0fbf7246808034de92a5a7387bd8de49d41d22789d",
+  "validation_top10_sha256": "82fc1a941581b0dea3bd7eb38038220c7e6db34c3b56f4eae029fae8a1343215",
+  "tune_seconds_after_load": 447.71617180000067,
+  "memory": {
+    "process_peak_rss_mib": 1241.15625,
+    "cuda_peak_allocated_mib": 232.38330078125,
+    "cuda_peak_reserved_mib": 278.0
+  }
+}

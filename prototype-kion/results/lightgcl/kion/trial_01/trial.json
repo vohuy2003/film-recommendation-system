@@ -1,0 +1,1351 @@
+{
+  "config": {
+    "dimensions": 32,
+    "layers": 2,
+    "rank": 5,
+    "power_iterations": 2,
+    "temperature": 0.2,
+    "lambda_cl": 0.02,
+    "lambda_l2": 1e-07,
+    "learning_rate": 0.005,
+    "batch_size": 65536,
+    "query_block": 64,
+    "candidate_block": 32768,
+    "anchor_budget": 64,
+    "epochs": 16,
+    "patience": 4,
+    "seed": 42
+  },
+  "environment": {
+    "model_source": "HKUDS/LightGCL@5590453ad86782f58017e58d0b698d7f32175be3",
+    "platform": "Windows-11-10.0.22000-SP0",
+    "python": "3.13.12",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "torch": "2.11.0+cu128",
+    "device": "cuda:0",
+    "threads": 3,
+    "torch_cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "steps": 51,
+      "batches": 51,
+      "edges": 3341444,
+      "mean_total_bpr_cl": [
+        0.7973008801546577,
+        0.3069662929363398,
+        24.31053180152054
+      ],
+      "training_seconds": 5.291678199999296,
+      "validation_seconds": 0.6782535999991524,
+      "validation": {
+        "watch": {
+          "all": {
+            "users": 3000,
+            "recall_at_10": 0.08135744648946015,
+            "ndcg_at_10": 0.058678376126054504,
+            "outside_top100_hits": 13,
+            "outside_top100_users_with_hit": 13,
+            "outside_top100_recall_contribution": 0.0018611111111111113,
+            "outside_top100_ndcg_contribution": 0.0008504130495672263
+          },
+          "3-5": {
+            "users": 953,
+            "recall_at_10": 0.11487865463206491,
+            "ndcg_at_10": 0.07883282377789712,
+            "outside_top100_hits": 4,
+            "outside_top100_users_with_hit": 4,
+            "outside_top100_recall_contribution": 0.0025358516963973417,
+            "outside_top100_ndcg_contribution": 0.001082657883422621
+          },
+          "6-10": {
+            "users": 795,
+            "recall_at_10": 0.08710234605219709,
+            "ndcg_at_10": 0.06331209230417649,
+            "outside_top100_hits": 4,
+            "outside_top100_users_with_hit": 4,
+            "outside_top100_recall_contribution": 0.0020964360587002098,
+            "outside_top100_ndcg_contribution": 0.0009205941730740571
+          },
+          "11+": {
+            "users": 1252,
+            "recall_at_10": 0.05219378314099516,
+            "ndcg_at_10": 0.04039483541214634,
+            "outside_top100_hits": 5,
+            "outside_top100_users_with_hit": 5,
+            "outside_top100_recall_contribution": 0.0011980830670926517,
+            "outside_top100_ndcg_contribution": 0.0006290685448930077
+          }
+        },
+        "deep": {
+          "all": {
+            "users": 1828,
+            "recall_at_10": 0.09582423420784103,
+            "ndcg_at_10": 0.06474198426801418,
+            "outside_top100_hits": 9,
+            "outside_top100_users_with_hit": 9,
+            "outside_top100_recall_contribution": 0.002799051787016776,
+            "outside_top100_ndcg_contribution": 0.0012758545498741274
+          },
+          "3-5": {
+            "users": 515,
+            "recall_at_10": 0.1378401910926183,
+            "ndcg_at_10": 0.08994355832042397,
+            "outside_top100_hits": 3,
+            "outside_top100_users_with_hit": 3,
+            "outside_top100_recall_contribution": 0.0033009708737864077,
+            "outside_top100_ndcg_contribution": 0.001410097780220535
+          },
+          "6-10": {
+            "users": 477,
+            "recall_at_10": 0.11363130878075513,
+            "ndcg_at_10": 0.07852362867933968,
+            "outside_top100_hits": 3,
+            "outside_top100_users_with_hit": 3,
+            "outside_top100_recall_contribution": 0.004891684136967155,
+            "outside_top100_ndcg_contribution": 0.0022566474253604423
+          },
+          "11+": {
+            "users": 836,
+            "recall_at_10": 0.059780941902888504,
+            "ndcg_at_10": 0.04135364094122795,
+            "outside_top100_hits": 3,
+            "outside_top100_users_with_hit": 3,
+            "outside_top100_recall_contribution": 0.00129585326953748,
+            "outside_top100_ndcg_contribution": 0.0006335417924155487
+          }
+        },
+        "coverage": {
+          "distinct_films": 156,
+          "outside_top100_slot_fraction": 0.04066666666666666
+        }
+      },
+      "memory": {
+        "process_rss_peak_bytes": 1827520512,
+        "process_rss_bytes": 1743360000,
+        "cuda_allocated_peak_bytes": 764304896,
+        "cuda_reserved_peak_bytes": 855638016
+      }
+    },
+    {
+      "epoch": 2,
+      "steps": 102,
+      "batches": 51,
+      "edges": 3341444,
+      "mean_total_bpr_cl": [
+        0.6291797528721864,
+        0.16730356316152165,
+        22.652916299061125
+      ],
+      "training_seconds": 4.467655800001012,
+      "validation_seconds": 0.6493487000007008,
+      "validation": {
+        "watch": {
+          "all": {
+            "users": 3000,
+            "recall_at_10": 0.08232227290296562,
+            "ndcg_at_10": 0.05786129130371167,
+            "outside_top100_hits": 34,
+            "outside_top100_users_with_hit": 32,
+            "outside_top100_recall_contribution": 0.003272458097458098,
+            "outside_top100_ndcg_contribution": 0.0019526240325542137
+          },
+          "3-5": {
+            "users": 953,
+            "recall_at_10": 0.10931958531767184,
+            "ndcg_at_10": 0.07342898465084235,
+            "outside_top100_hits": 10,
+            "outside_top100_users_with_hit": 9,
+            "outside_top100_recall_contribution": 0.002756163039478884,
+            "outside_top100_ndcg_contribution": 0.0013073190240906224
+          },
+          "6-10": {
+            "users": 795,
+            "recall_at_10": 0.08859404048083293,
+            "ndcg_at_10": 0.06235438590572215,
+            "outside_top100_hits": 7,
+            "outside_top100_users_with_hit": 6,
+            "outside_top100_recall_contribution": 0.00395420093533301,
+            "outside_top100_ndcg_contribution": 0.002724074415894817
+          },
+          "11+": {
+            "users": 1252,
+            "recall_at_10": 0.057789929487934044,
+            "ndcg_at_10": 0.04315839835769421,
+            "outside_top100_hits": 17,
+            "outside_top100_users_with_hit": 17,
+            "outside_top100_recall_contribution": 0.0032325568467740993,
+            "outside_top100_ndcg_contribution": 0.0019539599896708456
+          }
+        },
+        "deep": {
+          "all": {
+            "users": 1828,
+            "recall_at_10": 0.10465038877321109,
+            "ndcg_at_10": 0.0659997486506335,
+            "outside_top100_hits": 22,
+            "outside_top100_users_with_hit": 21,
+            "outside_top100_recall_contribution": 0.004022958563439964,
+            "outside_top100_ndcg_contribution": 0.002389575839065064
+          },
+          "3-5": {
+            "users": 515,
+            "recall_at_10": 0.13793188472800125,
+            "ndcg_at_10": 0.08941321798113594,
+            "outside_top100_hits": 6,
+            "outside_top100_users_with_hit": 5,
+            "outside_top100_recall_contribution": 0.0033656957928802586,
+            "outside_top100_ndcg_contribution": 0.0016277593030004178
+          },
+          "6-10": {
+            "users": 477,
+            "recall_at_10": 0.127235804169917,
+            "ndcg_at_10": 0.08270444410749545,
+            "outside_top100_hits": 4,
+            "outside_top100_users_with_hit": 4,
+            "outside_top100_recall_contribution": 0.0047169811320754715,
+            "outside_top100_ndcg_contribution": 0.0035525779840345382
+          },
+          "11+": {
+            "users": 836,
+            "recall_at_10": 0.07126137733667323,
+            "ndcg_at_10": 0.04204511176291592,
+            "outside_top100_hits": 12,
+            "outside_top100_users_with_hit": 12,
+            "outside_top100_recall_contribution": 0.004031859952912584,
+            "outside_top100_ndcg_contribution": 0.002195297720551731
+          }
+        },
+        "coverage": {
+          "distinct_films": 409,
+          "outside_top100_slot_fraction": 0.0877
+        }
+      },
+      "memory": {
+        "process_rss_peak_bytes": 1827520512,
+        "process_rss_bytes": 1744220160,
+        "cuda_allocated_peak_bytes": 764304896,
+        "cuda_reserved_peak_bytes": 855638016
+      }
+    },
+    {
+      "epoch": 3,
+      "steps": 153,
+      "batches": 51,
+      "edges": 3341444,
+      "mean_total_bpr_cl": [
+        0.5739900946454587,
+        0.1282805766851846,
+        21.66850020530046
+      ],
+      "training_seconds": 4.522774600000048,
+      "validation_seconds": 0.640125199999602,
+      "validation": {
+        "watch": {
+          "all": {
+            "users": 3000,
+            "recall_at_10": 0.07583085629247585,
+            "ndcg_at_10": 0.05192504817477868,
+            "outside_top100_hits": 60,
+            "outside_top100_users_with_hit": 55,
+            "outside_top100_recall_contribution": 0.005352488851018263,
+            "outside_top100_ndcg_contribution": 0.0030058562419321743
+          },
+          "3-5": {
+            "users": 953,
+            "recall_at_10": 0.09819336281684285,
+            "ndcg_at_10": 0.06767389092506654,
+            "outside_top100_hits": 12,
+            "outside_top100_users_with_hit": 11,
+            "outside_top100_recall_contribution": 0.004597049796420206,
+            "outside_top100_ndcg_contribution": 0.0025191409403064065
+          },
+          "6-10": {
+            "users": 795,
+            "recall_at_10": 0.07745292902691114,
+            "ndcg_at_10": 0.0535465239209247,
+            "outside_top100_hits": 13,
+            "outside_top100_users_with_hit": 12,
+            "outside_top100_recall_contribution": 0.005212062570553136,
+            "outside_top100_ndcg_contribution": 0.0026883121008570675
+          },
+          "11+": {
+            "users": 1252,
+            "recall_at_10": 0.05777892614742968,
+            "ndcg_at_10": 0.03890769964505789,
+            "outside_top100_hits": 35,
+            "outside_top100_users_with_hit": 32,
+            "outside_top100_recall_contribution": 0.006016683988399831,
+            "outside_top100_ndcg_contribution": 0.0035779706785168913
+          }
+        },
+        "deep": {
+          "all": {
+            "users": 1828,
+            "recall_at_10": 0.08752711042865266,
+            "ndcg_at_10": 0.05619902753940806,
+            "outside_top100_hits": 31,
+            "outside_top100_users_with_hit": 30,
+            "outside_top100_recall_contribution": 0.005751363273245111,
+            "outside_top100_ndcg_contribution": 0.0032519629270596454
+          },
+          "3-5": {
+            "users": 515,
+            "recall_at_10": 0.11241447064262598,
+            "ndcg_at_10": 0.07684993688646155,
+            "outside_top100_hits": 6,
+            "outside_top100_users_with_hit": 6,
+            "outside_top100_recall_contribution": 0.0038942826321467098,
+            "outside_top100_ndcg_contribution": 0.003203748254848778
+          },
+          "6-10": {
+            "users": 477,
+            "recall_at_10": 0.09236162872970383,
+            "ndcg_at_10": 0.06228399935222493,
+            "outside_top100_hits": 7,
+            "outside_top100_users_with_hit": 7,
+            "outside_top100_recall_contribution": 0.006988120195667365,
+            "outside_top100_ndcg_contribution": 0.0033128482747766417
+          },
+          "11+": {
+            "users": 836,
+            "recall_at_10": 0.06943733083559324,
+            "ndcg_at_10": 0.04000554683552504,
+            "outside_top100_hits": 18,
+            "outside_top100_users_with_hit": 17,
+            "outside_top100_recall_contribution": 0.006189716716032505,
+            "outside_top100_ndcg_contribution": 0.0032469249430017375
+          }
+        },
+        "coverage": {
+          "distinct_films": 584,
+          "outside_top100_slot_fraction": 0.1205
+        }
+      },
+      "memory": {
+        "process_rss_peak_bytes": 1827520512,
+        "process_rss_bytes": 1744306176,
+        "cuda_allocated_peak_bytes": 764304896,
+        "cuda_reserved_peak_bytes": 855638016
+      }
+    },
+    {
+      "epoch": 4,
+      "steps": 204,
+      "batches": 51,
+      "edges": 3341444,
+      "mean_total_bpr_cl": [
+        0.5376775425347544,
+        0.10781487587916706,
+        20.740897760070197
+      ],
+      "training_seconds": 4.53885050000099,
+      "validation_seconds": 0.6371827000002668,
+      "validation": {
+        "watch": {
+          "all": {
+            "users": 3000,
+            "recall_at_10": 0.07304637794533564,
+            "ndcg_at_10": 0.04879738930506202,
+            "outside_top100_hits": 61,
+            "outside_top100_users_with_hit": 57,
+            "outside_top100_recall_contribution": 0.006911105234634647,
+            "outside_top100_ndcg_contribution": 0.004073720495697143
+          },
+          "3-5": {
+            "users": 953,
+            "recall_at_10": 0.09605475291328015,
+            "ndcg_at_10": 0.06353639758177142,
+            "outside_top100_hits": 18,
+            "outside_top100_users_with_hit": 16,
+            "outside_top100_recall_contribution": 0.008051054693237273,
+            "outside_top100_ndcg_contribution": 0.004331616262822701
+          },
+          "6-10": {
+            "users": 795,
+            "recall_at_10": 0.0763650941356999,
+            "ndcg_at_10": 0.048548838747963355,
+            "outside_top100_hits": 13,
+            "outside_top100_users_with_hit": 12,
+            "outside_top100_recall_contribution": 0.006147395581357846,
+            "outside_top100_ndcg_contribution": 0.004359518969862767
+          },
+          "11+": {
+            "users": 1252,
+            "recall_at_10": 0.053425482804927704,
+            "ndcg_at_10": 0.03773614553923885,
+            "outside_top100_hits": 30,
+            "outside_top100_users_with_hit": 29,
+            "outside_top100_recall_contribution": 0.006528339532004257,
+            "outside_top100_ndcg_contribution": 0.0036959373862464028
+          }
+        },
+        "deep": {
+          "all": {
+            "users": 1828,
+            "recall_at_10": 0.0833827804620045,
+            "ndcg_at_10": 0.052965328592926554,
+            "outside_top100_hits": 27,
+            "outside_top100_users_with_hit": 27,
+            "outside_top100_recall_contribution": 0.006040299051787016,
+            "outside_top100_ndcg_contribution": 0.004094937204175508
+          },
+          "3-5": {
+            "users": 515,
+            "recall_at_10": 0.11262290029280321,
+            "ndcg_at_10": 0.07119203630572579,
+            "outside_top100_hits": 8,
+            "outside_top100_users_with_hit": 8,
+            "outside_top100_recall_contribution": 0.008532901833872706,
+            "outside_top100_ndcg_contribution": 0.005290826490590661
+          },
+          "6-10": {
+            "users": 477,
+            "recall_at_10": 0.09690353182360341,
+            "ndcg_at_10": 0.057658808460441274,
+            "outside_top100_hits": 7,
+            "outside_top100_users_with_hit": 7,
+            "outside_top100_recall_contribution": 0.008211041229909155,
+            "outside_top100_ndcg_contribution": 0.00524343289612532
+          },
+          "11+": {
+            "users": 836,
+            "recall_at_10": 0.05765543583001402,
+            "ndcg_at_10": 0.039059175041615386,
+            "outside_top100_hits": 12,
+            "outside_top100_users_with_hit": 12,
+            "outside_top100_recall_contribution": 0.0032662147793726744,
+            "outside_top100_ndcg_contribution": 0.0027029331042187324
+          }
+        },
+        "coverage": {
+          "distinct_films": 664,
+          "outside_top100_slot_fraction": 0.1378
+        }
+      },
+      "memory": {
+        "process_rss_peak_bytes": 1827520512,
+        "process_rss_bytes": 1744306176,
+        "cuda_allocated_peak_bytes": 764304896,
+        "cuda_reserved_peak_bytes": 855638016
+      }
+    },
+    {
+      "epoch": 5,
+      "steps": 255,
+      "batches": 51,
+      "edges": 3341444,
+      "mean_total_bpr_cl": [
+        0.51691702655349,
+        0.09580605828297024,
+        20.19929101011419
+      ],
+      "training_seconds": 4.566645999999309,
+      "validation_seconds": 0.7336921000005532,
+      "validation": {
+        "watch": {
+          "all": {
+            "users": 3000,
+            "recall_at_10": 0.08590354225171305,
+            "ndcg_at_10": 0.05884059337259059,
+            "outside_top100_hits": 62,
+            "outside_top100_users_with_hit": 59,
+            "outside_top100_recall_contribution": 0.007220428781458193,
+            "outside_top100_ndcg_contribution": 0.004120123295418493
+          },
+          "3-5": {
+            "users": 953,
+            "recall_at_10": 0.10524118369405697,
+            "ndcg_at_10": 0.07229398956116635,
+            "outside_top100_hits": 18,
+            "outside_top100_users_with_hit": 17,
+            "outside_top100_recall_contribution": 0.009053736283536912,
+            "outside_top100_ndcg_contribution": 0.004588943066650747
+          },
+          "6-10": {
+            "users": 795,
+            "recall_at_10": 0.09451745778955313,
+            "ndcg_at_10": 0.06348603490650928,
+            "outside_top100_hits": 11,
+            "outside_top100_users_with_hit": 10,
+            "outside_top100_recall_contribution": 0.006036660753641885,
+            "outside_top100_ndcg_contribution": 0.004097961282474423
+          },
+          "11+": {
+            "users": 1252,
+            "recall_at_10": 0.06571437679872852,
+            "ndcg_at_10": 0.04565032772787965,
+            "outside_top100_hits": 33,
+            "outside_top100_users_with_hit": 32,
+            "outside_top100_recall_contribution": 0.0065766216988966475,
+            "outside_top100_ndcg_contribution": 0.003777338597579992
+          }
+        },
+        "deep": {
+          "all": {
+            "users": 1828,
+            "recall_at_10": 0.1056973572965485,
+            "ndcg_at_10": 0.06808206365499576,
+            "outside_top100_hits": 31,
+            "outside_top100_users_with_hit": 30,
+            "outside_top100_recall_contribution": 0.008270182285499573,
+            "outside_top100_ndcg_contribution": 0.004566501335728227
+          },
+          "3-5": {
+            "users": 515,
+            "recall_at_10": 0.13373593774079212,
+            "ndcg_at_10": 0.08640777940337349,
+            "outside_top100_hits": 9,
+            "outside_top100_users_with_hit": 9,
+            "outside_top100_recall_contribution": 0.011229773462783171,
+            "outside_top100_ndcg_contribution": 0.005878788110014962
+          },
+          "6-10": {
+            "users": 477,
+            "recall_at_10": 0.12215035581256577,
+            "ndcg_at_10": 0.0830335393278702,
+            "outside_top100_hits": 6,
+            "outside_top100_users_with_hit": 5,
+            "outside_top100_recall_contribution": 0.008211041229909155,
+            "outside_top100_ndcg_contribution": 0.0060388503814776074
+          },
+          "11+": {
+            "users": 836,
+            "recall_at_10": 0.07903713095572829,
+            "ndcg_at_10": 0.04826197094402011,
+            "outside_top100_hits": 16,
+            "outside_top100_users_with_hit": 16,
+            "outside_top100_recall_contribution": 0.006480733514226337,
+            "outside_top100_ndcg_contribution": 0.0029180106855127698
+          }
+        },
+        "coverage": {
+          "distinct_films": 733,
+          "outside_top100_slot_fraction": 0.1542
+        }
+      },
+      "memory": {
+        "process_rss_peak_bytes": 1827520512,
+        "process_rss_bytes": 1663352832,
+        "cuda_allocated_peak_bytes": 764304896,
+        "cuda_reserved_peak_bytes": 855638016
+      }
+    },
+    {
+      "epoch": 6,
+      "steps": 306,
+      "batches": 51,
+      "edges": 3341444,
+      "mean_total_bpr_cl": [
+        0.49285884032285143,
+        0.0876149407168727,
+        19.319593901618582
+      ],
+      "training_seconds": 4.890634899998986,
+      "validation_seconds": 1.0852105999983905,
+      "validation": {
+        "watch": {
+          "all": {
+            "users": 3000,
+            "recall_at_10": 0.09348894010921616,
+            "ndcg_at_10": 0.06539928683428405,
+            "outside_top100_hits": 60,
+            "outside_top100_users_with_hit": 56,
+            "outside_top100_recall_contribution": 0.005885850859380271,
+            "outside_top100_ndcg_contribution": 0.003635793203042289
+          },
+          "3-5": {
+            "users": 953,
+            "recall_at_10": 0.12193454513033551,
+            "ndcg_at_10": 0.08146532700721633,
+            "outside_top100_hits": 17,
+            "outside_top100_users_with_hit": 16,
+            "outside_top100_recall_contribution": 0.005571832854099381,
+            "outside_top100_ndcg_contribution": 0.0039382503894267095
+          },
+          "6-10": {
+            "users": 795,
+            "recall_at_10": 0.1029872926918607,
+            "ndcg_at_10": 0.07362132902231971,
+            "outside_top100_hits": 9,
+            "outside_top100_users_with_hit": 8,
+            "outside_top100_recall_contribution": 0.004682712465731333,
+            "outside_top100_ndcg_contribution": 0.0034837202677217727
+          },
+          "11+": {
+            "users": 1252,
+            "recall_at_10": 0.06580535233898523,
+            "ndcg_at_10": 0.04794923905130254,
+            "outside_top100_hits": 34,
+            "outside_top100_users_with_hit": 32,
+            "outside_top100_recall_contribution": 0.00688884940729049,
+            "outside_top100_ndcg_contribution": 0.0035021320887894587
+          }
+        },
+        "deep": {
+          "all": {
+            "users": 1828,
+            "recall_at_10": 0.11296323851620474,
+            "ndcg_at_10": 0.07362912888575215,
+            "outside_top100_hits": 32,
+            "outside_top100_users_with_hit": 31,
+            "outside_top100_recall_contribution": 0.007698842914926066,
+            "outside_top100_ndcg_contribution": 0.004681071509452067
+          },
+          "3-5": {
+            "users": 515,
+            "recall_at_10": 0.14790761288334103,
+            "ndcg_at_10": 0.09324390795776953,
+            "outside_top100_hits": 8,
+            "outside_top100_users_with_hit": 8,
+            "outside_top100_recall_contribution": 0.007885652642934195,
+            "outside_top100_ndcg_contribution": 0.005862869759434001
+          },
+          "6-10": {
+            "users": 477,
+            "recall_at_10": 0.1305139455076218,
+            "ndcg_at_10": 0.09201480881330087,
+            "outside_top100_hits": 5,
+            "outside_top100_users_with_hit": 5,
+            "outside_top100_recall_contribution": 0.006201956673654787,
+            "outside_top100_ndcg_contribution": 0.00533844452032248
+          },
+          "11+": {
+            "users": 836,
+            "recall_at_10": 0.08142252077220817,
+            "ndcg_at_10": 0.05105546794373096,
+            "outside_top100_hits": 19,
+            "outside_top100_users_with_hit": 18,
+            "outside_top100_recall_contribution": 0.008437847373254072,
+            "outside_top100_ndcg_contribution": 0.0035779698049952673
+          }
+        },
+        "coverage": {
+          "distinct_films": 695,
+          "outside_top100_slot_fraction": 0.1193
+        }
+      },
+      "memory": {
+        "process_rss_peak_bytes": 1827520512,
+        "process_rss_bytes": 1569075200,
+        "cuda_allocated_peak_bytes": 764304896,
+        "cuda_reserved_peak_bytes": 857735168
+      }
+    },
+    {
+      "epoch": 7,
+      "steps": 357,
+      "batches": 51,
+      "edges": 3341444,
+      "mean_total_bpr_cl": [
+        0.48316795962688586,
+        0.08173715976980124,
+        19.05401957207722
+      ],
+      "training_seconds": 4.958172300001024,
+      "validation_seconds": 0.7078574999995908,
+      "validation": {
+        "watch": {
+          "all": {
+            "users": 3000,
+            "recall_at_10": 0.09037137725239636,
+            "ndcg_at_10": 0.06336438078524134,
+            "outside_top100_hits": 72,
+            "outside_top100_users_with_hit": 64,
+            "outside_top100_recall_contribution": 0.007924110519110518,
+            "outside_top100_ndcg_contribution": 0.004391899526182778
+          },
+          "3-5": {
+            "users": 953,
+            "recall_at_10": 0.1200745041569682,
+            "ndcg_at_10": 0.08216467914913893,
+            "outside_top100_hits": 27,
+            "outside_top100_users_with_hit": 23,
+            "outside_top100_recall_contribution": 0.011815274616953525,
+            "outside_top100_ndcg_contribution": 0.00674350300897178
+          },
+          "6-10": {
+            "users": 795,
+            "recall_at_10": 0.1034349734821433,
+            "ndcg_at_10": 0.07137745320546961,
+            "outside_top100_hits": 13,
+            "outside_top100_users_with_hit": 11,
+            "outside_top100_recall_contribution": 0.0057490727302048055,
+            "outside_top100_ndcg_contribution": 0.003025879764513433
+          },
+          "11+": {
+            "users": 1252,
+            "recall_at_10": 0.05946671356013931,
+            "ndcg_at_10": 0.04396575705131497,
+            "outside_top100_hits": 32,
+            "outside_top100_users_with_hit": 30,
+            "outside_top100_recall_contribution": 0.006343340277046346,
+            "outside_top100_ndcg_contribution": 0.003469301755758826
+          }
+        },
+        "deep": {
+          "all": {
+            "users": 1828,
+            "recall_at_10": 0.1039116606838317,
+            "ndcg_at_10": 0.06866579546036639,
+            "outside_top100_hits": 37,
+            "outside_top100_users_with_hit": 36,
+            "outside_top100_recall_contribution": 0.00895355556187066,
+            "outside_top100_ndcg_contribution": 0.004885483033601187
+          },
+          "3-5": {
+            "users": 515,
+            "recall_at_10": 0.14047541994143936,
+            "ndcg_at_10": 0.09016366085622808,
+            "outside_top100_hits": 14,
+            "outside_top100_users_with_hit": 13,
+            "outside_top100_recall_contribution": 0.013937432578209277,
+            "outside_top100_ndcg_contribution": 0.008890689377660983
+          },
+          "6-10": {
+            "users": 477,
+            "recall_at_10": 0.12423680884241502,
+            "ndcg_at_10": 0.08489094938221985,
+            "outside_top100_hits": 5,
+            "outside_top100_users_with_hit": 5,
+            "outside_top100_recall_contribution": 0.006464011180992313,
+            "outside_top100_ndcg_contribution": 0.0029900401841967766
+          },
+          "11+": {
+            "users": 836,
+            "recall_at_10": 0.06979033091192717,
+            "ndcg_at_10": 0.046164839599609354,
+            "outside_top100_hits": 18,
+            "outside_top100_users_with_hit": 18,
+            "outside_top100_recall_contribution": 0.007303813942569923,
+            "outside_top100_ndcg_contribution": 0.003499651660365671
+          }
+        },
+        "coverage": {
+          "distinct_films": 695,
+          "outside_top100_slot_fraction": 0.12533333333333332
+        }
+      },
+      "memory": {
+        "process_rss_peak_bytes": 1827520512,
+        "process_rss_bytes": 1552314368,
+        "cuda_allocated_peak_bytes": 764304896,
+        "cuda_reserved_peak_bytes": 857735168
+      }
+    },
+    {
+      "epoch": 8,
+      "steps": 408,
+      "batches": 51,
+      "edges": 3341444,
+      "mean_total_bpr_cl": [
+        0.47467275574291384,
+        0.07829337414990907,
+        18.732438056720387
+      ],
+      "training_seconds": 4.939361000000645,
+      "validation_seconds": 0.8286822999998549,
+      "validation": {
+        "watch": {
+          "all": {
+            "users": 3000,
+            "recall_at_10": 0.10092992088468998,
+            "ndcg_at_10": 0.07391840507200824,
+            "outside_top100_hits": 88,
+            "outside_top100_users_with_hit": 78,
+            "outside_top100_recall_contribution": 0.009241297756537696,
+            "outside_top100_ndcg_contribution": 0.00558459281729241
+          },
+          "3-5": {
+            "users": 953,
+            "recall_at_10": 0.12777783032829015,
+            "ndcg_at_10": 0.09213899622320335,
+            "outside_top100_hits": 27,
+            "outside_top100_users_with_hit": 23,
+            "outside_top100_recall_contribution": 0.012984514610957424,
+            "outside_top100_ndcg_contribution": 0.007773030459946335
+          },
+          "6-10": {
+            "users": 795,
+            "recall_at_10": 0.1171945594587104,
+            "ndcg_at_10": 0.08657246293342089,
+            "outside_top100_hits": 16,
+            "outside_top100_users_with_hit": 13,
+            "outside_top100_recall_contribution": 0.0065527065527065526,
+            "outside_top100_ndcg_contribution": 0.004208864584328857
+          },
+          "11+": {
+            "users": 1252,
+            "recall_at_10": 0.07016598688620976,
+            "ndcg_at_10": 0.05201409247862807,
+            "outside_top100_hits": 45,
+            "outside_top100_users_with_hit": 42,
+            "outside_top100_recall_contribution": 0.008099240523936862,
+            "outside_top100_ndcg_contribution": 0.00479235868930266
+          }
+        },
+        "deep": {
+          "all": {
+            "users": 1828,
+            "recall_at_10": 0.12350038449920529,
+            "ndcg_at_10": 0.08317369220524833,
+            "outside_top100_hits": 49,
+            "outside_top100_users_with_hit": 46,
+            "outside_top100_recall_contribution": 0.01221953040880831,
+            "outside_top100_ndcg_contribution": 0.006435739428507663
+          },
+          "3-5": {
+            "users": 515,
+            "recall_at_10": 0.16138156880875326,
+            "ndcg_at_10": 0.10582092363153937,
+            "outside_top100_hits": 15,
+            "outside_top100_users_with_hit": 14,
+            "outside_top100_recall_contribution": 0.01883495145631068,
+            "outside_top100_ndcg_contribution": 0.010135288956698815
+          },
+          "6-10": {
+            "users": 477,
+            "recall_at_10": 0.16000088171340612,
+            "ndcg_at_10": 0.11078773137909913,
+            "outside_top100_hits": 9,
+            "outside_top100_users_with_hit": 8,
+            "outside_top100_recall_contribution": 0.009958071278825996,
+            "outside_top100_ndcg_contribution": 0.005232910595714414
+          },
+          "11+": {
+            "users": 836,
+            "recall_at_10": 0.07933824683103423,
+            "ndcg_at_10": 0.053466490207082426,
+            "outside_top100_hits": 25,
+            "outside_top100_users_with_hit": 24,
+            "outside_top100_recall_contribution": 0.00943457127667654,
+            "outside_top100_ndcg_contribution": 0.0048430137660961025
+          }
+        },
+        "coverage": {
+          "distinct_films": 748,
+          "outside_top100_slot_fraction": 0.13626666666666667
+        }
+      },
+      "memory": {
+        "process_rss_peak_bytes": 1827520512,
+        "process_rss_bytes": 1552314368,
+        "cuda_allocated_peak_bytes": 764304896,
+        "cuda_reserved_peak_bytes": 857735168
+      }
+    },
+    {
+      "epoch": 9,
+      "steps": 459,
+      "batches": 51,
+      "edges": 3341444,
+      "mean_total_bpr_cl": [
+        0.46704520513810793,
+        0.07456062040701938,
+        18.482585560314643
+      ],
+      "training_seconds": 4.959645199998704,
+      "validation_seconds": 0.9027430999994976,
+      "validation": {
+        "watch": {
+          "all": {
+            "users": 3000,
+            "recall_at_10": 0.10091793032107402,
+            "ndcg_at_10": 0.07420051793599101,
+            "outside_top100_hits": 60,
+            "outside_top100_users_with_hit": 52,
+            "outside_top100_recall_contribution": 0.005760143647488849,
+            "outside_top100_ndcg_contribution": 0.003142125916833358
+          },
+          "3-5": {
+            "users": 953,
+            "recall_at_10": 0.12923846424957466,
+            "ndcg_at_10": 0.09230883673613183,
+            "outside_top100_hits": 19,
+            "outside_top100_users_with_hit": 15,
+            "outside_top100_recall_contribution": 0.008185134208219202,
+            "outside_top100_ndcg_contribution": 0.004179629105129733
+          },
+          "6-10": {
+            "users": 795,
+            "recall_at_10": 0.11518997645114824,
+            "ndcg_at_10": 0.08354968054894926,
+            "outside_top100_hits": 11,
+            "outside_top100_users_with_hit": 8,
+            "outside_top100_recall_contribution": 0.0039016061359656196,
+            "outside_top100_ndcg_contribution": 0.002475562546309171
+          },
+          "11+": {
+            "users": 1252,
+            "recall_at_10": 0.07029832528331834,
+            "ndcg_at_10": 0.05448022073644149,
+            "outside_top100_hits": 30,
+            "outside_top100_users_with_hit": 29,
+            "outside_top100_recall_contribution": 0.005094425849793113,
+            "outside_top100_ndcg_contribution": 0.0027756541445652133
+          }
+        },
+        "deep": {
+          "all": {
+            "users": 1828,
+            "recall_at_10": 0.1194328999492787,
+            "ndcg_at_10": 0.08247858107231865,
+            "outside_top100_hits": 31,
+            "outside_top100_users_with_hit": 29,
+            "outside_top100_recall_contribution": 0.007720077454760168,
+            "outside_top100_ndcg_contribution": 0.004027982719048132
+          },
+          "3-5": {
+            "users": 515,
+            "recall_at_10": 0.15336954846663584,
+            "ndcg_at_10": 0.10259353116216112,
+            "outside_top100_hits": 10,
+            "outside_top100_users_with_hit": 9,
+            "outside_top100_recall_contribution": 0.010420711974110033,
+            "outside_top100_ndcg_contribution": 0.005644937202597612
+          },
+          "6-10": {
+            "users": 477,
+            "recall_at_10": 0.14798943842190362,
+            "ndcg_at_10": 0.10491484232215408,
+            "outside_top100_hits": 6,
+            "outside_top100_users_with_hit": 6,
+            "outside_top100_recall_contribution": 0.006254367575122292,
+            "outside_top100_ndcg_contribution": 0.003960604667922993
+          },
+          "11+": {
+            "users": 836,
+            "recall_at_10": 0.08223332717669377,
+            "ndcg_at_10": 0.057285643378011994,
+            "outside_top100_hits": 15,
+            "outside_top100_users_with_hit": 14,
+            "outside_top100_recall_contribution": 0.006892705247968406,
+            "outside_top100_ndcg_contribution": 0.0030703365125394093
+          }
+        },
+        "coverage": {
+          "distinct_films": 703,
+          "outside_top100_slot_fraction": 0.09846666666666666
+        }
+      },
+      "memory": {
+        "process_rss_peak_bytes": 1827520512,
+        "process_rss_bytes": 1471528960,
+        "cuda_allocated_peak_bytes": 764304896,
+        "cuda_reserved_peak_bytes": 857735168
+      }
+    },
+    {
+      "epoch": 10,
+      "steps": 510,
+      "batches": 51,
+      "edges": 3341444,
+      "mean_total_bpr_cl": [
+        0.4532075803155761,
+        0.07148282200141241,
+        17.89343899673315
+      ],
+      "training_seconds": 4.77158849999978,
+      "validation_seconds": 0.6961174999996729,
+      "validation": {
+        "watch": {
+          "all": {
+            "users": 3000,
+            "recall_at_10": 0.10345950697355238,
+            "ndcg_at_10": 0.07081667777221144,
+            "outside_top100_hits": 82,
+            "outside_top100_users_with_hit": 74,
+            "outside_top100_recall_contribution": 0.008562696017146482,
+            "outside_top100_ndcg_contribution": 0.004839940948208837
+          },
+          "3-5": {
+            "users": 953,
+            "recall_at_10": 0.13073582429887595,
+            "ndcg_at_10": 0.0903907865829243,
+            "outside_top100_hits": 22,
+            "outside_top100_users_with_hit": 18,
+            "outside_top100_recall_contribution": 0.010073906506225498,
+            "outside_top100_ndcg_contribution": 0.00547728401625839
+          },
+          "6-10": {
+            "users": 795,
+            "recall_at_10": 0.11713232829916048,
+            "ndcg_at_10": 0.07797514206258842,
+            "outside_top100_hits": 15,
+            "outside_top100_users_with_hit": 13,
+            "outside_top100_recall_contribution": 0.005760446108013138,
+            "outside_top100_ndcg_contribution": 0.003183294461754739
+          },
+          "11+": {
+            "users": 1252,
+            "recall_at_10": 0.07401523911022026,
+            "ndcg_at_10": 0.05137170588126971,
+            "outside_top100_hits": 45,
+            "outside_top100_users_with_hit": 43,
+            "outside_top100_recall_contribution": 0.009191773558415413,
+            "outside_top100_ndcg_contribution": 0.005406750862649558
+          }
+        },
+        "deep": {
+          "all": {
+            "users": 1828,
+            "recall_at_10": 0.1254078622350639,
+            "ndcg_at_10": 0.07958932367849725,
+            "outside_top100_hits": 47,
+            "outside_top100_users_with_hit": 46,
+            "outside_top100_recall_contribution": 0.011615391962766142,
+            "outside_top100_ndcg_contribution": 0.006314177317368301
+          },
+          "3-5": {
+            "users": 515,
+            "recall_at_10": 0.15902719987671443,
+            "ndcg_at_10": 0.09963886796982066,
+            "outside_top100_hits": 15,
+            "outside_top100_users_with_hit": 14,
+            "outside_top100_recall_contribution": 0.017605177993527506,
+            "outside_top100_ndcg_contribution": 0.00937742394460976
+          },
+          "6-10": {
+            "users": 477,
+            "recall_at_10": 0.15503425710194244,
+            "ndcg_at_10": 0.0987572421122852,
+            "outside_top100_hits": 9,
+            "outside_top100_users_with_hit": 9,
+            "outside_top100_recall_contribution": 0.01044723969252271,
+            "outside_top100_ndcg_contribution": 0.005586894462901059
+          },
+          "11+": {
+            "users": 836,
+            "recall_at_10": 0.08779332965497877,
+            "ndcg_at_10": 0.05630150979937232,
+            "outside_top100_hits": 23,
+            "outside_top100_users_with_hit": 23,
+            "outside_top100_recall_contribution": 0.008592029315713526,
+            "outside_top100_ndcg_contribution": 0.00484209826061175
+          }
+        },
+        "coverage": {
+          "distinct_films": 739,
+          "outside_top100_slot_fraction": 0.12696666666666667
+        }
+      },
+      "memory": {
+        "process_rss_peak_bytes": 1827520512,
+        "process_rss_bytes": 1483325440,
+        "cuda_allocated_peak_bytes": 764304896,
+        "cuda_reserved_peak_bytes": 857735168
+      }
+    },
+    {
+      "epoch": 11,
+      "steps": 561,
+      "batches": 51,
+      "edges": 3341444,
+      "mean_total_bpr_cl": [
+        0.44902899881196573,
+        0.06898552104152987,
+        17.767849206809988
+      ],
+      "training_seconds": 4.772330200001306,
+      "validation_seconds": 0.6948994000013045,
+      "validation": {
+        "watch": {
+          "all": {
+            "users": 3000,
+            "recall_at_10": 0.10148411189377263,
+            "ndcg_at_10": 0.07105271717437685,
+            "outside_top100_hits": 63,
+            "outside_top100_users_with_hit": 52,
+            "outside_top100_recall_contribution": 0.00621386664018243,
+            "outside_top100_ndcg_contribution": 0.0034546955871109226
+          },
+          "3-5": {
+            "users": 953,
+            "recall_at_10": 0.12736018513100172,
+            "ndcg_at_10": 0.08707766533438403,
+            "outside_top100_hits": 20,
+            "outside_top100_users_with_hit": 17,
+            "outside_top100_recall_contribution": 0.0075380548098281566,
+            "outside_top100_ndcg_contribution": 0.004376374573911595
+          },
+          "6-10": {
+            "users": 795,
+            "recall_at_10": 0.1167530098538043,
+            "ndcg_at_10": 0.08274813816133418,
+            "outside_top100_hits": 16,
+            "outside_top100_users_with_hit": 10,
+            "outside_top100_recall_contribution": 0.0050266934874680655,
+            "outside_top100_ndcg_contribution": 0.0030378271343071733
+          },
+          "11+": {
+            "users": 1252,
+            "recall_at_10": 0.07209220161158052,
+            "ndcg_at_10": 0.05142840784441046,
+            "outside_top100_hits": 27,
+            "outside_top100_users_with_hit": 25,
+            "outside_top100_recall_contribution": 0.005959754284539891,
+            "outside_top100_ndcg_contribution": 0.003017834840751449
+          }
+        },
+        "deep": {
+          "all": {
+            "users": 1828,
+            "recall_at_10": 0.12659894309043127,
+            "ndcg_at_10": 0.08207766941669245,
+            "outside_top100_hits": 41,
+            "outside_top100_users_with_hit": 37,
+            "outside_top100_recall_contribution": 0.009337553402104824,
+            "outside_top100_ndcg_contribution": 0.004888821393318803
+          },
+          "3-5": {
+            "users": 515,
+            "recall_at_10": 0.16107682231468637,
+            "ndcg_at_10": 0.09805745838223698,
+            "outside_top100_hits": 14,
+            "outside_top100_users_with_hit": 13,
+            "outside_top100_recall_contribution": 0.013398058252427186,
+            "outside_top100_ndcg_contribution": 0.00694247266409125
+          },
+          "6-10": {
+            "users": 477,
+            "recall_at_10": 0.16409206395849144,
+            "ndcg_at_10": 0.11415269679361226,
+            "outside_top100_hits": 9,
+            "outside_top100_users_with_hit": 7,
+            "outside_top100_recall_contribution": 0.008001397624039133,
+            "outside_top100_ndcg_contribution": 0.005063129150137369
+          },
+          "11+": {
+            "users": 836,
+            "recall_at_10": 0.08396697364718234,
+            "ndcg_at_10": 0.053932478775488873,
+            "outside_top100_hits": 18,
+            "outside_top100_users_with_hit": 17,
+            "outside_top100_recall_contribution": 0.007598541809068125,
+            "outside_top100_ndcg_contribution": 0.0035242577516318837
+          }
+        },
+        "coverage": {
+          "distinct_films": 696,
+          "outside_top100_slot_fraction": 0.10733333333333334
+        }
+      },
+      "memory": {
+        "process_rss_peak_bytes": 1827520512,
+        "process_rss_bytes": 1471524864,
+        "cuda_allocated_peak_bytes": 764304896,
+        "cuda_reserved_peak_bytes": 857735168
+      }
+    },
+    {
+      "epoch": 12,
+      "steps": 612,
+      "batches": 51,
+      "edges": 3341444,
+      "mean_total_bpr_cl": [
+        0.44975218154654845,
+        0.06761471717485763,
+        17.835032997709973
+      ],
+      "training_seconds": 4.756548400000611,
+      "validation_seconds": 0.6877351000002818,
+      "validation": {
+        "watch": {
+          "all": {
+            "users": 3000,
+            "recall_at_10": 0.09541908621311226,
+            "ndcg_at_10": 0.06635036769397856,
+            "outside_top100_hits": 65,
+            "outside_top100_users_with_hit": 56,
+            "outside_top100_recall_contribution": 0.007014899111609638,
+            "outside_top100_ndcg_contribution": 0.0039450430109758605
+          },
+          "3-5": {
+            "users": 953,
+            "recall_at_10": 0.1248242354590728,
+            "ndcg_at_10": 0.08668354757891514,
+            "outside_top100_hits": 23,
+            "outside_top100_users_with_hit": 18,
+            "outside_top100_recall_contribution": 0.01051112231594918,
+            "outside_top100_ndcg_contribution": 0.00563641915971628
+          },
+          "6-10": {
+            "users": 795,
+            "recall_at_10": 0.10875682365007092,
+            "ndcg_at_10": 0.07601698661411582,
+            "outside_top100_hits": 17,
+            "outside_top100_users_with_hit": 14,
+            "outside_top100_recall_contribution": 0.005562782136764262,
+            "outside_top100_ndcg_contribution": 0.003665889474355053
+          },
+          "11+": {
+            "users": 1252,
+            "recall_at_10": 0.06456716249603357,
+            "ndcg_at_10": 0.04473496635863215,
+            "outside_top100_hits": 25,
+            "outside_top100_users_with_hit": 24,
+            "outside_top100_recall_contribution": 0.00527570764297265,
+            "outside_top100_ndcg_contribution": 0.002834855784030113
+          }
+        },
+        "deep": {
+          "all": {
+            "users": 1828,
+            "recall_at_10": 0.11700737067063126,
+            "ndcg_at_10": 0.07564707315626135,
+            "outside_top100_hits": 40,
+            "outside_top100_users_with_hit": 39,
+            "outside_top100_recall_contribution": 0.010801118405057136,
+            "outside_top100_ndcg_contribution": 0.005775151128334004
+          },
+          "3-5": {
+            "users": 515,
+            "recall_at_10": 0.15724187085837574,
+            "ndcg_at_10": 0.09729451118092602,
+            "outside_top100_hits": 17,
+            "outside_top100_users_with_hit": 16,
+            "outside_top100_recall_contribution": 0.020032362459546926,
+            "outside_top100_ndcg_contribution": 0.010079325278821268
+          },
+          "6-10": {
+            "users": 477,
+            "recall_at_10": 0.1420427529154697,
+            "ndcg_at_10": 0.10011609150819421,
+            "outside_top100_hits": 8,
+            "outside_top100_users_with_hit": 8,
+            "outside_top100_recall_contribution": 0.006953179594689028,
+            "outside_top100_ndcg_contribution": 0.0055368697562992895
+          },
+          "11+": {
+            "users": 836,
+            "recall_at_10": 0.07793722123585098,
+            "ndcg_at_10": 0.048350240217775335,
+            "outside_top100_hits": 15,
+            "outside_top100_users_with_hit": 15,
+            "outside_top100_recall_contribution": 0.007309941520467837,
+            "outside_top100_ndcg_contribution": 0.003259613481156512
+          }
+        },
+        "coverage": {
+          "distinct_films": 700,
+          "outside_top100_slot_fraction": 0.1069
+        }
+      },
+      "memory": {
+        "process_rss_peak_bytes": 1827520512,
+        "process_rss_bytes": 1483337728,
+        "cuda_allocated_peak_bytes": 764304896,
+        "cuda_reserved_peak_bytes": 857735168
+      }
+    },
+    {
+      "epoch": 13,
+      "steps": 663,
+      "batches": 51,
+      "edges": 3341444,
+      "mean_total_bpr_cl": [
+        0.44049247262186647,
+        0.06604366919450655,
+        17.418372079556026
+      ],
+      "training_seconds": 4.77813900000001,
+      "validation_seconds": 0.8292978000008588,
+      "validation": {
+        "watch": {
+          "all": {
+            "users": 3000,
+            "recall_at_10": 0.10578137494321507,
+            "ndcg_at_10": 0.07287530770898087,
+            "outside_top100_hits": 62,
+            "outside_top100_users_with_hit": 53,
+            "outside_top100_recall_contribution": 0.006403637517453307,
+            "outside_top100_ndcg_contribution": 0.0034483447033342323
+          },
+          "3-5": {
+            "users": 953,
+            "recall_at_10": 0.13970924157764475,
+            "ndcg_at_10": 0.09426470236579779,
+            "outside_top100_hits": 19,
+            "outside_top100_users_with_hit": 14,
+            "outside_top100_recall_contribution": 0.007800384295662365,
+            "outside_top100_ndcg_contribution": 0.004216656179788692
+          },
+          "6-10": {
+            "users": 795,
+            "recall_at_10": 0.12240499413786404,
+            "ndcg_at_10": 0.08309642508519206,
+            "outside_top100_hits": 14,
+            "outside_top100_users_with_hit": 10,
+            "outside_top100_recall_contribution": 0.004512394718452315,
+            "outside_top100_ndcg_contribution": 0.002744273914965474
+          },
+          "11+": {
+            "users": 1252,
+            "recall_at_10": 0.06940035724165168,
+            "ndcg_at_10": 0.05010383692460833,
+            "outside_top100_hits": 29,
+            "outside_top100_users_with_hit": 29,
+            "outside_top100_recall_contribution": 0.006541367825418606,
+            "outside_top100_ndcg_contribution": 0.0033105934570818872
+          }
+        },
+        "deep": {
+          "all": {
+            "users": 1828,
+            "recall_at_10": 0.1270025683306625,
+            "ndcg_at_10": 0.08205505413598466,
+            "outside_top100_hits": 38,
+            "outside_top100_users_with_hit": 35,
+            "outside_top100_recall_contribution": 0.008958495309698812,
+            "outside_top100_ndcg_contribution": 0.004723334261413819
+          },
+          "3-5": {
+            "users": 515,
+            "recall_at_10": 0.1689570812143628,
+            "ndcg_at_10": 0.10358585129815406,
+            "outside_top100_hits": 14,
+            "outside_top100_users_with_hit": 12,
+            "outside_top100_recall_contribution": 0.014110032362459548,
+            "outside_top100_ndcg_contribution": 0.007470454985611837
+          },
+          "6-10": {
+            "users": 477,
+            "recall_at_10": 0.15780096395669962,
+            "ndcg_at_10": 0.10551538800316455,
+            "outside_top100_hits": 9,
+            "outside_top100_users_with_hit": 8,
+            "outside_top100_recall_contribution": 0.007114443906896737,
+            "outside_top100_ndcg_contribution": 0.004759179938538221
+          },
+          "11+": {
+            "users": 836,
+            "recall_at_10": 0.08358461516233077,
+            "ndcg_at_10": 0.05540560462263292,
+            "outside_top100_hits": 15,
+            "outside_top100_users_with_hit": 15,
+            "outside_top100_recall_contribution": 0.006837168679273941,
+            "outside_top100_ndcg_contribution": 0.003010576413387122
+          }
+        },
+        "coverage": {
+          "distinct_films": 706,
+          "outside_top100_slot_fraction": 0.11133333333333334
+        }
+      },
+      "memory": {
+        "process_rss_peak_bytes": 1827520512,
+        "process_rss_bytes": 1439498240,
+        "cuda_allocated_peak_bytes": 764304896,
+        "cuda_reserved_peak_bytes": 857735168
+      }
+    }
+  ],
+  "variant": "sampled-anchors-all-node",
+  "best_epoch": 9,
+  "best_step": 459,
+  "best_validation_ndcg_at_10": 0.07420051793599101,
+  "elapsed_seconds": 72.97197159999996
+}

@@ -1,0 +1,49 @@
+{
+  "protocol": "train = all film events before 2021-08-15 (train+validation); test cohort and labels from the original protocol; fixed epoch count, no validation selection",
+  "dataset_sha256": "fddc5b2215bfff49bcfa21e464441f1fc6dc30f8f4afe41d3f23bf3fc45f3542",
+  "config": {
+    "hidden": 200,
+    "latent": 64,
+    "dropout": 0.5,
+    "batch_size": 512,
+    "eval_batch_size": 128,
+    "learning_rate": 0.001,
+    "beta_cap": 0.2,
+    "warmup_steps": 4137,
+    "max_epochs": 8,
+    "patience": 3,
+    "seed": 42
+  },
+  "counts": {
+    "train_users": 705827,
+    "train_items": 11718,
+    "train_interactions": 3762316,
+    "old_catalog_items": 11531,
+    "test_users": 3000,
+    "label_positives_same": 9001,
+    "label_positives_expanded": 9326
+  },
+  "data_load_seconds": 5.450559399999975,
+  "environment": {
+    "python": "3.13.16",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "torch": "2.11.0+cu128",
+    "os": "Windows-11-10.0.22000-SP0",
+    "device": "cuda",
+    "cpu": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "cuda_runtime": "12.8",
+    "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+    "threads": 3,
+    "argv": [
+      "prototype-kion/mult_vae_trainval.py",
+      "train",
+      "--out",
+      "prototype-kion/results/mult_vae/kion_trainval_gpu",
+      "--device",
+      "cuda",
+      "--threads",
+      "3"
+    ]
+  }
+}

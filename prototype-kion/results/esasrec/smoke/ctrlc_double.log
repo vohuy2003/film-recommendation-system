@@ -1,0 +1,23 @@
+  cutoff: 2021-08-05
+  train_events: 3341444
+  train_users: 645560
+  train_items: 11531
+  max_train_datetime: 2021-08-04 00:10:42
+  pop7_window: [2021-07-29, 2021-08-05)
+  pop7_events: 285910
+  pop7_nonzero_items: 5815
+  val3k_users: 3000
+  val3k_positives: 10431
+  val3k_sha256: 4b36c5f3767f6989dd6b1a2d89b28c6fd61c1d78070117b4446389fd9af12046
+  val_full_users: 66747
+  val_full_positives: 220684
+  val_full_sha256: 62c3145fd475ed164747c12e3165ae8bc69c3abd8abebcf6821ad9316c1410ee
+  load_seconds: 12.7
+ctrlc_double:   0%|          | 0/3 [00:00<?, ?epoch/s]
+ctrlc_double ep 1/3:   0%|          | 0/150 [00:00<?, ?step/s][A
+ctrlc_double ep 1/3:   1%|          | 1/150 [00:01<03:02,  1.23s/step][A
+ctrlc_double ep 1/3:   8%|8         | 12/150 [00:02<00:22,  6.20step/s][A
+[stop] interrupt received: finishing this epoch, then saving and exiting. Press Ctrl+C again to exit immediately.
+
+ctrlc_double ep 1/3:  15%|#5        | 23/150 [00:03<00:15,  8.08step/s][A
+[stop] second interrupt: exiting immediately (last finished epoch is saved).

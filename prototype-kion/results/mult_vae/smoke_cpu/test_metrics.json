@@ -1,0 +1,63 @@
+{
+  "selection_sha256": "294cd1e2d3cdb379d3976f1e48ea9839125cd9bafd589bfa84c7f9d36221374d",
+  "checkpoint_sha256": "5434ddb8ed95db046c74c56ba61e6c0f786a7ac4eaf5b2d630dd8ce3ed088251",
+  "test_cohort_sha256": "956c7e89bfa941194703694219cc86c8da71bffc8b176c936e12b71648387b97",
+  "test_top10_sha256": "e8b1b1126b50a571bbb8d2d34dd48cfb41b27d5ac1a3a565f8463960d4436504",
+  "test_watch": {
+    "3+": {
+      "users": 4,
+      "recall_at_10": 0.0,
+      "ndcg_at_10": 0.0,
+      "hits_outside_train_top100": 0,
+      "ndcg_at_10_outside_train_top100": 0.0
+    },
+    "3-5": {
+      "users": 4,
+      "recall_at_10": 0.0,
+      "ndcg_at_10": 0.0,
+      "hits_outside_train_top100": 0,
+      "ndcg_at_10_outside_train_top100": 0.0
+    },
+    "6-10": {
+      "users": 0,
+      "recall_at_10": null,
+      "ndcg_at_10": null,
+      "hits_outside_train_top100": 0,
+      "ndcg_at_10_outside_train_top100": null
+    },
+    "11+": {
+      "users": 0,
+      "recall_at_10": null,
+      "ndcg_at_10": null,
+      "hits_outside_train_top100": 0,
+      "ndcg_at_10_outside_train_top100": null
+    }
+  },
+  "data_load_seconds": 0.0,
+  "test_seconds_after_load": 0.005345800000213785,
+  "memory": {
+    "process_peak_rss_mib": 301.9765625
+  },
+  "environment": {
+    "python": "3.11.16",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "torch": "2.14.0+cpu",
+    "os": "Windows-10-10.0.22000-SP0",
+    "device": "cpu",
+    "cpu": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "cuda_runtime": null,
+    "gpu": null,
+    "threads": 2,
+    "argv": [
+      "prototype-kion/mult_vae.py",
+      "smoke",
+      "--out",
+      "prototype-kion/results/mult_vae/smoke_cpu",
+      "--device",
+      "cpu",
+      "--threads",
+      "2"
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "selection_sha256": "c9f6b83e746f437300f5d558628fa65c2622fadce0cf8e4e04ee7688257f08f6",
+  "checkpoint_sha256": "52d8e564e86c5cc18e130d0fbf7246808034de92a5a7387bd8de49d41d22789d",
+  "test_cohort_sha256": "741bb773713cc1ef9ba277356e4aeea007026a826ccf0766bb89b3473171f0a4",
+  "test_top10_sha256": "da48d742e78d16eeb1ff6e2cf9452f9c8205f8f090fe1b7e6d41dd43957a9e3e",
+  "test_watch": {
+    "3+": {
+      "users": 3000,
+      "recall_at_10": 0.1287345581373199,
+      "ndcg_at_10": 0.09074544634292908,
+      "hits_outside_train_top100": 174,
+      "ndcg_at_10_outside_train_top100": 0.011596606152512687
+    },
+    "3-5": {
+      "users": 914,
+      "recall_at_10": 0.17380604842455583,
+      "ndcg_at_10": 0.11823164516112857,
+      "hits_outside_train_top100": 19,
+      "ndcg_at_10_outside_train_top100": 0.00513738151790305
+    },
+    "6-10": {
+      "users": 767,
+      "recall_at_10": 0.11953817525851428,
+      "ndcg_at_10": 0.08202876670482279,
+      "hits_outside_train_top100": 29,
+      "ndcg_at_10_outside_train_top100": 0.00650734684653916
+    },
+    "11+": {
+      "users": 1319,
+      "recall_at_10": 0.102850011924667,
+      "ndcg_at_10": 0.07676766587484214,
+      "hits_outside_train_top100": 126,
+      "ndcg_at_10_outside_train_top100": 0.019031930795207846
+    }
+  },
+  "data_load_seconds": 4.146957200000543,
+  "test_seconds_after_load": 1.8879271000005247,
+  "memory": {
+    "process_peak_rss_mib": 951.8125,
+    "cuda_peak_allocated_mib": 67.84033203125,
+    "cuda_peak_reserved_mib": 74.0
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "torch": "2.11.0+cu128",
+    "os": "Windows-11-10.0.22000-SP0",
+    "device": "cuda",
+    "cpu": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "cuda_runtime": "12.8",
+    "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+    "threads": 3,
+    "argv": [
+      "prototype-kion/mult_vae.py",
+      "test",
+      "--out",
+      "prototype-kion/results/mult_vae/kion",
+      "--device",
+      "cuda",
+      "--threads",
+      "3"
+    ]
+  }
+}

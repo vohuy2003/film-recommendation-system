@@ -1,0 +1,10 @@
+{
+ "EASE_train_only": {
+  "HR@10_sampled100": 0.7146666666666667,
+  "HR@10_full_one_target": 0.122
+ },
+ "Popularity": {
+  "HR@10_sampled100": 0.6883333333333334,
+  "HR@10_full_one_target": 0.097
+ }
+}

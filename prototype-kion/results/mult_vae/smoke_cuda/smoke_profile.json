@@ -1,0 +1,57 @@
+{
+  "toy_checks": "passed",
+  "profile_is_synthetic": true,
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "torch": "2.11.0+cu128",
+    "os": "Windows-11-10.0.22000-SP0",
+    "device": "cuda",
+    "cpu": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "cuda_runtime": "12.8",
+    "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+    "threads": 3,
+    "argv": [
+      "prototype-kion/mult_vae.py",
+      "smoke",
+      "--out",
+      "prototype-kion/results/mult_vae/smoke_cuda",
+      "--device",
+      "cuda",
+      "--threads",
+      "3",
+      "--hidden",
+      "200",
+      "--latent",
+      "64",
+      "--batch-size",
+      "512"
+    ]
+  },
+  "profile_config": {
+    "hidden": 200,
+    "latent": 64,
+    "dropout": 0.5,
+    "batch_size": 512,
+    "eval_batch_size": 128,
+    "learning_rate": 0.001,
+    "beta_cap": 0.2,
+    "warmup_steps": 50,
+    "max_epochs": 1,
+    "patience": 1,
+    "seed": 42
+  },
+  "warmup_batches": 8,
+  "timed_batches": 48,
+  "timed_training_seconds": 0.979173499999888,
+  "train_seconds_per_step": 0.020399447916664332,
+  "evaluation_users": 3000,
+  "evaluation_seconds": 0.8372319000009156,
+  "estimated_full_epoch_fit_seconds": 25.723703822913723,
+  "memory": {
+    "process_peak_rss_mib": 1274.48828125,
+    "cuda_peak_allocated_mib": 232.41455078125,
+    "cuda_peak_reserved_mib": 278.0
+  }
+}

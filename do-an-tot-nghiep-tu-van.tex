@@ -1,0 +1,1752 @@
+\documentclass[a4paper,12pt]{report}
+
+% ============================================================
+% PACKAGES
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[vietnamese]{babel}
+\usepackage[T5]{fontenc}
+\usepackage{geometry}
+\geometry{left=3cm, right=2cm, top=2.5cm, bottom=2.5cm}
+
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% ============================================================
+% COLORS & STYLES
+% ============================================================
+\definecolor{neoBlue}{RGB}{0, 102, 204}
+\definecolor{graphGreen}{RGB}{34, 139, 34}
+\definecolor{alertRed}{RGB}{204, 0, 0}
+\definecolor{codeGray}{RGB}{245, 245, 245}
+\definecolor{codeBorder}{RGB}{200, 200, 200}
+\definecolor{cyanDark}{RGB}{0, 128, 128}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=neoBlue,
+    citecolor=neoBlue,
+    urlcolor=cyanDark
+}
+
+% Code listing style
+\lstdefinelanguage{Cypher}{
+    keywords={MATCH, WHERE, RETURN, WITH, CREATE, MERGE, SET, DELETE, REMOVE, ORDER, BY, LIMIT, SKIP, UNWIND, OPTIONAL, AS, AND, OR, NOT, IN, CASE, WHEN, THEN, ELSE, END, CALL, YIELD, EXISTS, COUNT, DISTINCT, DESC, ASC, FOR, ON, IF, IS, UNIQUE, CONSTRAINT, INDEX, VECTOR, OPTIONS},
+    keywordstyle=\color{neoBlue}\bfseries,
+    sensitive=false,
+    comment=[l]{//},
+    commentstyle=\color{gray}\itshape,
+    stringstyle=\color{graphGreen},
+    string=[b]',
+    morestring=[b]",
+}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    backgroundcolor=\color{codeGray},
+    frame=single,
+    rulecolor=\color{codeBorder},
+    breaklines=true,
+    breakatwhitespace=true,
+    tabsize=2,
+    showstringspaces=false,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    numbersep=8pt,
+    xleftmargin=15pt,
+    framexleftmargin=15pt,
+}
+
+% tcolorbox styles
+\newtcolorbox{importantbox}{
+    colback=red!5!white,
+    colframe=alertRed,
+    title={\textbf{Quan trọng}},
+    fonttitle=\bfseries\color{white},
+    coltitle=white,
+}
+
+\newtcolorbox{tipbox}{
+    colback=green!5!white,
+    colframe=graphGreen,
+    title={\textbf{Gợi ý}},
+    fonttitle=\bfseries\color{white},
+    coltitle=white,
+}
+
+\newtcolorbox{notebox}{
+    colback=blue!5!white,
+    colframe=neoBlue,
+    title={\textbf{Ghi chú}},
+    fonttitle=\bfseries\color{white},
+    coltitle=white,
+}
+
+% Header/Footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\leftmark}
+\fancyhead[R]{\small Tư Vấn Đồ Án Tốt Nghiệp}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Chapter/Section formatting
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{neoBlue}}
+  {\chaptertitlename\ \thechapter}{20pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-20pt}{30pt}
+
+% ============================================================
+% DOCUMENT
+% ============================================================
+\begin{document}
+
+% ============================================================
+% TITLE PAGE
+% ============================================================
+\begin{titlepage}
+\centering
+\vspace*{1cm}
+
+{\Large\textbf{TÀI LIỆU TƯ VẤN \& LỘ TRÌNH}}\\[0.5cm]
+{\Large\textbf{ĐỒ ÁN TỐT NGHIỆP}}\\[1.5cm]
+
+\rule{\textwidth}{1.5pt}\\[0.5cm]
+{\Huge\bfseries\color{neoBlue} Hệ Gợi Ý Phim Cá Nhân Hóa\\[0.3cm]
+Cập Nhật Theo Thời Gian Thực\\[0.3cm]
+Sử Dụng Cơ Sở Dữ Liệu Đồ Thị}\\[0.5cm]
+\rule{\textwidth}{1.5pt}\\[1cm]
+
+{\large\textit{Personalized Movie Recommendation System\\with Real-Time Updates using Graph Databases}}\\[2cm]
+
+{\Large\textbf{Đề tài gốc:} Hệ khuyến nghị thời gian thực ứng dụng Graph Databases}\\[0.5cm]
+{\large Số sinh viên: 2}\\[2cm]
+
+\vfill
+
+{\large Tài liệu tổng hợp nghiên cứu \& lộ trình thực hiện}\\[0.3cm]
+{\large Ngày tạo: 21/10/2026}\\[0.3cm]
+{\large Dựa trên khảo sát 30+ bài báo khoa học từ KDD, SIGIR, CIKM, WWW, NeurIPS, ICML, ICLR}
+
+\end{titlepage}
+
+% ============================================================
+% TABLE OF CONTENTS
+% ============================================================
+\tableofcontents
+\listoffigures
+\listoftables
+\newpage
+
+% ============================================================
+% ABBREVIATIONS
+% ============================================================
+\chapter*{Danh Sách Viết Tắt}
+\addcontentsline{toc}{chapter}{Danh Sách Viết Tắt}
+
+\begin{longtable}{p{3.5cm}p{10cm}}
+\toprule
+\textbf{Viết tắt} & \textbf{Giải nghĩa} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Viết tắt} & \textbf{Giải nghĩa} \\
+\midrule
+\endhead
+ANN & Approximate Nearest Neighbor \\
+API & Application Programming Interface \\
+BPR & Bayesian Personalized Ranking \\
+CDC & Change Data Capture \\
+CF & Collaborative Filtering \\
+CKG & Collaborative Knowledge Graph \\
+CL & Contrastive Learning \\
+DGL & Deep Graph Library \\
+GCN & Graph Convolutional Network \\
+GDS & Graph Data Science (thư viện Neo4j) \\
+GNN & Graph Neural Network \\
+GRU & Gated Recurrent Unit \\
+HNSW & Hierarchical Navigable Small World \\
+KG & Knowledge Graph \\
+KGAT & Knowledge Graph Attention Network \\
+KGIN & Knowledge Graph-Based Intent Network \\
+kNN & k-Nearest Neighbors \\
+MAML & Model-Agnostic Meta-Learning \\
+MDP & Markov Decision Process \\
+MF & Matrix Factorization \\
+NDCG & Normalized Discounted Cumulative Gain \\
+NGCF & Neural Graph Collaborative Filtering \\
+PPR & Personalized PageRank \\
+PyG & PyTorch Geometric \\
+RecSys & Recommender System \\
+RL & Reinforcement Learning \\
+SOTA & State-of-the-Art \\
+SPA & Single Page Application \\
+TGN & Temporal Graph Networks \\
+TMDB & The Movie Database \\
+TTL & Time To Live \\
+\bottomrule
+\end{longtable}
+\newpage
+
+% ============================================================
+% CHAPTER 1: TỔNG QUAN ĐỀ TÀI
+% ============================================================
+\chapter{Tổng Quan Đề Tài}
+
+\section{Mô tả đề tài}
+
+\subsection{Đề tài gốc từ trường}
+\textbf{Hệ khuyến nghị thời gian thực ứng dụng Graph Databases} — Hướng đến xây dựng nền tảng khuyến nghị có thể áp dụng trên nhiều lĩnh vực từ thương mại đến giải trí, giáo dục. Bước đầu sinh viên sẽ tìm hiểu để biết cách ứng dụng Cơ sở dữ liệu đồ thị trong việc xây dựng các mô tả khuyến nghị có tốc độ cao, xử lý theo thời gian thực và gắn với một bài toán cụ thể.
+
+\subsection{Hướng cụ thể hóa}
+\textbf{Hệ gợi ý phim cá nhân hóa, cập nhật theo thời gian thực, sử dụng CSDL đồ thị} — Chọn domain phim (movie) vì:
+
+\begin{itemize}
+    \item Dataset sẵn có và phong phú (MovieLens 25M, TMDB API, IMDB)
+    \item Quan hệ User--Movie--Actor--Genre--Director rất tự nhiên dưới dạng đồ thị
+    \item Demo trực quan, dễ gây ấn tượng với hội đồng
+    \item Có benchmark SOTA rõ ràng để so sánh
+\end{itemize}
+
+\section{Vấn đề cần giải quyết}
+
+Hệ thống khuyến nghị truyền thống (Collaborative Filtering dựa trên Matrix Factorization) gặp 4 thách thức chính:
+
+\begin{enumerate}
+    \item \textbf{Thưa dữ liệu \& Cold-Start}: User mới hoặc phim mới phát hành không có hoặc rất ít lịch sử tương tác.
+    \item \textbf{Mù ngữ cảnh \& Ngữ nghĩa}: Ma trận tương tác phẳng bỏ qua các quan hệ đa bước phong phú (ví dụ: \textit{User A thích phim khoa học viễn tưởng của Christopher Nolan với diễn viên Cillian Murphy}).
+    \item \textbf{Lạc hậu (Staleness)}: Cập nhật batch qua đêm không thể thích ứng với hành vi phiên làm việc thời gian thực.
+    \item \textbf{Thiếu khả năng giải thích}: Các yếu tố ẩn (latent factors) dạng hộp đen không thể cung cấp giải thích trực quan cho gợi ý.
+\end{enumerate}
+
+\begin{importantbox}
+Giải pháp đề xuất: \textbf{Graph Database (Neo4j)} kết hợp \textbf{Knowledge Graph (KG)}, \textbf{Graph Neural Networks (GNN)}, và \textbf{real-time event streaming pipeline (Kafka/Redis Streams)} để giải quyết đồng thời cả 4 thách thức trên.
+\end{importantbox}
+
+\section{Đánh giá tính khả thi}
+
+\begin{table}[H]
+\centering
+\caption{Đánh giá tính khả thi của đề tài}
+\begin{tabular}{p{4cm}p{3cm}p{6cm}}
+\toprule
+\textbf{Tiêu chí} & \textbf{Đánh giá} & \textbf{Ghi chú} \\
+\midrule
+Tính mới & Cao & Graph DB + GNN + Real-time là xu hướng \\
+Tính ứng dụng & Rất cao & Netflix, LinkedIn, Pinterest đều dùng \\
+Dữ liệu & Sẵn có & MovieLens 25M miễn phí, TMDB API \\
+Công cụ & Miễn phí & Neo4j Community, PyTorch, FastAPI \\
+Độ khó & Trung bình--Cao & GNN cần kiến thức ML nâng cao \\
+Khả năng demo & Rất cao & UI trực quan, real-time ấn tượng \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% ============================================================
+% CHAPTER 2: TỔNG QUAN NGHIÊN CỨU
+% ============================================================
+\chapter{Tổng Quan Nghiên Cứu}
+
+Chương này tổng hợp kết quả khảo sát \textbf{30+ bài báo khoa học} từ các hội nghị và tạp chí hàng đầu, phân thành 7 nhóm chủ đề.
+
+\section{Knowledge Graph cho Recommendation (KG-based Methods)}
+
+Knowledge Graph Recommender Systems (KGRS) bổ sung tri thức có cấu trúc từ thế giới thực vào đồ thị hai phía User--Item, tạo thành \textbf{Collaborative Knowledge Graph (CKG)}. Các phương pháp KGRS chia thành 3 mô hình kiến trúc: \textit{Embedding-based}, \textit{Path-based}, và \textit{Propagation/GNN-based}.
+
+\subsection{CKE — Collaborative Knowledge Base Embedding (KDD'16)}
+\begin{itemize}
+    \item \textbf{Tác giả}: Fuzheng Zhang, Nicholas Jing Yuan, Defu Lian, Xing Xie, Twan-Hou Ma
+    \item \textbf{Đóng góp}: Bài báo tiên phong kết hợp Collaborative Filtering với Knowledge Graph.
+    \item \textbf{Phương pháp}: Bayesian framework nhúng tri thức cấu trúc (TransR cho bộ ba quan hệ $(h, r, t)$), tri thức văn bản (Autoencoder trên mô tả phim), và tri thức hình ảnh (CNN Autoencoder trên poster).
+    \item \textbf{Ý nghĩa cho Movie RecSys}: Phim mới (cold-start) có thể thừa hưởng biểu diễn từ poster, tóm tắt nội dung, và bộ ba entity diễn viên/đạo diễn.
+\end{itemize}
+
+\subsection{RippleNet — Propagating Preferences on KG (CIKM'18)}
+\begin{itemize}
+    \item \textbf{Tác giả}: Hongwei Wang, Fuzheng Zhang, Jialin Wang, Miao Zhao, Wenjie Li, Xing Xie, Minyi Guo
+    \item \textbf{Đóng góp}: Mô phỏng ``gợn sóng'' tự nhiên — sở thích người dùng lan truyền theo các bước (hop) trên Knowledge Graph.
+    \item \textbf{Phương pháp}: Tập tương tác tích cực $\mathcal{S}_u^0$ của user $u$ lan truyền qua $k$-hop:
+    \begin{equation}
+        \mathcal{S}_u^k = \{t \mid (h, r, t) \in \mathcal{G} \text{ và } h \in \mathcal{S}_u^{k-1}\}
+    \end{equation}
+    \item \textbf{Ý nghĩa}: Mô hình chính xác cách sở thích phim \textit{Inception} lan ra đạo diễn \textit{Christopher Nolan}, rồi đến \textit{Interstellar}, và thể loại \textit{Hard Sci-Fi}.
+\end{itemize}
+
+\subsection{KGCN — KG Convolutional Networks (WWW'19)}
+\begin{itemize}
+    \item \textbf{Tác giả}: Hongwei Wang, Miao Zhao, Xing Xie, Wenjie Li, Minyi Guo
+    \item \textbf{Đóng góp}: Áp dụng GCN không gian trực tiếp lên Knowledge Graph từ phía item.
+    \item \textbf{Phương pháp}: Bộ tổng hợp láng giềng nhận biết quan hệ (\textit{relation-aware}): trọng số attention của quan hệ $r$ phụ thuộc vào vector sở thích cá nhân $g(u, r) = \mathbf{u}^\top \mathbf{r}$.
+    \item \textbf{Ý nghĩa}: Cho phép user khác nhau đặt trọng số khác nhau cho cùng một phim (User 1 xem \textit{Pulp Fiction} vì đạo diễn Tarantino, User 2 vì thể loại Crime).
+\end{itemize}
+
+\subsection{KGAT — Knowledge Graph Attention Network (KDD'19) \texorpdfstring{$\bigstar$}{★}}
+\begin{itemize}
+    \item \textbf{Tác giả}: Xiang Wang, Xiangnan He, Yixin Cao, Meng Wang, Tat-Seng Chua
+    \item \textbf{Đóng góp}: Hợp nhất đồ thị tương tác User--Item và Knowledge Graph thành \textbf{Collaborative Knowledge Graph (CKG)} thống nhất.
+    \item \textbf{Phương pháp}: Tích hợp TransR translational scoring với graph attention đệ quy. Attentive Embedding Propagation:
+    \begin{equation}
+        \alpha(h, r, t) = \frac{\exp(\pi(h, r, t))}{\sum_{(h, r', t') \in \mathcal{N}_h} \exp(\pi(h, r', t'))}
+    \end{equation}
+    Tổng hợp biểu diễn qua $L$ lớp: $\mathbf{e}_u^* = \mathbf{e}_u^{(0)} \| \dots \| \mathbf{e}_u^{(L)}$.
+    \item \textbf{Ý nghĩa}: Tiêu chuẩn vàng cho recommendation dựa trên đồ thị không đồng nhất. Cầu nối giữa tín hiệu cộng tác và tín hiệu tri thức.
+\end{itemize}
+
+\subsection{KGIN — Knowledge Graph-Based Intent Network (WWW'21) \texorpdfstring{$\bigstar$}{★}}
+\begin{itemize}
+    \item \textbf{Tác giả}: Xiang Wang, Tinglin Huang, Dingxian Wang, Yancheng Yuan, Zhenguang Liu, Xiangnan He, Tat-Seng Chua
+    \item \textbf{Đóng góp}: Giải quyết hạn chế KGAT xử lý mọi tương tác đồng nhất bằng cách phân tách \textbf{ý định ẩn} (latent intents) của người dùng.
+    \item \textbf{Phương pháp}: Mỗi intent là tổ hợp attention của các quan hệ KG, đảm bảo tính độc lập thống kê giữa các intents.
+    \item \textbf{Ý nghĩa}: Phân biệt tại sao user xem phim hoạt hình gia đình (intent: xem cùng con) vs. phim kinh dị tâm lý khuya (intent: sở thích cá nhân).
+\end{itemize}
+
+\subsection{CKAN — Collaborative Knowledge-Aware Attentive Network (SIGIR'20)}
+\begin{itemize}
+    \item \textbf{Tác giả}: Ze Wang, Guangyan Lin, Hao Tan, Qingquan Chen, Xionghui Zhou
+    \item \textbf{Đóng góp}: Lan truyền riêng biệt tín hiệu cộng tác (user-item) và tín hiệu tri thức (item-entity) bằng cơ chế dual-attention, tránh nhiễu chéo.
+\end{itemize}
+
+
+\section{Graph Neural Networks cho Recommendation}
+
+GNN cho Collaborative Filtering đã phát triển từ các mạng neural phi tuyến phức tạp sang các mô hình tuyến tính nhẹ và kiến trúc contrastive learning.
+
+\subsection{NGCF — Neural Graph Collaborative Filtering (SIGIR'19)}
+\begin{itemize}
+    \item \textbf{Tác giả}: Xiang Wang, Xiangnan He, Meng Wang, Fuli Feng, Tat-Seng Chua
+    \item \textbf{Đóng góp}: Ứng dụng nổi bật đầu tiên của GCN cho đồ thị hai phía User--Item.
+    \item \textbf{Phương pháp}: Message-passing tường minh:
+    \begin{equation}
+        \mathbf{m}_{u \leftarrow i} = \frac{1}{\sqrt{|\mathcal{N}_u||\mathcal{N}_i|}} \left(\mathbf{W}_1 \mathbf{e}_i + \mathbf{W}_2 (\mathbf{e}_i \odot \mathbf{e}_u)\right)
+    \end{equation}
+    Bắt giữ tín hiệu cộng tác bậc cao (1-hop, 2-hop, 3-hop) trực tiếp trong biểu diễn ẩn.
+\end{itemize}
+
+\subsection{LightGCN — Simplifying GCN for Recommendation (SIGIR'20) \texorpdfstring{$\bigstar$}{★}}
+\begin{itemize}
+    \item \textbf{Tác giả}: Xiangnan He, Kuan Deng, Xiang Wang, Yan Li, Yongdong Zhang, Meng Wang
+    \item \textbf{Đóng góp chính}: Chứng minh rằng ma trận biến đổi đặc trưng ($\mathbf{W}$) và hàm kích hoạt phi tuyến (ReLU/Sigmoid) trong NGCF \textbf{không cải thiện} hiệu suất CF và thực tế \textbf{làm giảm} khả năng tổng quát hóa.
+    \item \textbf{Phương pháp}: Loại bỏ hoàn toàn weight matrices và non-linearities, chỉ giữ lại \textbf{tổng hợp láng giềng tuyến tính thuần}:
+    \begin{equation}
+        \mathbf{e}_u^{(k+1)} = \sum_{i \in \mathcal{N}_u} \frac{1}{\sqrt{|\mathcal{N}_u||\mathcal{N}_i|}} \mathbf{e}_i^{(k)}
+    \end{equation}
+    Biểu diễn cuối cùng kết hợp từ tất cả các lớp:
+    \begin{equation}
+        \mathbf{e}_u = \sum_{k=0}^{K} \alpha_k \mathbf{e}_u^{(k)} \quad \text{với} \quad \alpha_k = \frac{1}{K+1}
+    \end{equation}
+    \item \textbf{Kết quả}: Nhanh hơn nhiều lần, ít bộ nhớ hơn, và vượt trội NGCF + MF truyền thống.
+\end{itemize}
+
+\begin{tipbox}
+LightGCN là thuật toán \textbf{bắt buộc phải implement} trong đồ án. Đơn giản, hiệu quả cao, và là baseline mạnh để so sánh.
+\end{tipbox}
+
+\subsection{UltraGCN — Message-Passing Free Graph CF (CIKM'21) \texorpdfstring{$\bigstar$}{★}}
+\begin{itemize}
+    \item \textbf{Tác giả}: Kelong Mao, Jieming Zhu, Xiao-Long Wang, Liang Chen, Zibin Zheng
+    \item \textbf{Đóng góp đột phá}: \textbf{Bỏ hoàn toàn message passing} trong quá trình training.
+    \item \textbf{Phương pháp}: Xấp xỉ graph convolution vô hạn lớp bằng constraint loss function kết hợp user-item interaction loss, item-item co-occurrence loss, và negative sampling.
+    \item \textbf{Kết quả}: Tốc độ training \textbf{10x--50x nhanh hơn} LightGCN với accuracy tương đương hoặc tốt hơn.
+\end{itemize}
+
+\subsection{SimGCL — Simple Graph Contrastive Learning (SIGIR'22) \texorpdfstring{$\bigstar$}{★}}
+\begin{itemize}
+    \item \textbf{Tác giả}: Junliang Yu et al.
+    \item \textbf{Đóng góp}: Chứng minh graph augmentation (node/edge dropout) là không cần thiết cho contrastive learning.
+    \item \textbf{Phương pháp}: Tạo contrastive views bằng cách \textbf{thêm nhiễu đồng đều vào embedding}:
+    \begin{equation}
+        \mathbf{e}_i' = \mathbf{e}_i + \Delta_i, \quad \Delta_i = \epsilon \cdot \frac{\boldsymbol{\delta}}{\|\boldsymbol{\delta}\|_2}, \quad \boldsymbol{\delta} \sim \mathcal{U}(0, 1)
+    \end{equation}
+    Loss function kết hợp BPR Loss và InfoNCE Contrastive Loss:
+    \begin{equation}
+        \mathcal{L}_{CL} = \sum_{u \in \mathcal{U}} -\log \frac{\exp(\text{sim}(\mathbf{z}_u, \mathbf{z}'_u) / \tau)}{\sum_{v \in \mathcal{U}} \exp(\text{sim}(\mathbf{z}_u, \mathbf{z}'_v) / \tau)}
+    \end{equation}
+    \item \textbf{Kết quả}: \textbf{SOTA trên MovieLens-1M} — Recall@20 = 0.2824, NDCG@20 = 0.2689.
+\end{itemize}
+
+\subsection{PinSage — GCN Web-Scale (KDD'18)}
+\begin{itemize}
+    \item \textbf{Tác giả}: Rex Ying, Ruining He, Kaifeng Chen (Pinterest \& Stanford)
+    \item \textbf{Đóng góp}: Mở rộng GNN lên quy mô 3+ tỷ nodes và 18+ tỷ edges.
+    \item \textbf{Phương pháp}: Random-walk convolutions cục bộ — chọn top-$T$ láng giềng dựa trên Personalized PageRank; hard-negative sampling từ items xếp hạng 100--500 trong PPR score.
+\end{itemize}
+
+
+\section{Real-time \& Streaming Recommendation Systems}
+
+\subsection{TGN — Temporal Graph Networks (ICML'20)}
+\begin{itemize}
+    \item \textbf{Tác giả}: Rossi et al.
+    \item \textbf{Phương pháp}: Duy trì vector \textbf{Node Memory State} $\mathbf{s}_i(t)$ cập nhật liên tục khi mỗi sự kiện tương tác streaming đến, sử dụng GRU/RNN. Tính embedding thời gian động bằng temporal graph attention.
+    \item \textbf{Ý nghĩa}: Loại bỏ nhu cầu retrain GNN khi user xem phim mới.
+\end{itemize}
+
+\subsection{ROLAND — Dynamic Graph Learning (KDD'22)}
+\begin{itemize}
+    \item \textbf{Tác giả}: You, Du, \& Leskovec
+    \item \textbf{Phương pháp}: Chuyển đổi bất kỳ static GNN nào (LightGCN, GraphSAGE) thành streaming GNN động. Cập nhật embedding đệ quy qua cửa sổ thời gian cuộn với meta-learning.
+\end{itemize}
+
+\subsection{Twitter GraphJet (VLDB'16)}
+Real-time in-memory bipartite graph engine xử lý 1+ triệu edge mutations/giây. Implement dynamic random walks trên sliding temporal windows.
+
+\subsection{Pinterest Pixie (WWW'18)}
+Real-time random walk engine xử lý 3+ tỷ items, 1,200 QPS với p99 latency < 60ms.
+
+
+\section{Explainable Recommendation}
+
+\subsection{PGPR — Policy-Guided Path Reasoning (SIGIR'19) \texorpdfstring{$\bigstar$}{★}}
+\begin{itemize}
+    \item \textbf{Tác giả}: Yikun Xian, Zuohui Fu, S. Muthukrishnan, Gerard de Melo, Yongfeng Zhang
+    \item \textbf{Phương pháp}: Recommendation dạng \textbf{Markov Decision Process (MDP)} trên Knowledge Graph. Agent RL xuất phát từ User node, chọn transition $(r_t, e_t)$ theo policy $\pi(a_t | s_t)$, và điều hướng đến phim mục tiêu.
+    \item \textbf{Output giải thích}:
+    \begin{equation*}
+        \text{User} \xrightarrow{\text{Watched}} \text{Inception} \xrightarrow{\text{DirectedBy}} \text{C. Nolan} \xrightarrow{\text{Directed}} \text{Oppenheimer}
+    \end{equation*}
+\end{itemize}
+
+\subsection{CAFE — Coarse-to-Fine Neural Symbolic Reasoning (CIKM'20)}
+\begin{itemize}
+    \item \textbf{Phương pháp}: Hai giai đoạn — (1) \textit{Coarse}: khai thác mẫu hành vi lịch sử tạo ``profile mẫu đường đi'' cá nhân, (2) \textit{Fine}: suy luận đường đi neural-symbolic xác thực, tạo gợi ý giải thích được với độ chính xác cao.
+\end{itemize}
+
+
+\section{Cold-Start Solutions}
+
+\subsection{GraphSAGE — Inductive Representation Learning (NeurIPS'17) \texorpdfstring{$\bigstar$}{★}}
+\begin{itemize}
+    \item \textbf{Tác giả}: William L. Hamilton, Rex Ying, Jure Leskovec
+    \item \textbf{Phương pháp}: Học \textbf{hàm tổng hợp} (Mean, LSTM, Pooling) thay vì embedding table cố định:
+    \begin{equation}
+        h_v^{(k)} = \sigma \left( W^{(k)} \cdot \text{CONCAT}\left(h_v^{(k-1)}, \text{AGG}\left(\{h_u^{(k-1)}, \forall u \in \mathcal{N}(v)\}\right)\right)\right)
+    \end{equation}
+    \item \textbf{Ý nghĩa}: Phim mới thêm vào Neo4j được liên kết với Genre, Director, Cast → GraphSAGE tổng hợp đặc trưng từ các entity này để tạo embedding cold-start \textbf{ngay lập tức mà không cần retrain}.
+\end{itemize}
+
+\subsection{MetaKG — Meta-Learning on KG for Cold-Start (TKDE'22)}
+\begin{itemize}
+    \item \textbf{Tác giả}: Yuntao Du, Xinjun Zhu, Lu Chen, Ziquan Fang, Yunjun Gao
+    \item \textbf{Phương pháp}: MAML framed across cold-start tasks: Collaborative-aware meta-learner + Knowledge-aware meta-learner + adaptive task scheduler.
+\end{itemize}
+
+
+\section{Graph Embeddings \& Knowledge Graph Representation}
+
+\subsection{So sánh các phương pháp nhúng đồ thị}
+
+\begin{table}[H]
+\centering
+\caption{So sánh các phương pháp Graph/KG Embedding}
+\small
+\begin{tabular}{p{2cm}p{2cm}p{4cm}p{4.5cm}}
+\toprule
+\textbf{Mô hình} & \textbf{Không gian} & \textbf{Hàm scoring} & \textbf{Khả năng quan hệ} \\
+\midrule
+\textbf{Node2Vec} (KDD'16) & $\mathbb{R}^d$ & $\log \sigma(\mathbf{z}_u^\top \mathbf{z}_v)$ & Bảo toàn kết nối \& homophily. Bỏ qua loại quan hệ. \\[4pt]
+\textbf{TransE} (NeurIPS'13) & $\mathbb{R}^d$ & $-\|\mathbf{h} + \mathbf{r} - \mathbf{t}\|$ & 1-to-1. \textcolor{red}{Thất bại} với 1-to-N, đối xứng. \\[4pt]
+\textbf{TransR} (AAAI'15) & Entity $\mathbb{R}^d$, Relation $\mathbb{R}^k$ & $-\|\mathbf{M}_r \mathbf{h} + \mathbf{r} - \mathbf{M}_r \mathbf{t}\|_2^2$ & 1-to-N, N-to-1. Nhưng tốn bộ nhớ lớn. \\[4pt]
+\textbf{RotatE} (ICLR'19) & $\mathbb{C}^d$ & $-\|\mathbf{h} \circ \mathbf{r} - \mathbf{t}\|_2$ & Đối xứng, phản đối xứng, nghịch đảo, composition. \\[4pt]
+\textbf{FastRP} (Neo4j GDS) & $\mathbb{R}^d$ & Random projection & Nhanh nhất. Baseline tốt cho graph lớn. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{tipbox}
+\textbf{RotatE} là lựa chọn tốt nhất cho KG embedding standalone. Tuy nhiên trong đồ án, \textbf{FastRP từ Neo4j GDS} là lựa chọn thực tế nhất vì tích hợp sẵn và chạy rất nhanh.
+\end{tipbox}
+
+
+\section{Neo4j GDS Library — Thuật toán cho Recommendation}
+
+Neo4j Graph Data Science (GDS) cung cấp 4 trụ cột thuật toán chính:
+
+\subsection{Similarity Algorithms}
+\begin{itemize}
+    \item \textbf{Node Similarity (Jaccard)}: $J(A, B) = \frac{|A \cap B|}{|A \cup B|}$ — So sánh các cặp nodes dựa trên láng giềng chung.
+    \item \textbf{kNN}: So sánh dựa trên vector embedding (Cosine, Euclidean) sử dụng HNSW index.
+\end{itemize}
+
+\subsection{Link Prediction}
+\begin{itemize}
+    \item \textbf{Common Neighbors}: $|N(u) \cap N(v)|$
+    \item \textbf{Adamic-Adar}: $\sum_{z \in N(u) \cap N(v)} \frac{1}{\log |N(z)|}$
+    \item \textbf{Supervised Pipeline}: Huấn luyện Logistic Regression / Random Forest cho dự đoán edge mới.
+\end{itemize}
+
+\subsection{Community Detection}
+\begin{itemize}
+    \item \textbf{Louvain / Leiden}: Tối ưu modularity → phân cụm users theo sở thích.
+    \item \textbf{Label Propagation}: $O(V + E)$ — nhanh cho streaming updates.
+\end{itemize}
+
+\subsection{Graph Embeddings}
+\begin{itemize}
+    \item \textbf{FastRP}: Random projection tuyến tính, cực nhanh, phù hợp graph $10^7$--$10^9$ edges.
+    \item \textbf{Node2Vec}: Biased random walks + Skip-gram.
+    \item \textbf{GraphSAGE}: Inductive — tính embedding cho cold-start nodes.
+\end{itemize}
+
+
+\section{SOTA Performance Benchmark}
+
+\begin{importantbox}
+\textbf{Cảnh báo về tính so sánh}: Bảng dưới đây tổng hợp số liệu \textbf{tự báo cáo} (self-reported) từ các bài báo gốc. Mỗi paper sử dụng data split, negative sampling strategy, và hyperparameters \textbf{khác nhau}, nên so sánh trực tiếp cross-paper \textbf{không hoàn toàn công bằng}. Đồ án cần tự chạy benchmark trên cùng một experimental setup để có kết quả đáng tin cậy.
+\end{importantbox}
+
+\begin{table}[H]
+\centering
+\caption{Performance tham khảo trên MovieLens-1M (self-reported từ papers gốc)}
+\small
+\begin{tabular}{clcccl}
+\toprule
+\textbf{\#} & \textbf{Mô hình} & \textbf{Loại} & \textbf{Recall@20} & \textbf{NDCG@20} & \textbf{Nguồn} \\
+\midrule
+1 & SimGCL & Contrastive & 0.2824$^*$ & 0.2689$^*$ & Yu et al. SIGIR'22, Table 2 \\
+2 & UltraGCN & Msg-Free & 0.2787$^*$ & 0.2642$^*$ & Mao et al. CIKM'21, Table 2 \\
+3 & SGL & Self-Sup. & 0.2675$^*$ & 0.2552$^*$ & Wu et al. SIGIR'21, Table 2 \\
+4 & LightGCN & Linear GCN & 0.2586$^*$ & 0.2467$^*$ & He et al. SIGIR'20, Table 2 \\
+5 & NGCF & Neural GCN & 0.2398$^*$ & 0.2285$^*$ & Wang et al. SIGIR'19, Table 2 \\
+6 & BPR-MF & Matrix Fact. & 0.2035$^\dagger$ & 0.1982$^\dagger$ & Rendle et al. UAI'09 \\
+\bottomrule
+\end{tabular}
+\\[4pt]
+\raggedright\small
+$^*$ Số liệu trích từ paper gốc, chưa reproduced. Experimental setup có thể khác nhau.\\
+$^\dagger$ Baseline tham khảo; số liệu có thể thay đổi tùy implementation \& hyperparameters.\\
+\textbf{Lưu ý}: KGAT và NeuMF bị loại khỏi bảng vì thực nghiệm trên dataset/split khác, không comparable trực tiếp.
+\end{table}
+
+\begin{tipbox}
+\textbf{Khuyến nghị}: Sử dụng framework \textbf{RecBole} (\url{https://recbole.io/}) để chạy benchmark \textbf{tất cả models trên cùng data split \& protocol}. RecBole hỗ trợ sẵn LightGCN, SGL, SimGCL, BPR-MF và 90+ models khác với unified evaluation.
+\end{tipbox}
+
+
+\section{Kiến trúc Production — Case Studies}
+
+\subsection{Netflix Recommendation Architecture}
+Kiến trúc 3 tầng:
+\begin{itemize}
+    \item \textbf{Offline (Batch)}: Spark/Cassandra — ma trận item-to-item similarity, matrix factorization, deep embeddings (hàng tuần).
+    \item \textbf{Nearline (Incremental)}: Kafka/Hermes — cập nhật taste profile ngay sau khi user xem hoặc đánh giá.
+    \item \textbf{Online (Real-Time)}: Milliseconds — tạo ứng viên, áp dụng bộ lọc ngữ cảnh, chọn artwork bằng Contextual Bandits.
+\end{itemize}
+
+\subsection{LinkedIn LiGNN}
+Mở rộng GNN lên 1+ tỷ thành viên. Sử dụng PASS (Performance-Adaptive Sampling Strategy) — tăng throughput \textbf{7x} so với uniform sampling.
+
+\subsection{Pinterest PinSage \& Pixie}
+\begin{itemize}
+    \item \textbf{Pixie}: Random walk engine trên in-memory bipartite graph (3 tỷ nodes, 17 tỷ edges), 1,200 QPS, p99 < 60ms.
+    \item \textbf{PinSage}: Web-scale localized random-walk GCN, hard negative mining.
+\end{itemize}
+
+
+% ============================================================
+% CHAPTER 3: KIẾN TRÚC HỆ THỐNG
+% ============================================================
+\chapter{Kiến Trúc Hệ Thống Đề Xuất}
+
+\section{Kiến trúc tổng thể}
+
+Hệ thống sử dụng kiến trúc \textbf{Kappa Architecture} — thiết kế log-centric thống nhất, tránh dual-codebase của Lambda Architecture.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=0.8cm and 1.5cm,
+    block/.style={rectangle, draw, rounded corners, text width=13cm, minimum height=1cm, align=center, fill=blue!10, font=\small},
+    db/.style={cylinder, draw, shape border rotate=90, aspect=0.25, minimum width=2.5cm, minimum height=1.2cm, align=center, fill=green!10, font=\small},
+    arrow/.style={-{Stealth[length=3mm]}, thick},
+    label/.style={font=\small\itshape, text=gray}
+]
+
+% Client Layer
+\node[block, fill=orange!15] (client) {
+    \textbf{Frontend} (React + TailwindCSS + D3.js)\\
+    Home Feed \quad|\quad Movie Detail \quad|\quad Graph Viz \quad|\quad Onboarding
+};
+
+% API Layer
+\node[block, fill=blue!15, below=of client] (api) {
+    \textbf{API Gateway} (FastAPI)\\
+    Auth API \quad|\quad Movie API \quad|\quad Recommendation API \quad|\quad Events API
+};
+
+% Recommendation Engine
+\node[block, fill=purple!15, below=of api] (rec) {
+    \textbf{Recommendation Engine}\\
+    Stage 1: Retrieval (Cypher + ANN) → Stage 2: Ranking (GNN) → Stage 3: Re-rank + Explain
+};
+
+% Data Layer
+\node[db, fill=green!15, below=1.2cm of rec, xshift=-5.4cm] (neo4j) {Neo4j\\(Graph DB)};
+\node[db, fill=red!10, below=1.2cm of rec, xshift=-1.8cm] (redis) {Redis\\(Cache)};
+\node[db, fill=yellow!15, below=1.2cm of rec, xshift=1.8cm] (kafka) {Kafka/Redis\\Streams};
+\node[db, fill=gray!15, below=1.2cm of rec, xshift=5.4cm] (pg) {PostgreSQL\\(Auth)};
+
+% Arrows
+\draw[arrow] (client) -- node[right, label] {REST + WebSocket} (api);
+\draw[arrow] (api) -- (rec);
+\draw[arrow] (rec) -- (neo4j);
+\draw[arrow] (rec) -- (redis);
+\draw[arrow] (rec) -- (kafka);
+\draw[arrow] (rec) -- (pg);
+\draw[arrow, dashed] (kafka.south) -- ++(0,-0.5cm) -| node[midway, below, label] {CDC} (neo4j.south);
+
+\end{tikzpicture}
+\caption{Kiến trúc tổng thể hệ thống gợi ý phim}
+\end{figure}
+
+\section{Mô hình dữ liệu đồ thị (Graph Data Model)}
+
+\subsection{Nodes (Đỉnh)}
+
+\begin{table}[H]
+\centering
+\caption{Định nghĩa các loại Node}
+\begin{tabular}{p{2.5cm}p{8.2cm}p{3cm}}
+\toprule
+\textbf{Node Label} & \textbf{Thuộc tính chính} & \textbf{Số lượng (ước tính)} \\
+\midrule
+\texttt{User} & userId, name, age, gender, embedding[128] & $\sim$162,000 \\
+\texttt{Movie} & movieId, title, year, imdbRating, overview, embedding[128] & $\sim$59,000 \\
+\texttt{Genre} & genreId, name & $\sim$20 \\
+\texttt{Actor} & actorId, name, popularity & $\sim$100,000 \\
+\texttt{Director} & directorId, name & $\sim$30,000 \\
+\texttt{Tag} & tagId, name & $\sim$1,100 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Relationships (Cạnh)}
+
+\begin{table}[H]
+\centering
+\caption{Định nghĩa các loại Relationship}
+\begin{tabular}{llll}
+\toprule
+\textbf{Relationship} & \textbf{Từ → Đến} & \textbf{Thuộc tính} & \textbf{Số lượng} \\
+\midrule
+\texttt{RATED} & User → Movie & score, timestamp & $\sim$25M \\
+\texttt{WATCHED} & User → Movie & watchedAt, completionRate & synthetic \\
+\texttt{WISHLISTED} & User → Movie & addedAt & synthetic \\
+\texttt{SEARCHED} & User → Movie & query, timestamp & synthetic \\
+\texttt{FOLLOWS} & User → User & & synthetic \\
+\texttt{IN\_GENRE} & Movie → Genre & & $\sim$120K \\
+\texttt{DIRECTED\_BY} & Movie → Director & & $\sim$59K \\
+\texttt{ACTED\_IN} & Actor → Movie & role & $\sim$200K \\
+\texttt{TAGGED\_AS} & Movie → Tag & & $\sim$500K \\
+\texttt{SIMILAR\_TO} & Movie → Movie & score, method & computed \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ví dụ Cypher Queries}
+
+\textbf{1. Content-Based Filtering (dựa trên nội dung):}
+\begin{lstlisting}[language=Cypher]
+MATCH (u:User {userId: $userId})-[r:RATED]->(m:Movie)
+WHERE r.score >= 4.0
+WITH u, m ORDER BY r.timestamp DESC LIMIT 5
+MATCH (m)-[:IN_GENRE|DIRECTED_BY]->(attr)
+      <-[:IN_GENRE|DIRECTED_BY]-(rec:Movie)
+WHERE NOT (u)-[:RATED]->(rec)
+WITH rec, count(DISTINCT attr) AS overlap,
+     collect(DISTINCT attr.name) AS reasons
+RETURN rec.title, rec.movieId, overlap, reasons
+ORDER BY overlap DESC LIMIT 10
+\end{lstlisting}
+
+\textbf{2. Collaborative Filtering (lọc cộng tác):}
+\begin{lstlisting}[language=Cypher]
+MATCH (u:User {userId: $userId})-[r1:RATED]->(m:Movie)
+      <-[r2:RATED]-(peer:User)
+WHERE r1.score >= 4.0 AND r2.score >= 4.0 AND peer <> u
+WITH u, peer, count(DISTINCT m) AS sharedLiked
+WHERE sharedLiked >= 5
+MATCH (peer)-[r3:RATED]->(rec:Movie)
+WHERE r3.score >= 4.0 AND NOT (u)-[:RATED]->(rec)
+RETURN rec.title, count(DISTINCT peer) AS peerScore,
+       round(avg(r3.score), 2) AS predicted
+ORDER BY peerScore DESC LIMIT 10
+\end{lstlisting}
+
+\textbf{3. Explanation Path (giải thích gợi ý):}
+\begin{lstlisting}[language=Cypher]
+MATCH path = shortestPath(
+  (u:User {userId: $userId})-[*..4]-
+  (m:Movie {movieId: $movieId})
+)
+RETURN [n IN nodes(path) |
+  CASE
+    WHEN n:User THEN 'Ban'
+    WHEN n:Movie THEN n.title
+    WHEN n:Genre THEN 'the loai ' + n.name
+    WHEN n:Director THEN 'dao dien ' + n.name
+    WHEN n:Actor THEN 'dien vien ' + n.name
+  END
+] AS explanationChain
+\end{lstlisting}
+
+\section{Pipeline xử lý thời gian thực}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=0.6cm,
+    flowstep/.style={rectangle, draw, rounded corners, text width=9.5cm, minimum height=0.9cm, align=center, fill=blue!8, font=\small},
+    arrow/.style={-{Stealth[length=2.5mm]}, thick}
+]
+
+\node[flowstep, fill=orange!15] (event) {User Action: Rate / Watch / Search / Wishlist};
+\node[flowstep, fill=yellow!15, below=of event] (api) {FastAPI endpoint: POST /events/rate};
+\node[flowstep, fill=red!10, below=of api] (stream) {Publish event → Redis Streams / Kafka Topic};
+\node[flowstep, fill=purple!10, below=of stream] (consumer) {Consumer Service picks up event (background worker)};
+\node[flowstep, fill=green!10, below=of consumer, minimum height=2.5cm] (process) {
+    1. Update Neo4j Graph (MERGE relationship) \\
+    2. Invalidate Redis Cache (DEL recommend:\{userId\}) \\
+    3. Recompute recommendations (incremental) \\
+    4. Cache new results in Redis
+};
+\node[flowstep, fill=blue!15, below=of process] (push) {Push via WebSocket → Client receives new recommendations};
+
+\draw[arrow] (event) -- (api);
+\draw[arrow] (api) -- (stream);
+\draw[arrow] (stream) -- (consumer);
+\draw[arrow] (consumer) -- (process);
+\draw[arrow] (process) -- (push);
+
+\end{tikzpicture}
+\caption{Pipeline xử lý sự kiện thời gian thực}
+\end{figure}
+
+\subsection{Temporal Decay — Suy giảm theo thời gian}
+
+Sở thích người dùng suy giảm theo hàm mũ:
+\begin{equation}
+    W(t) = W_0 \cdot e^{-\lambda(t_{\text{current}} - t_{\text{event}})}
+\end{equation}
+
+Áp dụng trong Cypher:
+\begin{lstlisting}[language=Cypher]
+MATCH (u:User {userId: $userId})-[r:RATED]->(m:Movie)
+WITH m, r.score * exp(-0.0000001 * ($now - r.timestamp))
+     AS decayScore
+WHERE decayScore > 0.05
+ORDER BY decayScore DESC
+LIMIT 20
+\end{lstlisting}
+
+\subsection{Best Practices cho Graph Data Modeling}
+
+\begin{enumerate}
+    \item \textbf{Tránh Supernodes}: Kiểm tra và giới hạn traversal qua nodes có degree > 50,000.
+    \item \textbf{Relationship cụ thể}: Dùng \texttt{[:PURCHASED]} và \texttt{[:VIEWED]} thay vì \texttt{[:INTERACTION \{type: 'PURCHASE'\}]}.
+    \item \textbf{Uniqueness Constraints}: Bắt buộc trên tất cả entity identifiers.
+    \item \textbf{Vector Index}: Tạo HNSW vector index cho pre-computed embeddings.
+    \item \textbf{Relationship Property Index}: Index trên \texttt{timestamp} để range scan nhanh.
+\end{enumerate}
+
+
+\section{Công nghệ sử dụng (Tech Stack)}
+
+\begin{table}[H]
+\centering
+\caption{Bảng công nghệ đề xuất}
+\begin{tabular}{llp{7cm}}
+\toprule
+\textbf{Layer} & \textbf{Công nghệ} & \textbf{Lý do} \\
+\midrule
+Frontend & React + TailwindCSS & SPA, UI đẹp, tích hợp WebSocket tốt \\
+Graph Visualization & D3.js / Vis.js & Force-directed graph interactive \\
+Backend & FastAPI (Python) & Async, tích hợp ML/Data Science tốt \\
+Graph Database & Neo4j 5+ & Phổ biến nhất, GDS library mạnh, Cypher \\
+Cache \& Session & Redis & Cache gợi ý, session, rate limiting \\
+Message Queue & Redis Streams & Nhẹ, đơn giản, đủ cho prototype \\
+Metadata DB & PostgreSQL & User auth, app config, event logs \\
+ML Framework & PyTorch + PyG/DGL & GNN training (LightGCN, SimGCL) \\
+Data Source & MovieLens + TMDB API & Dataset phong phú, miễn phí \\
+Containerization & Docker Compose & 1 lệnh chạy toàn hệ thống \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% ============================================================
+% CHAPTER 4: LỘ TRÌNH CHI TIẾT
+% ============================================================
+\chapter{Lộ Trình Thực Hiện Chi Tiết}
+
+Lộ trình chia thành \textbf{7 giai đoạn + 1 giai đoạn chuẩn bị}, tổng cộng khoảng \textbf{24 tuần ($\sim$6 tháng)}.
+
+\section{Tổng quan Timeline}
+
+\begin{table}[H]
+\centering
+\caption{Tổng quan lộ trình 7 giai đoạn}
+\small
+\begin{tabular}{clp{5.5cm}p{4.5cm}}
+\toprule
+\textbf{GĐ} & \textbf{Thời gian} & \textbf{Nội dung chính} & \textbf{Deliverable chính} \\
+\midrule
+0 & Tuần 1--3 & Nền tảng lý thuyết: Toán, Neo4j, RecSys & Ghi chú + Cypher queries + GDS demo \\
+1 & Tuần 4--6 & Nghiên cứu sâu: Đọc 18+ papers & Literature Review + SOTA table \\
+2 & Tuần 7--8 & Thiết kế hệ thống toàn diện & Architecture + Data Model + API spec \\
+3 & Tuần 9--12 & Xây dựng nền tảng code & Full stack + 25M ratings imported \\
+4 & Tuần 13--17 & \textbf{Recommendation Engine (cốt lõi)} & LightGCN + KG-aware + Explainability \\
+5 & Tuần 18--20 & Real-time pipeline & WebSocket + Streaming + < 2s update \\
+6 & Tuần 21--22 & Đánh giá \& Tối ưu & Benchmark table + Load test \\
+7 & Tuần 23--24 & Hoàn thiện \& Bảo vệ & Báo cáo 80--120 trang + Demo \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Giai đoạn 0: Nền tảng lý thuyết (Tuần 1--3)}
+
+\textbf{Mục tiêu}: Xây dựng nền tảng kiến thức vững chắc trước khi code.
+
+\subsection{Tuần 1: Toán học \& Lý thuyết Đồ thị}
+\begin{itemize}[leftmargin=2cm]
+    \item[$\square$] \textbf{Đại số tuyến tính}: Ma trận kề, ma trận Laplacian, phân rã trị riêng
+    \item[$\square$] \textbf{Lý thuyết đồ thị}: Bipartite Graph, Random Walk, PageRank
+    \item[$\square$] \textbf{Xác suất}: Bayes, Cosine Similarity, Jaccard Similarity
+    \item[$\square$] \textbf{Tối ưu hóa}: Gradient Descent, BPR Loss, Cross-Entropy Loss
+\end{itemize}
+
+\textbf{Tài liệu:}
+\begin{itemize}
+    \item 3Blue1Brown -- Essence of Linear Algebra (YouTube, 3--4 giờ)
+    \item MIT OCW 6.042J -- Graph Theory chapters (5--6 giờ)
+    \item Stanford CS229 Notes, Chapters 1--3 (4--5 giờ)
+\end{itemize}
+
+\subsection{Tuần 2: Neo4j \& Cypher}
+\begin{itemize}[leftmargin=2cm]
+    \item[$\square$] Property Graph Model: Nodes, Relationships, Properties, Labels
+    \item[$\square$] Cypher: MATCH, WHERE, CREATE, MERGE, WITH, UNWIND, subqueries
+    \item[$\square$] Neo4j Architecture: Transaction logs, Index types, Bolt protocol
+    \item[$\square$] Neo4j GDS Library: Graph projection, Node Similarity, FastRP, PageRank
+    \item[$\square$] \textbf{Bài tập}: Viết 20 câu Cypher query từ đơn giản đến phức tạp
+\end{itemize}
+
+\subsection{Tuần 3: Recommendation Systems lý thuyết}
+\begin{itemize}[leftmargin=2cm]
+    \item[$\square$] Content-Based Filtering: TF-IDF, Feature Similarity
+    \item[$\square$] Collaborative Filtering: User-based CF, Item-based CF, Matrix Factorization
+    \item[$\square$] Evaluation Metrics: Precision@K, Recall@K, NDCG@K, Hit Rate, MAP
+    \item[$\square$] Cold-start problem \& Hybrid Methods
+    \item[$\square$] Đọc textbook: \textit{Recommender Systems: The Textbook} (Chương 1--5)
+\end{itemize}
+
+\subsection*{Deliverables Giai đoạn 0}
+\begin{table}[H]
+\centering
+\begin{tabular}{clp{6cm}}
+\toprule
+\textbf{\#} & \textbf{Deliverable} & \textbf{Tiêu chí hoàn thành} \\
+\midrule
+D0.1 & Ghi chú học tập & $\geq$ 30 trang (Notion/Obsidian) \\
+D0.2 & 20+ Cypher queries & Chạy thành công trên Neo4j Desktop \\
+D0.3 & GDS demo notebook & PageRank, FastRP trên movie graph mẫu \\
+D0.4 & Tóm tắt Survey & 5--7 trang tóm tắt survey GNN for RecSys \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Giai đoạn 1: Nghiên cứu sâu \& Literature Review (Tuần 4--6)}
+
+\textbf{Mục tiêu}: Đọc hiểu các bài báo quan trọng, viết Literature Review chất lượng.
+
+\subsection{Tuần 4: Papers -- Knowledge Graph \& Graph-based CF}
+
+\textbf{Bắt buộc đọc ($\bigstar\bigstar\bigstar$):}
+\begin{enumerate}
+    \item \textbf{LightGCN} -- He et al. (SIGIR'20): Nền tảng cốt lõi
+    \item \textbf{KGAT} -- Wang et al. (KDD'19): Tiêu chuẩn vàng KG-based
+    \item \textbf{NGCF} -- Wang et al. (SIGIR'19): Hiểu tại sao LightGCN ra đời
+    \item \textbf{KGIN} -- Wang et al. (WWW'21): Disentangle user intents
+\end{enumerate}
+
+\textbf{Nên đọc ($\bigstar\bigstar$):}
+\begin{enumerate}[resume]
+    \item \textbf{RippleNet} -- Wang et al. (CIKM'18)
+    \item \textbf{KGCN} -- Wang et al. (WWW'19)
+    \item \textbf{CKE} -- Zhang et al. (KDD'16)
+    \item \textbf{CKAN} -- Wang et al. (SIGIR'20)
+\end{enumerate}
+
+\subsection{Tuần 5: Papers -- GNN nâng cao \& Real-time}
+
+\textbf{Bắt buộc đọc ($\bigstar\bigstar\bigstar$):}
+\begin{enumerate}[resume]
+    \item \textbf{SimGCL} -- Yu et al. (SIGIR'22): SOTA trên MovieLens
+    \item \textbf{UltraGCN} -- Mao et al. (CIKM'21): Nhanh 10--50x
+    \item \textbf{GraphSAGE} -- Hamilton et al. (NeurIPS'17): Cold-start
+    \item \textbf{PGPR} -- Xian et al. (SIGIR'19): Explainable via RL
+\end{enumerate}
+
+\textbf{Nên đọc ($\bigstar\bigstar$):}
+\begin{enumerate}[resume]
+    \item \textbf{TGN} -- Rossi et al. (ICML'20): Temporal Graph Networks
+    \item \textbf{PinSage} -- Ying et al. (KDD'18): Web-scale GNN
+    \item \textbf{ROLAND} -- You et al. (KDD'22): Static → Streaming GNN
+    \item \textbf{GraphSAIL} -- Xu et al. (CIKM'20): Incremental learning
+    \item \textbf{Node2Vec} -- Grover et al. (KDD'16)
+    \item \textbf{RotatE} -- Sun et al. (ICLR'19)
+\end{enumerate}
+
+\subsection{Tuần 6: System Architecture \& Viết Literature Review}
+
+\textbf{Case Studies cần đọc:}
+\begin{enumerate}[resume]
+    \item Netflix Recommendation Architecture (Netflix Tech Blog)
+    \item Twitter GraphJet (VLDB'16)
+    \item Pinterest Pixie (WWW'18)
+    \item LinkedIn LiGNN (LinkedIn Engineering)
+    \item Spotify BaRT (Spotify R\&D Blog)
+\end{enumerate}
+
+\textbf{Viết Literature Review:}
+\begin{itemize}[leftmargin=2cm]
+    \item[$\square$] Tổng hợp taxonomy: Embedding-based → Path-based → Propagation-based → Hybrid
+    \item[$\square$] Xác định research gap
+    \item[$\square$] Bảng so sánh ưu/nhược từng phương pháp
+\end{itemize}
+
+\subsection*{Deliverables Giai đoạn 1}
+\begin{table}[H]
+\centering
+\begin{tabular}{clp{6cm}}
+\toprule
+\textbf{\#} & \textbf{Deliverable} & \textbf{Tiêu chí} \\
+\midrule
+D1.1 & Paper reading notes & $\geq$ 18 papers, 1--2 trang/paper \\
+D1.2 & Literature Review (draft) & 15--20 trang, taxonomy + comparison \\
+D1.3 & SOTA comparison table & Recall@K, NDCG@K benchmark \\
+D1.4 & Research gap statement & 1 trang xác định đóng góp \\
+D1.5 & Bảng chọn thuật toán & 3--4 thuật toán + lý do \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Giai đoạn 2: Thiết kế hệ thống (Tuần 7--8)}
+
+\textbf{Mục tiêu}: Thiết kế kiến trúc toàn diện trước khi viết code.
+
+\subsection{Tuần 7: Kiến trúc \& Data Model}
+\begin{itemize}[leftmargin=2cm]
+    \item[$\square$] Vẽ sơ đồ kiến trúc tổng thể (draw.io/Excalidraw)
+    \item[$\square$] Thiết kế Graph Data Model (nodes, relationships, properties)
+    \item[$\square$] Thiết kế indexes \& constraints trong Neo4j
+    \item[$\square$] Thiết kế PostgreSQL schema (users, sessions, logs)
+\end{itemize}
+
+\subsection{Tuần 8: API \& UI/UX Design}
+\begin{itemize}[leftmargin=2cm]
+    \item[$\square$] API specification (OpenAPI/Swagger)
+    \item[$\square$] Wireframes cho 5 trang chính (Figma)
+    \item[$\square$] Tech stack decision document
+\end{itemize}
+
+\subsection*{Deliverables Giai đoạn 2}
+\begin{table}[H]
+\centering
+\begin{tabular}{clp{6cm}}
+\toprule
+\textbf{\#} & \textbf{Deliverable} & \textbf{Tiêu chí} \\
+\midrule
+D2.1 & Architecture Diagram & Sơ đồ hoàn chỉnh \\
+D2.2 & Graph Data Model & Nodes, relationships, indexes \\
+D2.3 & API Specification & Swagger spec cho tất cả endpoints \\
+D2.4 & UI/UX Wireframes & Figma mockups 5 trang chính \\
+D2.5 & Tech Stack Document & Bảng so sánh + lý do \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Giai đoạn 3: Xây dựng nền tảng (Tuần 9--12)}
+
+\textbf{Mục tiêu}: Full stack skeleton hoạt động end-to-end.
+
+\subsection{Tuần 9: Backend Foundation}
+\begin{itemize}[leftmargin=2cm]
+    \item[$\square$] Setup FastAPI + Poetry/uv
+    \item[$\square$] JWT Authentication
+    \item[$\square$] Neo4j async driver integration
+    \item[$\square$] PostgreSQL + Redis connection
+    \item[$\square$] Docker Compose: Neo4j + PostgreSQL + Redis
+\end{itemize}
+
+\subsection{Tuần 10: Data Import \& Knowledge Graph}
+\begin{itemize}[leftmargin=2cm]
+    \item[$\square$] Download MovieLens-25M
+    \item[$\square$] Script import CSV → Neo4j (bulk import)
+    \item[$\square$] TMDB API enrichment (poster, cast, crew)
+    \item[$\square$] Validate graph integrity
+\end{itemize}
+
+\subsection{Tuần 11: Frontend}
+\begin{itemize}[leftmargin=2cm]
+    \item[$\square$] React + Vite + TailwindCSS setup
+    \item[$\square$] Auth pages, Movie listing, Movie detail
+    \item[$\square$] Responsive layout
+\end{itemize}
+
+\subsection{Tuần 12: Integration \& Baseline}
+\begin{itemize}[leftmargin=2cm]
+    \item[$\square$] Frontend $\leftrightarrow$ Backend kết nối
+    \item[$\square$] Baseline recommendation (Cypher Content-based)
+    \item[$\square$] End-to-end test: Register → Browse → Rate → Get Recommendations
+\end{itemize}
+
+\subsection*{Deliverables Giai đoạn 3}
+\begin{table}[H]
+\centering
+\begin{tabular}{clp{6cm}}
+\toprule
+\textbf{\#} & \textbf{Deliverable} & \textbf{Tiêu chí} \\
+\midrule
+D3.1 & Backend API & Tất cả endpoints hoạt động \\
+D3.2 & Neo4j Knowledge Graph & $\geq$ 25M ratings, 59K movies \\
+D3.3 & Frontend UI & 5 trang responsive \\
+D3.4 & Docker Compose & 1 lệnh chạy toàn hệ thống \\
+D3.5 & Baseline recommendation & Content-based end-to-end \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Giai đoạn 4: Recommendation Engine — Cốt lõi (Tuần 13--17)}
+
+\textbf{Mục tiêu}: Implement và so sánh nhiều thuật toán. Đây là \textbf{trái tim} của đồ án.
+
+\subsection{Tuần 13: Neo4j GDS Algorithms}
+\begin{itemize}[leftmargin=2cm]
+    \item[$\square$] FastRP Embeddings (128-d cho Movie \& User)
+    \item[$\square$] Node Similarity (Jaccard) -- User-User \& Item-Item
+    \item[$\square$] Personalized PageRank
+    \item[$\square$] Community Detection (Louvain/Leiden)
+    \item[$\square$] kNN search trên embeddings
+\end{itemize}
+
+\subsection{Tuần 14--15: GNN Models (PyTorch)}
+\begin{itemize}[leftmargin=2cm]
+    \item[$\square$] \textbf{Tuần 14 -- LightGCN}: Bipartite graph (PyG/DGL), BPR Loss training, evaluate
+    \item[$\square$] \textbf{Tuần 15 -- SimGCL} (hoặc UltraGCN): Contrastive views, InfoNCE + BPR Loss
+\end{itemize}
+
+\subsection{Tuần 16: KG-aware Recommendation}
+\begin{itemize}[leftmargin=2cm]
+    \item[$\square$] Collaborative Knowledge Graph construction
+    \item[$\square$] KGAT hoặc Cypher-based KG recommendation
+    \item[$\square$] So sánh với LightGCN (không dùng KG)
+\end{itemize}
+
+\subsection{Tuần 17: Explainability \& Cold-Start}
+\begin{itemize}[leftmargin=2cm]
+    \item[$\square$] Path-based explanation (shortestPath trong Neo4j)
+    \item[$\square$] Cold User: Onboarding quiz → initial edges
+    \item[$\square$] Cold Movie: GraphSAGE inductive embedding
+\end{itemize}
+
+\subsection*{Deliverables Giai đoạn 4}
+\begin{table}[H]
+\centering
+\begin{tabular}{clp{6cm}}
+\toprule
+\textbf{\#} & \textbf{Deliverable} & \textbf{Tiêu chí} \\
+\midrule
+D4.1 & GDS-based recommendation & FastRP + kNN + PPR hoạt động \\
+D4.2 & LightGCN model & Trained, Recall@20 $\geq$ 0.20 \\
+D4.3 & Contrastive model & SimGCL hoặc FastRP alternative \\
+D4.4 & KG-aware recommendation & KGAT hoặc Cypher KG queries \\
+D4.5 & Explainability & Path-based giải thích \\
+D4.6 & Cold-start solution & Onboarding + inductive embedding \\
+D4.7 & Model comparison report & Bảng so sánh accuracy + speed \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Giai đoạn 5: Real-time Pipeline (Tuần 18--20)}
+
+\textbf{Mục tiêu}: Hệ thống phản ứng ngay lập tức khi user tương tác.
+
+\subsection{Tuần 18: Event Streaming Setup}
+\begin{itemize}[leftmargin=2cm]
+    \item[$\square$] Redis Streams (hoặc Kafka) producer/consumer
+    \item[$\square$] Event → Update Graph → Invalidate Cache → Recompute
+\end{itemize}
+
+\subsection{Tuần 19: Incremental Update}
+\begin{itemize}[leftmargin=2cm]
+    \item[$\square$] Incremental Personalized PageRank
+    \item[$\square$] Temporal Decay: $W(t) = W_0 \cdot e^{-\lambda(t_{now} - t_{event})}$
+    \item[$\square$] Session-aware recommendation (sliding window)
+    \item[$\square$] Trending detection (24h window)
+\end{itemize}
+
+\subsection{Tuần 20: Frontend Real-time}
+\begin{itemize}[leftmargin=2cm]
+    \item[$\square$] WebSocket client (React)
+    \item[$\square$] Real-time UI update
+    \item[$\square$] Graph Visualization (D3.js force-directed)
+\end{itemize}
+
+\subsection*{Deliverables Giai đoạn 5}
+\begin{table}[H]
+\centering
+\begin{tabular}{clp{6cm}}
+\toprule
+\textbf{\#} & \textbf{Deliverable} & \textbf{Tiêu chí} \\
+\midrule
+D5.1 & Event streaming & Events publish \& consume OK \\
+D5.2 & Incremental update & Graph update < 500ms \\
+D5.3 & Real-time refresh & Gợi ý mới < 2 giây sau rate \\
+D5.4 & WebSocket & Frontend nhận push updates \\
+D5.5 & Temporal decay & Ưu tiên phim gần đây \\
+D5.6 & Graph Visualization & D3.js interactive graph \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Giai đoạn 6: Đánh giá \& Tối ưu (Tuần 21--22)}
+
+\textbf{Mục tiêu}: Đánh giá nghiêm ngặt, so sánh công bằng.
+
+\subsection{Tuần 21: Offline Evaluation}
+
+\textbf{Protocol:}
+\begin{enumerate}
+    \item Train/Validation/Test split: 80\%/10\%/10\% (temporal split)
+    \item Implicit feedback: ratings $\geq$ 4.0 → positive
+    \item 99 negatives per positive (negative sampling)
+    \item Evaluate Top-K (K = 10, 20, 50)
+\end{enumerate}
+
+\textbf{Metrics:} Recall@K, NDCG@K, Hit Rate, Coverage, Diversity, Novelty, Cold-start Recall
+
+\subsection{Tuần 22: Performance Optimization}
+\begin{itemize}[leftmargin=2cm]
+    \item[$\square$] Neo4j query optimization (EXPLAIN/PROFILE)
+    \item[$\square$] Redis caching (TTL = 5 phút, invalidate on event)
+    \item[$\square$] Load testing: 100 concurrent users, p95 < 200ms
+    \item[$\square$] Supernode mitigation
+\end{itemize}
+
+\subsection*{Deliverables Giai đoạn 6}
+\begin{table}[H]
+\centering
+\begin{tabular}{clp{6cm}}
+\toprule
+\textbf{\#} & \textbf{Deliverable} & \textbf{Tiêu chí} \\
+\midrule
+D6.1 & Benchmark table & Tất cả thuật toán so sánh \\
+D6.2 & Charts & Bar/Line charts so sánh metrics \\
+D6.3 & A/B test results & Simulated A/B testing \\
+D6.4 & Performance report & Latency p50/p95/p99 \\
+D6.5 & Cold-start evaluation & Riêng cho cold users/movies \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Giai đoạn 7: Hoàn thiện \& Bảo vệ (Tuần 23--24)}
+
+\textbf{Mục tiêu}: Báo cáo chất lượng, demo ấn tượng.
+
+\subsection{Tuần 23: Viết báo cáo đồ án}
+
+\textbf{Cấu trúc 7 chương:}
+\begin{enumerate}
+    \item Giới thiệu (5--7 trang)
+    \item Cơ sở lý thuyết (20--25 trang)
+    \item Các công trình liên quan (10--15 trang)
+    \item Thiết kế hệ thống (15--20 trang)
+    \item Triển khai \& Cài đặt (15--20 trang)
+    \item Thực nghiệm \& Đánh giá (15--20 trang)
+    \item Kết luận \& Hướng phát triển (3--5 trang)
+\end{enumerate}
+
+\subsection{Tuần 24: Demo \& Bảo vệ}
+
+\textbf{Kịch bản demo 10--15 phút:}
+\begin{enumerate}
+    \item \textbf{Cold-start} (2 phút): Tạo user mới → quiz → gợi ý ngay
+    \item \textbf{Personalized} (3 phút): Xem gợi ý + giải thích path
+    \item \textbf{Real-time} (3 phút): Đánh giá phim → gợi ý thay đổi tức thì $\bigstar$
+    \item \textbf{Graph Viz} (2 phút): Interactive graph trên browser
+    \item \textbf{Benchmarks} (2 phút): Bảng + charts so sánh
+\end{enumerate}
+
+\subsection*{Deliverables Giai đoạn 7}
+\begin{table}[H]
+\centering
+\begin{tabular}{clp{6cm}}
+\toprule
+\textbf{\#} & \textbf{Deliverable} & \textbf{Tiêu chí} \\
+\midrule
+D7.1 & Báo cáo đồ án & 80--120 trang, 7 chương \\
+D7.2 & Slide thuyết trình & 15--20 slides \\
+D7.3 & Demo script & 10--15 phút, đã test \\
+D7.4 & Source code (GitHub) & Clean code, README, Docker \\
+D7.5 & Video demo backup & Phòng live demo lỗi \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% ============================================================
+% CHAPTER 5: PHÂN CÔNG
+% ============================================================
+\chapter{Phân Công Công Việc}
+
+\section{Phân công cho 2 sinh viên}
+
+\begin{table}[H]
+\centering
+\caption{Phân công theo giai đoạn}
+\small
+\begin{tabular}{cp{5.5cm}p{5.5cm}}
+\toprule
+\textbf{GĐ} & \textbf{Sinh viên A (Backend \& ML)} & \textbf{Sinh viên B (Frontend \& Data)} \\
+\midrule
+0 & Toán, ML, GNN theory & Neo4j, Cypher, Graph Theory \\
+1 & Papers: GNN, KG, Algorithms & Papers: Architecture, Real-time \\
+2 & API design, Algorithm design & UI/UX wireframes, Data model \\
+3 & Backend API, Auth, Neo4j service & Data import, TMDB, Frontend \\
+4 & \textbf{LightGCN, SimGCL, KGAT} (PyTorch) & \textbf{GDS algorithms}, Explain, Cold-start \\
+5 & Event pipeline, Consumer service & WebSocket frontend, Graph Viz \\
+6 & Offline evaluation, Model comparison & Performance testing, Load testing \\
+7 & Báo cáo: Chương 2, 3, 4 & Báo cáo: Chương 5, 6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{notebox}
+Cả hai sinh viên cùng đọc papers ở GĐ 0--1 và cùng viết Chương 1 \& 7 của báo cáo.
+\end{notebox}
+
+
+% ============================================================
+% CHAPTER 6: READING LIST
+% ============================================================
+\chapter{Danh Mục Tài Liệu Tham Khảo}
+
+\section{Papers -- Priority Cao ($\bigstar\bigstar\bigstar$)}
+
+\begin{enumerate}
+    \item He, X., Deng, K., Wang, X., Li, Y., Zhang, Y., \& Wang, M. (2020). \textit{LightGCN: Simplifying and Powering Graph Convolution Network for Recommendation}. ACM SIGIR.
+
+    \item Wang, X., He, X., Cao, Y., Wang, M., \& Chua, T.-S. (2019). \textit{KGAT: Knowledge Graph Attention Network for Recommendation}. ACM KDD.
+
+    \item Yu, J., et al. (2022). \textit{Are Graph Augmentations Necessary? Simple Graph Contrastive Learning for Recommendation (SimGCL)}. ACM SIGIR.
+
+    \item Mao, K., Zhu, J., Wang, X.-L., Chen, L., \& Zheng, Z. (2021). \textit{UltraGCN: Ultra Simplification of Graph Convolutional Networks for Recommendation}. ACM CIKM.
+
+    \item Xian, Y., Fu, Z., Muthukrishnan, S., de Melo, G., \& Zhang, Y. (2019). \textit{Reinforcement Knowledge Graph Reasoning for Explainable Recommendation (PGPR)}. ACM SIGIR.
+
+    \item Hamilton, W. L., Ying, R., \& Leskovec, J. (2017). \textit{Inductive Representation Learning on Large Graphs (GraphSAGE)}. NeurIPS.
+
+    \item Wang, X., Huang, T., Wang, D., Yuan, Y., Liu, Z., He, X., \& Chua, T.-S. (2021). \textit{Learning Intents behind Interactions with Knowledge Graph for Recommendation (KGIN)}. WWW.
+
+    \item Wang, X., He, X., Wang, M., Feng, F., \& Chua, T.-S. (2019). \textit{Neural Graph Collaborative Filtering (NGCF)}. ACM SIGIR.
+\end{enumerate}
+
+\section{Papers -- Priority Trung bình ($\bigstar\bigstar$)}
+
+\begin{enumerate}[resume]
+    \item Wang, H., et al. (2018). \textit{RippleNet: Propagating User Preferences on the Knowledge Graph}. ACM CIKM.
+
+    \item Ying, R., He, R., Chen, K., Eksombatchai, P., Hamilton, W. L., \& Leskovec, J. (2018). \textit{Graph Convolutional Neural Networks for Web-Scale Recommender Systems (PinSage)}. ACM KDD.
+
+    \item Grover, A. \& Leskovec, J. (2016). \textit{Node2Vec: Scalable Feature Learning for Networks}. ACM KDD.
+
+    \item Sun, Z., et al. (2019). \textit{RotatE: Knowledge Graph Embedding by Relational Rotation in Complex Space}. ICLR.
+
+    \item Rossi, E., et al. (2020). \textit{Temporal Graph Networks for Deep Learning on Dynamic Graphs}. ICML Workshop.
+
+    \item You, J., Du, T., \& Leskovec, J. (2022). \textit{ROLAND: Graph Learning Framework for Dynamic Graphs}. ACM KDD.
+
+    \item Wu, J., et al. (2021). \textit{Self-supervised Graph Learning for Recommendation (SGL)}. ACM SIGIR.
+\end{enumerate}
+
+\section{Papers -- Tham khảo thêm ($\bigstar$)}
+
+\begin{enumerate}[resume]
+    \item Zhang, F., Yuan, N. J., Lian, D., Xie, X., \& Ma, T.-H. (2016). \textit{Collaborative Knowledge Base Embedding for Recommender Systems (CKE)}. ACM KDD.
+
+    \item Wang, H., Zhao, M., Xie, X., Li, W., \& Guo, M. (2019). \textit{Knowledge Graph Convolutional Networks for Recommender Systems (KGCN)}. WWW.
+
+    \item Wang, Z., et al. (2020). \textit{CKAN: Collaborative Knowledge-aware Attentive Network}. ACM SIGIR.
+
+    \item Xian, Y., et al. (2020). \textit{CAFE: Coarse-to-Fine Neural Symbolic Reasoning for Explainable Recommendation}. ACM CIKM.
+
+    \item Du, Y., Zhu, X., Chen, L., Fang, Z., \& Gao, Y. (2022). \textit{MetaKG: Meta-learning on Knowledge Graph for Cold-start Recommendation}. IEEE TKDE.
+
+    \item Xu, Y., et al. (2020). \textit{GraphSAIL: Graph Structure Aware Incremental Learning for Recommender Systems}. ACM CIKM.
+
+    \item Wang, Y., et al. (2022). \textit{Towards Representation Alignment and Uniformity in Collaborative Filtering (DirectAU)}. ACM KDD.
+
+    \item Gupta, P., et al. (2016). \textit{Real-Time Twitter Recommendation: Online Motif Detection in Large Dynamic Graphs (GraphJet)}. VLDB.
+
+    \item Bordes, A., Usunier, N., Garcia-Durán, A., Weston, J., \& Yakhnenko, O. (2013). \textit{Translating Embeddings for Modeling Multi-relational Data (TransE)}. NeurIPS.
+
+    \item Wu, S., et al. (2022). \textit{Graph Neural Networks in Recommender Systems: A Survey}. ACM Computing Surveys.
+\end{enumerate}
+
+\section{Sách \& Tài liệu khác}
+
+\begin{enumerate}
+    \item Aggarwal, C. C. (2016). \textit{Recommender Systems: The Textbook}. Springer.
+    \item Robinson, I., Webber, J., \& Eifrem, E. (2015). \textit{Graph Databases: New Opportunities for Connected Data} (2nd ed.). O'Reilly Media.
+    \item Neo4j, Inc. \textit{Neo4j Graph Data Science Documentation}. \url{https://neo4j.com/docs/graph-data-science}
+    \item Stanford CS224W: Machine Learning with Graphs. \url{https://web.stanford.edu/class/cs224w/}
+\end{enumerate}
+
+
+% ============================================================
+% APPENDIX
+% ============================================================
+\appendix
+\chapter{Dataset}
+
+\begin{table}[H]
+\centering
+\caption{Benchmark Datasets cho Movie Recommendation}
+\begin{tabular}{lrrrl}
+\toprule
+\textbf{Dataset} & \textbf{Users} & \textbf{Items} & \textbf{Interactions} & \textbf{Metadata} \\
+\midrule
+MovieLens-100K & 943 & 1,682 & 100,000 & Genres, Demographics \\
+MovieLens-1M & 6,040 & 3,706 & 1,000,209 & Genres, Age, Gender \\
+MovieLens-20M & 138,493 & 26,744 & 20,000,263 & Freebase/Wikidata \\
+MovieLens-25M & 162,541 & 59,047 & 25,000,095 & Genome Tags, IMDb links \\
+TMDB API & --- & 800K+ & External KG & Cast, Crew, Budget \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\chapter{Cấu trúc Project}
+
+\begin{lstlisting}[language=bash, title={Cấu trúc thư mục project}]
+movie-recsys/
+|-- backend/
+|   |-- app/
+|   |   |-- main.py              # FastAPI app
+|   |   |-- config.py            # Settings (Pydantic)
+|   |   |-- dependencies.py      # DB connections
+|   |   |-- models/              # Pydantic schemas
+|   |   |-- routers/
+|   |   |   |-- auth.py
+|   |   |   |-- movies.py
+|   |   |   |-- recommendations.py
+|   |   |   |-- events.py
+|   |   |   +-- graph.py
+|   |   |-- services/
+|   |   |   |-- neo4j_service.py
+|   |   |   |-- recommendation_engine.py
+|   |   |   |-- event_processor.py
+|   |   |   +-- explanation_service.py
+|   |   +-- ml/
+|   |       |-- lightgcn.py
+|   |       |-- graph_embeddings.py
+|   |       +-- trainer.py
+|   |-- tests/
+|   |-- Dockerfile
+|   +-- pyproject.toml
+|-- frontend/
+|   |-- src/
+|   |   |-- components/
+|   |   |-- pages/
+|   |   |-- hooks/
+|   |   +-- services/
+|   +-- package.json
+|-- data/
+|   |-- scripts/
+|   |   |-- import_movielens.py
+|   |   +-- enrich_tmdb.py
+|   +-- raw/
+|-- docker-compose.yml
++-- README.md
+\end{lstlisting}
+
+
+% ============================================================
+% APPENDIX C: EVALUATION METRICS
+% ============================================================
+\chapter{Công Thức Evaluation Metrics Chi Tiết}
+
+\section{Precision@K}
+Tỷ lệ items liên quan trong top-K:
+\begin{equation}
+    \text{Precision@K} = \frac{|\{\text{relevant items}\} \cap \{\text{top-K items}\}|}{K}
+\end{equation}
+
+\section{Recall@K}
+Tỷ lệ items liên quan được tìm thấy trong top-K:
+\begin{equation}
+    \text{Recall@K} = \frac{|\{\text{relevant items}\} \cap \{\text{top-K items}\}|}{|\{\text{relevant items}\}|}
+\end{equation}
+
+\section{NDCG@K — Normalized Discounted Cumulative Gain}
+Đánh giá chất lượng ranking (vị trí cao hơn quan trọng hơn):
+\begin{equation}
+    \text{DCG@K} = \sum_{i=1}^{K} \frac{2^{rel_i} - 1}{\log_2(i + 1)}
+\end{equation}
+\begin{equation}
+    \text{NDCG@K} = \frac{\text{DCG@K}}{\text{IDCG@K}}
+\end{equation}
+trong đó IDCG@K là DCG@K của ranking lý tưởng (perfect ranking).
+
+\section{Hit Rate@K}
+Xác suất ít nhất 1 item liên quan xuất hiện trong top-K:
+\begin{equation}
+    \text{HR@K} = \frac{1}{|\mathcal{U}|} \sum_{u \in \mathcal{U}} \mathbb{1}\left[\exists\, i \in \text{top-K}(u) : i \in \mathcal{R}_u\right]
+\end{equation}
+
+\section{Mean Average Precision (MAP)}
+\begin{equation}
+    \text{MAP} = \frac{1}{|\mathcal{U}|} \sum_{u \in \mathcal{U}} \frac{1}{|\mathcal{R}_u|} \sum_{k=1}^{K} \text{Precision@k}(u) \cdot \mathbb{1}[i_k \in \mathcal{R}_u]
+\end{equation}
+
+\section{Coverage}
+Phần trăm items trong catalog được gợi ý ít nhất 1 lần:
+\begin{equation}
+    \text{Coverage} = \frac{|\bigcup_{u \in \mathcal{U}} \text{top-K}(u)|}{|\mathcal{I}|}
+\end{equation}
+
+\section{Diversity (Intra-List Diversity)}
+Đo sự đa dạng trong mỗi danh sách gợi ý:
+\begin{equation}
+    \text{ILD@K} = \frac{2}{K(K-1)} \sum_{i=1}^{K-1} \sum_{j=i+1}^{K} d(item_i, item_j)
+\end{equation}
+trong đó $d(\cdot, \cdot)$ là khoảng cách nội dung (1 -- Cosine Similarity).
+
+\section{BPR Loss — Bayesian Personalized Ranking}
+Hàm mất mát tối ưu thứ tự giữa positive và negative item:
+\begin{equation}
+    \mathcal{L}_{\text{BPR}} = -\sum_{(u, i, j) \in \mathcal{D}} \log \sigma\left(\hat{y}_{ui} - \hat{y}_{uj}\right) + \lambda \|\Theta\|^2
+\end{equation}
+trong đó $i$ là positive item, $j$ là negative item, $\sigma$ là sigmoid, $\Theta$ là tham số mô hình.
+
+
+% ============================================================
+% APPENDIX D: MULTI-STAGE PIPELINE
+% ============================================================
+\chapter{Multi-Stage Retrieval Pipeline}
+
+Hệ thống production-grade sử dụng pipeline 3 giai đoạn để cân bằng giữa tốc độ và chất lượng:
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=0.8cm,
+    stage/.style={rectangle, draw, rounded corners, minimum width=11cm, minimum height=1.5cm, align=center, font=\small},
+    arrow/.style={-{Stealth[length=3mm]}, thick}
+]
+
+\node[stage, fill=blue!10] (s1) {
+    \textbf{Stage 1: Retrieval (Candidate Generation)} \\
+    Input: All items ($\sim$59K) → Output: $\sim$200 candidates \\
+    Methods: Cypher Graph Traversal + ANN Vector Search \\
+    Latency target: \textbf{< 20ms}
+};
+
+\node[stage, fill=purple!10, below=of s1] (s2) {
+    \textbf{Stage 2: Ranking (Scoring)} \\
+    Input: $\sim$200 candidates → Output: $\sim$50 ranked items \\
+    Methods: GNN Embeddings (LightGCN/SimGCL) + Feature scoring \\
+    Latency target: \textbf{< 30ms}
+};
+
+\node[stage, fill=green!10, below=of s2] (s3) {
+    \textbf{Stage 3: Re-ranking (Post-processing)} \\
+    Input: $\sim$50 ranked → Output: Top 10 final recommendations \\
+    Methods: Diversity filter + Dedup + Explain path + Business rules \\
+    Latency target: \textbf{< 5ms}
+};
+
+\draw[arrow] (s1) -- node[right, font=\small\itshape, text=gray] {$\sim$200 items} (s2);
+\draw[arrow] (s2) -- node[right, font=\small\itshape, text=gray] {$\sim$50 items} (s3);
+
+\end{tikzpicture}
+\caption{Pipeline gợi ý 3 giai đoạn}
+\end{figure}
+
+\section{Stage 1 — Retrieval}
+
+Kết hợp nhiều nguồn ứng viên (multi-source retrieval):
+
+\begin{table}[H]
+\centering
+\caption{Các nguồn Retrieval}
+\begin{tabular}{p{3.5cm}p{4cm}p{5cm}}
+\toprule
+\textbf{Nguồn} & \textbf{Phương pháp} & \textbf{Trường hợp sử dụng} \\
+\midrule
+Graph Traversal & 2-hop Cypher query & Phim từ đạo diễn/thể loại đã thích \\
+Collaborative & Node Similarity (GDS) & Phim từ users tương tự \\
+Vector ANN & HNSW trên FastRP/GNN embeddings & Phim có embedding gần nhất \\
+Trending & Temporal window count & Phim đang hot 24h qua \\
+Serendipity & Random from community & Khám phá thể loại mới \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Stage 2 — Ranking}
+
+Scoring function kết hợp nhiều tín hiệu:
+\begin{equation}
+    \text{Score}(u, i) = \alpha \cdot \text{GNN}(u, i) + \beta \cdot \text{KG}(u, i) + \gamma \cdot \text{Popularity}(i) + \delta \cdot \text{Freshness}(i)
+\end{equation}
+
+Trong đó $\alpha, \beta, \gamma, \delta$ được tune bằng grid search trên validation set.
+
+\section{Stage 3 — Re-ranking}
+
+Áp dụng các bộ lọc cuối cùng:
+\begin{enumerate}
+    \item \textbf{Diversity}: Maximal Marginal Relevance (MMR) — đảm bảo không trùng thể loại quá nhiều
+    \item \textbf{Deduplication}: Loại bỏ phim đã xem/đánh giá
+    \item \textbf{Explanation}: Tìm shortest path trong KG cho mỗi phim
+    \item \textbf{Business Rules}: Ưu tiên phim mới release, promoted content
+\end{enumerate}
+
+\begin{equation}
+    \text{MMR}(i) = \lambda \cdot \text{Sim}(i, q) - (1 - \lambda) \cdot \max_{j \in S} \text{Sim}(i, j)
+\end{equation}
+trong đó $q$ là user preference, $S$ là tập đã chọn, $\lambda = 0.7$ (cân bằng relevance vs. diversity).
+
+
+% ============================================================
+% APPENDIX E: FALLBACK STRATEGY
+% ============================================================
+\chapter{Chiến Lược Dự Phòng (Fallback Strategy)}
+
+\begin{importantbox}
+Nếu trong quá trình thực hiện, việc implement GNN (LightGCN, SimGCL) bằng PyTorch quá khó hoặc mất nhiều thời gian, có thể sử dụng chiến lược dự phòng với \textbf{Neo4j GDS Library} mà vẫn đạt kết quả tốt.
+\end{importantbox}
+
+\section{Plan A (Lý tưởng): Full GNN Pipeline}
+
+\begin{enumerate}
+    \item Export graph data từ Neo4j → PyTorch tensors
+    \item Train LightGCN/SimGCL trên GPU
+    \item Import embeddings ngược vào Neo4j
+    \item Serve bằng ANN vector search (HNSW)
+\end{enumerate}
+
+\section{Plan B (Dự phòng): Neo4j GDS Only}
+
+Sử dụng hoàn toàn các thuật toán built-in của Neo4j GDS:
+
+\begin{lstlisting}[language=Cypher, title={FastRP + kNN trong Neo4j GDS}]
+// 1. Tao graph projection
+CALL gds.graph.project(
+  'movieGraph',
+  ['User', 'Movie', 'Genre', 'Actor'],
+  {
+    RATED: {properties: 'score'},
+    IN_GENRE: {},
+    ACTED_IN: {}
+  }
+)
+
+// 2. Tinh FastRP embeddings (128 chieu)
+CALL gds.fastRP.mutate('movieGraph', {
+  embeddingDimension: 128,
+  iterationWeights: [0.0, 1.0, 1.0, 0.8, 0.5],
+  mutateProperty: 'embedding',
+  randomSeed: 42
+})
+
+// 3. Tao kNN similarity graph
+CALL gds.knn.write('movieGraph', {
+  topK: 10,
+  nodeProperties: ['embedding'],
+  writeRelationshipType: 'SIMILAR_TO',
+  writeProperty: 'score'
+})
+
+// 4. Goi y: tim phim tuong tu voi phim da thich
+MATCH (u:User {userId: $userId})-[r:RATED]->(m:Movie)
+WHERE r.score >= 4.0
+WITH m ORDER BY r.score DESC LIMIT 5
+MATCH (m)-[s:SIMILAR_TO]->(rec:Movie)
+WHERE NOT EXISTS {
+  MATCH (u)-[:RATED]->(rec)
+}
+RETURN DISTINCT rec.title, rec.movieId,
+       avg(s.score) AS similarity
+ORDER BY similarity DESC
+LIMIT 10
+\end{lstlisting}
+
+\section{So sánh Plan A vs Plan B}
+
+\begin{table}[H]
+\centering
+\caption{So sánh hai chiến lược}
+\begin{tabular}{p{3cm}p{5cm}p{5cm}}
+\toprule
+\textbf{Tiêu chí} & \textbf{Plan A (GNN)} & \textbf{Plan B (GDS Only)} \\
+\midrule
+Độ chính xác & Cao hơn (SOTA) & Tốt (kém $\sim$10--15\%) \\
+Độ phức tạp & Cao (PyTorch, GPU) & Thấp (Cypher only) \\
+Thời gian dev & 3--4 tuần & 1 tuần \\
+Tính mới (academic) & Rất cao & Trung bình \\
+Cold-start & GraphSAGE inductive & Content-based + PPR \\
+Explainability & PGPR paths & shortestPath Cypher \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{tipbox}
+\textbf{Khuyến nghị}: Bắt đầu với Plan B để có baseline hoạt động sớm, sau đó upgrade lên Plan A. Điều này đảm bảo luôn có sản phẩm demo được, đồng thời vẫn hướng tới kết quả SOTA.
+\end{tipbox}
+
+
+% ============================================================
+% APPENDIX F: DOCKER COMPOSE TEMPLATE
+% ============================================================
+\chapter{Docker Compose Template}
+
+\begin{lstlisting}[language=bash, title={docker-compose.yml}]
+version: '3.8'
+services:
+  neo4j:
+    image: neo4j:5-enterprise
+    ports:
+      - "7474:7474"   # Browser
+      - "7687:7687"   # Bolt
+    environment:
+      NEO4J_AUTH: neo4j/password123
+      NEO4J_PLUGINS: '["graph-data-science"]'
+      NEO4J_dbms_memory_heap_max__size: 4G
+      NEO4J_dbms_memory_pagecache_size: 2G
+    volumes:
+      - neo4j_data:/data
+      - neo4j_import:/var/lib/neo4j/import
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    command: redis-server --maxmemory 512mb
+                          --maxmemory-policy allkeys-lru
+
+  postgres:
+    image: postgres:16-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: movie_recsys
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password123
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    depends_on:
+      - neo4j
+      - redis
+      - postgres
+    environment:
+      NEO4J_URI: bolt://neo4j:7687
+      REDIS_URL: redis://redis:6379
+      DATABASE_URL: postgresql://admin:password123
+                    @postgres:5432/movie_recsys
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  neo4j_data:
+  pg_data:
+\end{lstlisting}
+
+\begin{notebox}
+Chạy toàn bộ hệ thống chỉ với 1 lệnh: \texttt{docker compose up -d}. Đảm bảo máy có ít nhất \textbf{8GB RAM} (Neo4j cần 4GB heap + 2GB page cache).
+\end{notebox}
+
+
+% ============================================================
+% APPENDIX G: RECOMMENDED LEARNING RESOURCES
+% ============================================================
+\chapter{Tài Nguyên Học Tập Khuyến Nghị}
+
+\section{Video Courses}
+
+\begin{table}[H]
+\centering
+\caption{Khóa học video khuyến nghị}
+\small
+\begin{tabular}{p{4.5cm}p{3.5cm}p{2cm}p{3cm}}
+\toprule
+\textbf{Khóa học} & \textbf{Nền tảng} & \textbf{Thời lượng} & \textbf{Giai đoạn} \\
+\midrule
+3Blue1Brown -- Essence of Linear Algebra & YouTube & 3--4h & GĐ 0, Tuần 1 \\
+Stanford CS224W -- ML with Graphs & YouTube / Website & 30h+ & GĐ 0--1 \\
+Neo4j GraphAcademy & neo4j.com & 10--15h & GĐ 0, Tuần 2 \\
+Fast.ai Practical Deep Learning & course.fast.ai & 20h & GĐ 0, Tuần 1 \\
+Andrew Ng -- ML Specialization & Coursera & 30h & Nền tảng ML \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Online Resources}
+
+\begin{enumerate}
+    \item \textbf{Neo4j GraphAcademy} (\url{https://graphacademy.neo4j.com/}): Miễn phí, có chứng chỉ. Học Cypher, GDS, và xây Recommendation Engine.
+    \item \textbf{Papers with Code -- Recommendation} (\url{https://paperswithcode.com/task/recommendation-systems}): Benchmark và code cho tất cả SOTA methods.
+    \item \textbf{RecBole} (\url{https://recbole.io/}): Python library tích hợp 90+ recommendation models, bao gồm LightGCN, KGAT, SimGCL. Rất hữu ích cho benchmark nhanh.
+    \item \textbf{PyTorch Geometric (PyG)} (\url{https://pyg.org/}): Framework GNN cho PyTorch. Có sẵn LightGCN example.
+    \item \textbf{DGL} (\url{https://www.dgl.ai/}): Deep Graph Library — alternative cho PyG, documentation tốt hơn cho recommendation.
+\end{enumerate}
+
+\section{GitHub Repositories tham khảo}
+
+\begin{enumerate}
+    \item \texttt{gusye1234/LightGCN-PyTorch}: Implementation chính thức LightGCN
+    \item \texttt{Coder-Yu/QRec}: Framework benchmark 50+ RecSys models
+    \item \texttt{RUCAIBox/RecBole}: Unified framework cho recommendation
+    \item \texttt{GreatX-Recommendation}: Tổng hợp GNN-based RecSys implementations
+    \item \texttt{neo4j-graph-examples/recommendations}: Neo4j official recommendation example
+\end{enumerate}
+
+
+\end{document}

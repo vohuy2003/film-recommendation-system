@@ -1,0 +1,32 @@
+{
+  "model": "final epoch",
+  "epoch": 8,
+  "test_same_labels": {
+    "users": 3000,
+    "recall_at_10_old": 0.14366600217269673,
+    "recall_at_10_min_k": 0.14511097883597865,
+    "precision_at_10": 0.033399999999999715,
+    "ndcg_at_10": 0.10176853021278125,
+    "hits": 1002,
+    "users_with_hit": 818,
+    "users_over_10_positives": 116
+  },
+  "test_expanded_labels": {
+    "users": 3000,
+    "recall_at_10_old": 0.14119295397233536,
+    "recall_at_10_min_k": 0.14272962962962957,
+    "precision_at_10": 0.03349999999999972,
+    "ndcg_at_10": 0.10053358489972072,
+    "hits": 1005,
+    "users_with_hit": 819,
+    "users_over_10_positives": 129
+  },
+  "checkpoint_sha256": "6e52f281b95180972996f96aff9b211f37efdf696bdb63646f803f8dc730d7d6",
+  "test_top10_sha256": "6caf7c3af9e127abd3bdff6bfd6643fa2e13ac43321118afe086ae4c9e1a60ab",
+  "seconds": 189.14041079999993,
+  "memory": {
+    "process_peak_rss_mib": 1252.57421875,
+    "cuda_peak_allocated_mib": 235.06640625,
+    "cuda_peak_reserved_mib": 278.0
+  }
+}

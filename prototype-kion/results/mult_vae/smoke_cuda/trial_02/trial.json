@@ -1,0 +1,159 @@
+{
+  "config": {
+    "hidden": 16,
+    "latent": 4,
+    "dropout": 0.2,
+    "batch_size": 8,
+    "eval_batch_size": 2,
+    "learning_rate": 0.001,
+    "beta_cap": 0.2,
+    "warmup_steps": 3,
+    "max_epochs": 2,
+    "patience": 2,
+    "seed": 42
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "optimizer_steps": 3,
+      "beta_first": 0.0,
+      "beta_last": 0.13333333333333333,
+      "loss": 14.432785034179688,
+      "reconstruction": 14.428112030029297,
+      "kl": 0.07666397094726562,
+      "fit_seconds": 0.0184028000003309,
+      "validation_seconds": 0.0024118999990605516,
+      "validation_watch": {
+        "3+": {
+          "users": 4,
+          "recall_at_10": 0.25,
+          "ndcg_at_10": 0.07886621919643219,
+          "hits_outside_train_top100": 0,
+          "ndcg_at_10_outside_train_top100": 0.0
+        },
+        "3-5": {
+          "users": 4,
+          "recall_at_10": 0.25,
+          "ndcg_at_10": 0.07886621919643219,
+          "hits_outside_train_top100": 0,
+          "ndcg_at_10_outside_train_top100": 0.0
+        },
+        "6-10": {
+          "users": 0,
+          "recall_at_10": null,
+          "ndcg_at_10": null,
+          "hits_outside_train_top100": 0,
+          "ndcg_at_10_outside_train_top100": null
+        },
+        "11+": {
+          "users": 0,
+          "recall_at_10": null,
+          "ndcg_at_10": null,
+          "hits_outside_train_top100": 0,
+          "ndcg_at_10_outside_train_top100": null
+        }
+      },
+      "memory": {
+        "process_peak_rss_mib": 1231.046875,
+        "cuda_peak_allocated_mib": 65.123046875,
+        "cuda_peak_reserved_mib": 66.0
+      }
+    },
+    {
+      "epoch": 2,
+      "optimizer_steps": 6,
+      "beta_first": 0.2,
+      "beta_last": 0.2,
+      "loss": 14.364950180053711,
+      "reconstruction": 14.350975036621094,
+      "kl": 0.0698724314570427,
+      "fit_seconds": 0.02245530000072904,
+      "validation_seconds": 0.0033994999994320096,
+      "validation_watch": {
+        "3+": {
+          "users": 4,
+          "recall_at_10": 0.25,
+          "ndcg_at_10": 0.08905179677700555,
+          "hits_outside_train_top100": 0,
+          "ndcg_at_10_outside_train_top100": 0.0
+        },
+        "3-5": {
+          "users": 4,
+          "recall_at_10": 0.25,
+          "ndcg_at_10": 0.08905179677700555,
+          "hits_outside_train_top100": 0,
+          "ndcg_at_10_outside_train_top100": 0.0
+        },
+        "6-10": {
+          "users": 0,
+          "recall_at_10": null,
+          "ndcg_at_10": null,
+          "hits_outside_train_top100": 0,
+          "ndcg_at_10_outside_train_top100": null
+        },
+        "11+": {
+          "users": 0,
+          "recall_at_10": null,
+          "ndcg_at_10": null,
+          "hits_outside_train_top100": 0,
+          "ndcg_at_10_outside_train_top100": null
+        }
+      },
+      "memory": {
+        "process_peak_rss_mib": 1231.09375,
+        "cuda_peak_allocated_mib": 65.123046875,
+        "cuda_peak_reserved_mib": 66.0
+      }
+    }
+  ],
+  "status": "complete",
+  "best": {
+    "epoch": 2,
+    "optimizer_steps": 6,
+    "beta_first": 0.2,
+    "beta_last": 0.2,
+    "loss": 14.364950180053711,
+    "reconstruction": 14.350975036621094,
+    "kl": 0.0698724314570427,
+    "fit_seconds": 0.02245530000072904,
+    "validation_seconds": 0.0033994999994320096,
+    "validation_watch": {
+      "3+": {
+        "users": 4,
+        "recall_at_10": 0.25,
+        "ndcg_at_10": 0.08905179677700555,
+        "hits_outside_train_top100": 0,
+        "ndcg_at_10_outside_train_top100": 0.0
+      },
+      "3-5": {
+        "users": 4,
+        "recall_at_10": 0.25,
+        "ndcg_at_10": 0.08905179677700555,
+        "hits_outside_train_top100": 0,
+        "ndcg_at_10_outside_train_top100": 0.0
+      },
+      "6-10": {
+        "users": 0,
+        "recall_at_10": null,
+        "ndcg_at_10": null,
+        "hits_outside_train_top100": 0,
+        "ndcg_at_10_outside_train_top100": null
+      },
+      "11+": {
+        "users": 0,
+        "recall_at_10": null,
+        "ndcg_at_10": null,
+        "hits_outside_train_top100": 0,
+        "ndcg_at_10_outside_train_top100": null
+      }
+    },
+    "memory": {
+      "process_peak_rss_mib": 1231.09375,
+      "cuda_peak_allocated_mib": 65.123046875,
+      "cuda_peak_reserved_mib": 66.0
+    }
+  },
+  "stop": "max_epochs",
+  "seconds": 0.05935160000080941,
+  "checkpoint_sha256": "766f1376e86dbb37ba76695b39e277468aabe740fc3175d02d56e47c13eb2b85"
+}

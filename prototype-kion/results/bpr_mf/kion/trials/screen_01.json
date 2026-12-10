@@ -1,0 +1,108 @@
+{
+  "status": "running",
+  "config": {
+    "dimensions": 16,
+    "regularization": 0.0001,
+    "batch_size": 32768,
+    "seed": 42,
+    "learning_rate": 0.005
+  },
+  "environment": {
+    "platform": "Windows-10-10.0.22000-SP0",
+    "python": "3.11.16",
+    "torch": "2.14.0+cpu",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "device": "cpu",
+    "threads": 3,
+    "optimizer": "fused Adam",
+    "initialization": "normal(mean=0, std=0.1)",
+    "negative_sampling": "uniform train complement",
+    "positive_sampling": "each train edge once per epoch, shuffled"
+  },
+  "epoch_limit": 3,
+  "eval_batch_size": 128,
+  "history": [
+    {
+      "epoch": 1,
+      "steps": 102,
+      "triples_seen": 3341444,
+      "mean_loss": 0.6907970027329502,
+      "train_seconds": 29.968960300000617,
+      "validation": {
+        "watch": {
+          "all": {
+            "users": 3000,
+            "recall_at_10": 0.03045580151349245,
+            "ndcg_at_10": 0.018602000855652293,
+            "hits_outside_train_top100": 23
+          },
+          "3-5": {
+            "users": 953,
+            "recall_at_10": 0.03233847998800778,
+            "ndcg_at_10": 0.019129983961004356,
+            "hits_outside_train_top100": 3
+          },
+          "6-10": {
+            "users": 795,
+            "recall_at_10": 0.03226440750025655,
+            "ndcg_at_10": 0.018016081799023802,
+            "hits_outside_train_top100": 5
+          },
+          "11+": {
+            "users": 1252,
+            "recall_at_10": 0.027874304432269896,
+            "ndcg_at_10": 0.01857215880343119,
+            "hits_outside_train_top100": 15
+          }
+        },
+        "seconds": 0.6582436999997299
+      },
+      "memory": {
+        "rss_bytes": 563523584,
+        "peak_working_set_bytes_since_process_start": 618106880
+      }
+    }
+  ],
+  "best": {
+    "epoch": 1,
+    "steps": 102,
+    "triples_seen": 3341444,
+    "mean_loss": 0.6907970027329502,
+    "train_seconds": 29.968960300000617,
+    "validation": {
+      "watch": {
+        "all": {
+          "users": 3000,
+          "recall_at_10": 0.03045580151349245,
+          "ndcg_at_10": 0.018602000855652293,
+          "hits_outside_train_top100": 23
+        },
+        "3-5": {
+          "users": 953,
+          "recall_at_10": 0.03233847998800778,
+          "ndcg_at_10": 0.019129983961004356,
+          "hits_outside_train_top100": 3
+        },
+        "6-10": {
+          "users": 795,
+          "recall_at_10": 0.03226440750025655,
+          "ndcg_at_10": 0.018016081799023802,
+          "hits_outside_train_top100": 5
+        },
+        "11+": {
+          "users": 1252,
+          "recall_at_10": 0.027874304432269896,
+          "ndcg_at_10": 0.01857215880343119,
+          "hits_outside_train_top100": 15
+        }
+      },
+      "seconds": 0.6582436999997299
+    },
+    "memory": {
+      "rss_bytes": 563523584,
+      "peak_working_set_bytes_since_process_start": 618106880
+    }
+  },
+  "elapsed_seconds": 32.61893619999864
+}

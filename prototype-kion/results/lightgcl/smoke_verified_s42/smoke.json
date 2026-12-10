@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "dataset": "synthetic",
+  "input": {
+    "counts": {
+      "train_users": 8,
+      "train_items": 16,
+      "train_interactions": 32,
+      "validation_interactions": 8,
+      "test_interactions": 8
+    },
+    "user_ids_sha256": "c2f7f51007d1fca6e2141103c2008c4c6c81a665ff348209e30889f344279dc8",
+    "film_ids_sha256": "c2c7a604f4c998c1488fe32c0fa88d8c80460e29b5a48877d85ac6743fd0dfcf",
+    "edge_users_sha256": "cd26986df8428de8b21aa7c829378d63cca09d9e5e5c5c16f0d336f8fd8dc700",
+    "edge_films_sha256": "8c67b544b87a13cd40183644e71af718b8335f5086d76ed04e7d830db3f3b1fc",
+    "validation_users_sha256": "c2f7f51007d1fca6e2141103c2008c4c6c81a665ff348209e30889f344279dc8"
+  },
+  "tests": [
+    "train-only SVD",
+    "unseen BPR negatives",
+    "deterministic ties",
+    "validation selection",
+    "test reload",
+    "NPZ contract",
+    "shared metric parity",
+    "sampled-anchor profile"
+  ],
+  "completed_exact_steps_first_trial": 8
+}

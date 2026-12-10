@@ -1,0 +1,1728 @@
+{
+  "dataset": "Kion public data_en.zip; content_type=film",
+  "dates": {
+    "train_start": "2021-03-13",
+    "train_end": "2021-08-04",
+    "validation_start": "2021-08-05",
+    "validation_end": "2021-08-14",
+    "test_start": "2021-08-15",
+    "test_end": "2021-08-22"
+  },
+  "protocol": {
+    "seed": 42,
+    "max_users_each_group_each_split": 3000,
+    "user_sampling": "Sorted eligible user IDs by group; fresh default_rng(42) per group/split, uniform without replacement",
+    "cohort_hash_encoding": "SHA-256 of sorted original user IDs as contiguous little-endian signed 64-bit integers",
+    "candidate_items": 11531,
+    "ranking": "Full train film catalog, excluding all train watched items of the user; no negative sampling",
+    "rank_tie_break": "Higher train popularity, then smaller original item_id",
+    "activity_groups": {
+      "0": "No train interactions",
+      "1-2": "One or two train interactions",
+      "3+": "At least three train interactions"
+    },
+    "minimum_future_positives_for_eligibility": 1,
+    "positive_deep_watched_pct_gte": 50,
+    "metric_aggregation": "Macro-average over sampled users with a positive for the metric's target; pooled uses sample sizes",
+    "selection": "Maximize pooled watch NDCG@10 on validation. Ties use grid order. Train stays fixed for test.",
+    "genre_alpha_zero": "The popularity control is the alpha=0 trial; the genre baselines tune over strictly positive alpha.",
+    "caveat": "last_watch_dt is the latest date per user/item pair, so future labels do not prove a first-time view"
+  },
+  "counts": {
+    "all_film_interactions": 4137134,
+    "all_film_users": 759559,
+    "train_interactions": 3341444,
+    "train_users": 645560,
+    "validation_interactions": 420872,
+    "test_interactions": 374818,
+    "train_items": 11531,
+    "genre_count": 122,
+    "test_warm_item_fraction": 0.9292056411378322
+  },
+  "scoring": {
+    "popularity": "log1p(train film watch count) / max log1p(train film watch count)",
+    "genre": "Unit-sum multi-hot film genres. Sum weighted history film vectors, divide by max(1, sum of vector), take dot product with candidate film. Score = alpha * dot + (1-alpha) * popularity.",
+    "genre_uniform_history_weight": "1 per watched film",
+    "genre_watched_pct_history_weight": "0.2 + 0.8 * watched_pct / 100; missing treated as 0 and clipped to [0,100]",
+    "itemknn_similarity": "co_watch / sqrt(watch_count_seed * watch_count_neighbor) * co_watch / (co_watch + shrink). Counts are distinct train users. Drop self and pairs below min_co_watch; keep strongest neighbors per seed, ties by ascending item_id.",
+    "itemknn_user_score": "Sum retained directed similarities from distinct watched seed films. Unscored films tie at zero and are ranked by train popularity.",
+    "cold_start": "Every method uses the popularity fallback for group 0."
+  },
+  "cohorts": {
+    "validation": {
+      "0": {
+        "eligible_users": 56956,
+        "sampled_users": 3000,
+        "watch_users": 3000,
+        "deep_users": 1330,
+        "watch_positives": 6774,
+        "deep_positives": 2321,
+        "sampled_user_ids_sha256": "c879c723480552087a313f05e3e4c1f4dc906afc9f452701de40e5eb8aefebc5"
+      },
+      "1-2": {
+        "eligible_users": 24937,
+        "sampled_users": 3000,
+        "watch_users": 3000,
+        "deep_users": 1531,
+        "watch_positives": 6679,
+        "deep_positives": 2719,
+        "sampled_user_ids_sha256": "6b9eb12256687e7fd3fe86d0644a5330e2e40830c6665b4c18564bf5282eeade"
+      },
+      "3+": {
+        "eligible_users": 66747,
+        "sampled_users": 3000,
+        "watch_users": 3000,
+        "deep_users": 1828,
+        "watch_positives": 10431,
+        "deep_positives": 4674,
+        "sampled_user_ids_sha256": "4b36c5f3767f6989dd6b1a2d89b28c6fd61c1d78070117b4446389fd9af12046"
+      }
+    },
+    "test": {
+      "0": {
+        "eligible_users": 66147,
+        "sampled_users": 3000,
+        "watch_users": 3000,
+        "deep_users": 1409,
+        "watch_positives": 6797,
+        "deep_positives": 2523,
+        "sampled_user_ids_sha256": "e4f7c0ce9dc01f3c227e2e533b2edce55c8abbe31a97847999988bbb7cc553b5"
+      },
+      "1-2": {
+        "eligible_users": 18834,
+        "sampled_users": 3000,
+        "watch_users": 3000,
+        "deep_users": 1449,
+        "watch_positives": 6443,
+        "deep_positives": 2521,
+        "sampled_user_ids_sha256": "2d79e6bcc29c6e7f1d81a325cfd6d4528fa3018fdf7b3b6e6a2cd9fb61192656"
+      },
+      "3+": {
+        "eligible_users": 52283,
+        "sampled_users": 3000,
+        "watch_users": 3000,
+        "deep_users": 1764,
+        "watch_positives": 9001,
+        "deep_positives": 4057,
+        "sampled_user_ids_sha256": "741bb773713cc1ef9ba277356e4aeea007026a826ccf0766bb89b3473171f0a4"
+      }
+    }
+  },
+  "legacy_regression": {
+    "validation": {
+      "0.0": {
+        "watch": {
+          "users": 3000,
+          "recall_at_10": 0.09252369013802574,
+          "ndcg_at_10": 0.07237035197522682
+        },
+        "deep": {
+          "users": 1828,
+          "recall_at_10": 0.10861011691571022,
+          "ndcg_at_10": 0.0791641837878905
+        },
+        "examples": [
+          {
+            "user_id": 647,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              142,
+              6809,
+              4740,
+              8636,
+              11237,
+              1844,
+              7571,
+              12995
+            ]
+          },
+          {
+            "user_id": 1003,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              142,
+              6809,
+              4740,
+              8636,
+              11237,
+              12995,
+              14431,
+              4457
+            ]
+          },
+          {
+            "user_id": 1243,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              6809,
+              4740,
+              8636,
+              11237,
+              1844,
+              7571,
+              12995,
+              14741
+            ]
+          }
+        ]
+      },
+      "0.25": {
+        "watch": {
+          "users": 3000,
+          "recall_at_10": 0.09749620270099886,
+          "ndcg_at_10": 0.07555066169597804
+        },
+        "deep": {
+          "users": 1828,
+          "recall_at_10": 0.11113275686996944,
+          "ndcg_at_10": 0.08159152413759467
+        },
+        "examples": [
+          {
+            "user_id": 647,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              142,
+              11237,
+              7571,
+              6809,
+              4740,
+              8636,
+              1844,
+              7417
+            ]
+          },
+          {
+            "user_id": 1003,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              142,
+              11237,
+              6809,
+              8636,
+              4740,
+              7102,
+              7417,
+              12995
+            ]
+          },
+          {
+            "user_id": 1243,
+            "recommended_item_ids": [
+              13865,
+              3734,
+              7102,
+              1844,
+              8636,
+              6809,
+              11237,
+              12995,
+              4740,
+              12324
+            ]
+          }
+        ]
+      },
+      "0.5": {
+        "watch": {
+          "users": 3000,
+          "recall_at_10": 0.08754808706179254,
+          "ndcg_at_10": 0.05976327927638364
+        },
+        "deep": {
+          "users": 1828,
+          "recall_at_10": 0.0901917618826,
+          "ndcg_at_10": 0.05910446698244595
+        },
+        "examples": [
+          {
+            "user_id": 647,
+            "recommended_item_ids": [
+              3734,
+              13865,
+              11237,
+              7571,
+              7417,
+              1844,
+              1819,
+              7829,
+              142,
+              7626
+            ]
+          },
+          {
+            "user_id": 1003,
+            "recommended_item_ids": [
+              3734,
+              13865,
+              142,
+              11237,
+              7102,
+              7417,
+              12324,
+              9194,
+              7626,
+              7829
+            ]
+          },
+          {
+            "user_id": 1243,
+            "recommended_item_ids": [
+              7102,
+              12324,
+              9194,
+              8447,
+              1844,
+              991,
+              3734,
+              15362,
+              13865,
+              175
+            ]
+          }
+        ]
+      },
+      "0.75": {
+        "watch": {
+          "users": 3000,
+          "recall_at_10": 0.052333203688992504,
+          "ndcg_at_10": 0.03721797301736947
+        },
+        "deep": {
+          "users": 1828,
+          "recall_at_10": 0.0493804681421414,
+          "ndcg_at_10": 0.033577410189474875
+        },
+        "examples": [
+          {
+            "user_id": 647,
+            "recommended_item_ids": [
+              3734,
+              11237,
+              7417,
+              7571,
+              1819,
+              13865,
+              7713,
+              12770,
+              7829,
+              15266
+            ]
+          },
+          {
+            "user_id": 1003,
+            "recommended_item_ids": [
+              3734,
+              7102,
+              12324,
+              9194,
+              8447,
+              11237,
+              991,
+              14359,
+              7417,
+              15362
+            ]
+          },
+          {
+            "user_id": 1243,
+            "recommended_item_ids": [
+              12324,
+              9194,
+              7102,
+              991,
+              8447,
+              5330,
+              13167,
+              15362,
+              175,
+              12775
+            ]
+          }
+        ]
+      },
+      "1.0": {
+        "watch": {
+          "users": 3000,
+          "recall_at_10": 0.0034929473453667,
+          "ndcg_at_10": 0.0022155612371108388
+        },
+        "deep": {
+          "users": 1828,
+          "recall_at_10": 0.0038762113160362606,
+          "ndcg_at_10": 0.002298636125562799
+        },
+        "examples": [
+          {
+            "user_id": 647,
+            "recommended_item_ids": [
+              2053,
+              13125,
+              6104,
+              5696,
+              5793,
+              4534,
+              9857,
+              5463,
+              2379,
+              10151
+            ]
+          },
+          {
+            "user_id": 1003,
+            "recommended_item_ids": [
+              13167,
+              5543,
+              5330,
+              500,
+              10660,
+              754,
+              12324,
+              6834,
+              15515,
+              12319
+            ]
+          },
+          {
+            "user_id": 1243,
+            "recommended_item_ids": [
+              4583,
+              12775,
+              8654,
+              1990,
+              9194,
+              2078,
+              9752,
+              9264,
+              15102,
+              12319
+            ]
+          }
+        ]
+      }
+    },
+    "test": {
+      "popularity": {
+        "watch": {
+          "users": 3000,
+          "recall_at_10": 0.0932460411000709,
+          "ndcg_at_10": 0.07066708071960298
+        },
+        "deep": {
+          "users": 1764,
+          "recall_at_10": 0.10884330963647178,
+          "ndcg_at_10": 0.07966834102040339
+        },
+        "examples": [
+          {
+            "user_id": 515,
+            "recommended_item_ids": [
+              142,
+              6809,
+              4740,
+              8636,
+              11237,
+              1844,
+              7571,
+              12995,
+              14741,
+              14431
+            ]
+          },
+          {
+            "user_id": 897,
+            "recommended_item_ids": [
+              9728,
+              3734,
+              142,
+              6809,
+              4740,
+              8636,
+              11237,
+              1844,
+              7571,
+              12995
+            ]
+          },
+          {
+            "user_id": 1103,
+            "recommended_item_ids": [
+              13865,
+              9728,
+              3734,
+              142,
+              6809,
+              4740,
+              8636,
+              11237,
+              1844,
+              7571
+            ]
+          }
+        ]
+      },
+      "graph_genre": {
+        "watch": {
+          "users": 3000,
+          "recall_at_10": 0.10036201662347392,
+          "ndcg_at_10": 0.07425469726405562
+        },
+        "deep": {
+          "users": 1764,
+          "recall_at_10": 0.1122838128218729,
+          "ndcg_at_10": 0.0839452535570542
+        },
+        "examples": [
+          {
+            "user_id": 515,
+            "recommended_item_ids": [
+              142,
+              11237,
+              1844,
+              8636,
+              7417,
+              4495,
+              6809,
+              4436,
+              4740,
+              7571
+            ]
+          },
+          {
+            "user_id": 897,
+            "recommended_item_ids": [
+              9728,
+              142,
+              3734,
+              8636,
+              6809,
+              1844,
+              4740,
+              4495,
+              4457,
+              11237
+            ]
+          },
+          {
+            "user_id": 1103,
+            "recommended_item_ids": [
+              13865,
+              9728,
+              3734,
+              142,
+              8636,
+              11237,
+              7571,
+              6809,
+              4740,
+              1844
+            ]
+          }
+        ]
+      }
+    },
+    "reference": "evaluation.json",
+    "selected_alpha": 0.25,
+    "tolerance": 1e-10,
+    "max_absolute_metric_delta": 0.0,
+    "failed_count_or_alpha_checks": [],
+    "passed": true
+  },
+  "selected_config": {
+    "genre_uniform": {
+      "alpha": 0.1
+    },
+    "genre_watched_pct": {
+      "alpha": 0.1
+    },
+    "itemknn": {
+      "neighbors_per_seed": 120,
+      "shrink": 100,
+      "min_co_watch": 2
+    }
+  },
+  "validation": {
+    "popularity": {
+      "pooled": {
+        "watch": {
+          "users": 9000,
+          "recall_at_10": 0.17682646968872004,
+          "ndcg_at_10": 0.12726535951940274
+        },
+        "deep": {
+          "users": 4689,
+          "recall_at_10": 0.20446879243693583,
+          "ndcg_at_10": 0.14509054244151087
+        }
+      },
+      "groups": {
+        "0": {
+          "watch": {
+            "users": 3000,
+            "recall_at_10": 0.2539205827165039,
+            "ndcg_at_10": 0.17874455788651772
+          },
+          "deep": {
+            "users": 1330,
+            "recall_at_10": 0.3144651943712093,
+            "ndcg_at_10": 0.2210500878824111
+          }
+        },
+        "1-2": {
+          "watch": {
+            "users": 3000,
+            "recall_at_10": 0.18403513621163045,
+            "ndcg_at_10": 0.1306811686964637
+          },
+          "deep": {
+            "users": 1531,
+            "recall_at_10": 0.22336784160755419,
+            "ndcg_at_10": 0.15781894752473796
+          }
+        },
+        "3+": {
+          "watch": {
+            "users": 3000,
+            "recall_at_10": 0.09252369013802574,
+            "ndcg_at_10": 0.07237035197522682
+          },
+          "deep": {
+            "users": 1828,
+            "recall_at_10": 0.10861011691571022,
+            "ndcg_at_10": 0.0791641837878905
+          }
+        }
+      }
+    },
+    "genre_uniform": [
+      {
+        "config": {
+          "alpha": 0.05
+        },
+        "selected": false,
+        "pooled": {
+          "watch": {
+            "users": 9000,
+            "recall_at_10": 0.17780731184039553,
+            "ndcg_at_10": 0.12893800267742114
+          },
+          "deep": {
+            "users": 4689,
+            "recall_at_10": 0.20545910801458345,
+            "ndcg_at_10": 0.14670449827231438
+          }
+        },
+        "groups": {
+          "0": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.2539205827165039,
+              "ndcg_at_10": 0.17874455788651772
+            },
+            "deep": {
+              "users": 1330,
+              "recall_at_10": 0.3144651943712093,
+              "ndcg_at_10": 0.2210500878824111
+            }
+          },
+          "1-2": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.1861809034073976,
+              "ndcg_at_10": 0.13431216805182306
+            },
+            "deep": {
+              "users": 1531,
+              "recall_at_10": 0.22556684008349578,
+              "ndcg_at_10": 0.1613841076939425
+            }
+          },
+          "3+": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.093320449397285,
+              "ndcg_at_10": 0.07375728209392268
+            },
+            "deep": {
+              "users": 1828,
+              "recall_at_10": 0.10930865251577755,
+              "ndcg_at_10": 0.08031822026031155
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "alpha": 0.1
+        },
+        "selected": true,
+        "pooled": {
+          "watch": {
+            "users": 9000,
+            "recall_at_10": 0.17814208796420675,
+            "ndcg_at_10": 0.12958159442996867
+          },
+          "deep": {
+            "users": 4689,
+            "recall_at_10": 0.20715000852186272,
+            "ndcg_at_10": 0.14763814144684886
+          }
+        },
+        "groups": {
+          "0": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.2539205827165039,
+              "ndcg_at_10": 0.17874455788651772
+            },
+            "deep": {
+              "users": 1330,
+              "recall_at_10": 0.3144651943712093,
+              "ndcg_at_10": 0.2210500878824111
+            }
+          },
+          "1-2": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.18452274813674235,
+              "ndcg_at_10": 0.13346355411091054
+            },
+            "deep": {
+              "users": 1531,
+              "recall_at_10": 0.2258545449760341,
+              "ndcg_at_10": 0.1609150029557802
+            }
+          },
+          "3+": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.09598293303937393,
+              "ndcg_at_10": 0.07653667129247775
+            },
+            "deep": {
+              "users": 1828,
+              "recall_at_10": 0.11340501810010813,
+              "ndcg_at_10": 0.08310599498652517
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "alpha": 0.25
+        },
+        "selected": false,
+        "pooled": {
+          "watch": {
+            "users": 9000,
+            "recall_at_10": 0.17346674704229934,
+            "ndcg_at_10": 0.12328854855145543
+          },
+          "deep": {
+            "users": 4689,
+            "recall_at_10": 0.19977989726593606,
+            "ndcg_at_10": 0.1403601516659294
+          }
+        },
+        "groups": {
+          "0": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.2539205827165039,
+              "ndcg_at_10": 0.17874455788651772
+            },
+            "deep": {
+              "users": 1330,
+              "recall_at_10": 0.3144651943712093,
+              "ndcg_at_10": 0.2210500878824111
+            }
+          },
+          "1-2": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.16907901593348484,
+              "ndcg_at_10": 0.11551099044998216
+            },
+            "deep": {
+              "users": 1531,
+              "recall_at_10": 0.20704359324542204,
+              "ndcg_at_10": 0.14030624241051395
+            }
+          },
+          "3+": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.09740064247690922,
+              "ndcg_at_10": 0.07561009731786643
+            },
+            "deep": {
+              "users": 1828,
+              "recall_at_10": 0.1102546436036788,
+              "ndcg_at_10": 0.08169763520100624
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "alpha": 0.5
+        },
+        "selected": false,
+        "pooled": {
+          "watch": {
+            "users": 9000,
+            "recall_at_10": 0.1437414995944211,
+            "ndcg_at_10": 0.09961534103517168
+          },
+          "deep": {
+            "users": 4689,
+            "recall_at_10": 0.15874699904628503,
+            "ndcg_at_10": 0.10805754842554201
+          }
+        },
+        "groups": {
+          "0": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.2539205827165039,
+              "ndcg_at_10": 0.17874455788651772
+            },
+            "deep": {
+              "users": 1330,
+              "recall_at_10": 0.3144651943712093,
+              "ndcg_at_10": 0.2210500878824111
+            }
+          },
+          "1-2": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.08768132463506784,
+              "ndcg_at_10": 0.059055598696766715
+            },
+            "deep": {
+              "users": 1531,
+              "recall_at_10": 0.09638766596637273,
+              "ndcg_at_10": 0.06473361043916596
+            }
+          },
+          "3+": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.08962259143169153,
+              "ndcg_at_10": 0.06104586652223064
+            },
+            "deep": {
+              "users": 1828,
+              "recall_at_10": 0.09767858502177547,
+              "ndcg_at_10": 0.062132423469035344
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "alpha": 0.75
+        },
+        "selected": false,
+        "pooled": {
+          "watch": {
+            "users": 9000,
+            "recall_at_10": 0.11594080079226918,
+            "ndcg_at_10": 0.08320039938711604
+          },
+          "deep": {
+            "users": 4689,
+            "recall_at_10": 0.12465244008938582,
+            "ndcg_at_10": 0.08837440528648713
+          }
+        },
+        "groups": {
+          "0": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.2539205827165039,
+              "ndcg_at_10": 0.17874455788651772
+            },
+            "deep": {
+              "users": 1330,
+              "recall_at_10": 0.3144651943712093,
+              "ndcg_at_10": 0.2210500878824111
+            }
+          },
+          "1-2": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.04499740909339366,
+              "ndcg_at_10": 0.035263273388853184
+            },
+            "deep": {
+              "users": 1531,
+              "recall_at_10": 0.05126719749515308,
+              "ndcg_at_10": 0.039664924566760906
+            }
+          },
+          "3+": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.048904410566909924,
+              "ndcg_at_10": 0.035593366885977244
+            },
+            "deep": {
+              "users": 1828,
+              "recall_at_10": 0.04801231055817418,
+              "ndcg_at_10": 0.03263893325657575
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "alpha": 1.0
+        },
+        "selected": false,
+        "pooled": {
+          "watch": {
+            "users": 9000,
+            "recall_at_10": 0.10835574658110556,
+            "ndcg_at_10": 0.07827195134944366
+          },
+          "deep": {
+            "users": 4689,
+            "recall_at_10": 0.11455250215731069,
+            "ndcg_at_10": 0.08242411639150489
+          }
+        },
+        "groups": {
+          "0": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.2539205827165039,
+              "ndcg_at_10": 0.17874455788651772
+            },
+            "deep": {
+              "users": 1330,
+              "recall_at_10": 0.3144651943712093,
+              "ndcg_at_10": 0.2210500878824111
+            }
+          },
+          "1-2": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.041166204187188755,
+              "ndcg_at_10": 0.03313618276439201
+            },
+            "deep": {
+              "users": 1531,
+              "recall_at_10": 0.04839325889293231,
+              "ndcg_at_10": 0.037767317298995844
+            }
+          },
+          "3+": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.029980452839624003,
+              "ndcg_at_10": 0.02293511339742127
+            },
+            "deep": {
+              "users": 1828,
+              "recall_at_10": 0.024511977427156516,
+              "ndcg_at_10": 0.018965154316956803
+            }
+          }
+        }
+      }
+    ],
+    "genre_watched_pct": [
+      {
+        "config": {
+          "alpha": 0.05
+        },
+        "selected": false,
+        "pooled": {
+          "watch": {
+            "users": 9000,
+            "recall_at_10": 0.1782958920873091,
+            "ndcg_at_10": 0.12871699162444714
+          },
+          "deep": {
+            "users": 4689,
+            "recall_at_10": 0.20615780506644749,
+            "ndcg_at_10": 0.14686045363864422
+          }
+        },
+        "groups": {
+          "0": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.2539205827165039,
+              "ndcg_at_10": 0.17874455788651772
+            },
+            "deep": {
+              "users": 1330,
+              "recall_at_10": 0.3144651943712093,
+              "ndcg_at_10": 0.2210500878824111
+            }
+          },
+          "1-2": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.18642719970369392,
+              "ndcg_at_10": 0.13316202155331275
+            },
+            "deep": {
+              "users": 1531,
+              "recall_at_10": 0.22532734519997744,
+              "ndcg_at_10": 0.1605276892669918
+            }
+          },
+          "3+": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.09453989384172944,
+              "ndcg_at_10": 0.07424439543351101
+            },
+            "deep": {
+              "users": 1828,
+              "recall_at_10": 0.11130146276898167,
+              "ndcg_at_10": 0.08143553498918576
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "alpha": 0.1
+        },
+        "selected": true,
+        "pooled": {
+          "watch": {
+            "users": 9000,
+            "recall_at_10": 0.1788733239927312,
+            "ndcg_at_10": 0.1297766557717279
+          },
+          "deep": {
+            "users": 4689,
+            "recall_at_10": 0.20746338972136036,
+            "ndcg_at_10": 0.14824269033659984
+          }
+        },
+        "groups": {
+          "0": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.2539205827165039,
+              "ndcg_at_10": 0.17874455788651772
+            },
+            "deep": {
+              "users": 1330,
+              "recall_at_10": 0.3144651943712093,
+              "ndcg_at_10": 0.2210500878824111
+            }
+          },
+          "1-2": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.18638709998859418,
+              "ndcg_at_10": 0.13394215503246157
+            },
+            "deep": {
+              "users": 1531,
+              "recall_at_10": 0.2264423960537611,
+              "ndcg_at_10": 0.1617972559544915
+            }
+          },
+          "3+": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.09631228927309549,
+              "ndcg_at_10": 0.0766432543962044
+            },
+            "deep": {
+              "users": 1828,
+              "recall_at_10": 0.1137165303782506,
+              "ndcg_at_10": 0.08391781139955334
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "alpha": 0.25
+        },
+        "selected": false,
+        "pooled": {
+          "watch": {
+            "users": 9000,
+            "recall_at_10": 0.17685593879417597,
+            "ndcg_at_10": 0.12616161550518457
+          },
+          "deep": {
+            "users": 4689,
+            "recall_at_10": 0.20270425937041936,
+            "ndcg_at_10": 0.1420731751222028
+          }
+        },
+        "groups": {
+          "0": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.2539205827165039,
+              "ndcg_at_10": 0.17874455788651772
+            },
+            "deep": {
+              "users": 1330,
+              "recall_at_10": 0.3144651943712093,
+              "ndcg_at_10": 0.2210500878824111
+            }
+          },
+          "1-2": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.1791510309650251,
+              "ndcg_at_10": 0.12418962693305798
+            },
+            "deep": {
+              "users": 1531,
+              "recall_at_10": 0.21495158988627297,
+              "ndcg_at_10": 0.1456794220384579
+            }
+          },
+          "3+": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.09749620270099886,
+              "ndcg_at_10": 0.07555066169597804
+            },
+            "deep": {
+              "users": 1828,
+              "recall_at_10": 0.11113275686996944,
+              "ndcg_at_10": 0.08159152413759467
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "alpha": 0.5
+        },
+        "selected": false,
+        "pooled": {
+          "watch": {
+            "users": 9000,
+            "recall_at_10": 0.1553485265181147,
+            "ndcg_at_10": 0.10757952635529683
+          },
+          "deep": {
+            "users": 4689,
+            "recall_at_10": 0.16947385216757194,
+            "ndcg_at_10": 0.11538441366192305
+          }
+        },
+        "groups": {
+          "0": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.2539205827165039,
+              "ndcg_at_10": 0.17874455788651772
+            },
+            "deep": {
+              "users": 1330,
+              "recall_at_10": 0.3144651943712093,
+              "ndcg_at_10": 0.2210500878824111
+            }
+          },
+          "1-2": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.12457690977604766,
+              "ndcg_at_10": 0.08423074190298917
+            },
+            "deep": {
+              "users": 1531,
+              "recall_at_10": 0.13818004152752686,
+              "ndcg_at_10": 0.0907889831046631
+            }
+          },
+          "3+": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.08754808706179254,
+              "ndcg_at_10": 0.05976327927638364
+            },
+            "deep": {
+              "users": 1828,
+              "recall_at_10": 0.0901917618826,
+              "ndcg_at_10": 0.05910446698244595
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "alpha": 0.75
+        },
+        "selected": false,
+        "pooled": {
+          "watch": {
+            "users": 9000,
+            "recall_at_10": 0.12624976040315858,
+            "ndcg_at_10": 0.08871678192909602
+          },
+          "deep": {
+            "users": 4689,
+            "recall_at_10": 0.13419118663229104,
+            "ndcg_at_10": 0.09319115314553128
+          }
+        },
+        "groups": {
+          "0": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.2539205827165039,
+              "ndcg_at_10": 0.17874455788651772
+            },
+            "deep": {
+              "users": 1330,
+              "recall_at_10": 0.3144651943712093,
+              "ndcg_at_10": 0.2210500878824111
+            }
+          },
+          "1-2": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.07249549480397936,
+              "ndcg_at_10": 0.05018781488340085
+            },
+            "deep": {
+              "users": 1531,
+              "recall_at_10": 0.07884798813930101,
+              "ndcg_at_10": 0.05329666517924844
+            }
+          },
+          "3+": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.052333203688992504,
+              "ndcg_at_10": 0.03721797301736947
+            },
+            "deep": {
+              "users": 1828,
+              "recall_at_10": 0.0493804681421414,
+              "ndcg_at_10": 0.03357741018947487
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "alpha": 1.0
+        },
+        "selected": false,
+        "pooled": {
+          "watch": {
+            "users": 9000,
+            "recall_at_10": 0.10775373154935369,
+            "ndcg_at_10": 0.07748582495529303
+          },
+          "deep": {
+            "users": 4689,
+            "recall_at_10": 0.1138356944987244,
+            "ndcg_at_10": 0.08140773234522451
+          }
+        },
+        "groups": {
+          "0": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.2539205827165039,
+              "ndcg_at_10": 0.17874455788651772
+            },
+            "deep": {
+              "users": 1330,
+              "recall_at_10": 0.3144651943712093,
+              "ndcg_at_10": 0.2210500878824111
+            }
+          },
+          "1-2": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.04001849356447813,
+              "ndcg_at_10": 0.03132646146776629
+            },
+            "deep": {
+              "users": 1531,
+              "recall_at_10": 0.04599831005774833,
+              "ndcg_at_10": 0.03513648197359286
+            }
+          },
+          "3+": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.029322118367079,
+              "ndcg_at_10": 0.022386455511595103
+            },
+            "deep": {
+              "users": 1828,
+              "recall_at_10": 0.024679130356891503,
+              "ndcg_at_10": 0.018561425701083326
+            }
+          }
+        }
+      }
+    ],
+    "itemknn": [
+      {
+        "config": {
+          "neighbors_per_seed": 40,
+          "shrink": 0,
+          "min_co_watch": 2
+        },
+        "selected": false,
+        "pooled": {
+          "watch": {
+            "users": 9000,
+            "recall_at_10": 0.17868708385447912,
+            "ndcg_at_10": 0.12469753959458485
+          },
+          "deep": {
+            "users": 4689,
+            "recall_at_10": 0.20648927090070274,
+            "ndcg_at_10": 0.14211224537891093
+          }
+        },
+        "groups": {
+          "0": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.2539205827165039,
+              "ndcg_at_10": 0.17874455788651772
+            },
+            "deep": {
+              "users": 1330,
+              "recall_at_10": 0.3144651943712093,
+              "ndcg_at_10": 0.2210500878824111
+            }
+          },
+          "1-2": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.15605242328759059,
+              "ndcg_at_10": 0.10416423087938824
+            },
+            "deep": {
+              "users": 1531,
+              "recall_at_10": 0.18167449250074985,
+              "ndcg_at_10": 0.11914899887174582
+            }
+          },
+          "3+": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.12608824555934287,
+              "ndcg_at_10": 0.09118383001784859
+            },
+            "deep": {
+              "users": 1828,
+              "recall_at_10": 0.148712163414135,
+              "ndcg_at_10": 0.10391169826338285
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "neighbors_per_seed": 120,
+          "shrink": 0,
+          "min_co_watch": 2
+        },
+        "selected": false,
+        "pooled": {
+          "watch": {
+            "users": 9000,
+            "recall_at_10": 0.1800780111879543,
+            "ndcg_at_10": 0.12569156111005786
+          },
+          "deep": {
+            "users": 4689,
+            "recall_at_10": 0.20842835084210884,
+            "ndcg_at_10": 0.1434365222505281
+          }
+        },
+        "groups": {
+          "0": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.2539205827165039,
+              "ndcg_at_10": 0.17874455788651772
+            },
+            "deep": {
+              "users": 1330,
+              "recall_at_10": 0.3144651943712093,
+              "ndcg_at_10": 0.2210500878824111
+            }
+          },
+          "1-2": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.15723192833420083,
+              "ndcg_at_10": 0.10482109065808694
+            },
+            "deep": {
+              "users": 1531,
+              "recall_at_10": 0.18131008986658884,
+              "ndcg_at_10": 0.11927830053507354
+            }
+          },
+          "3+": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.12908152251315816,
+              "ndcg_at_10": 0.09350903478556895
+            },
+            "deep": {
+              "users": 1828,
+              "recall_at_10": 0.15399129157505065,
+              "ndcg_at_10": 0.10720030515860064
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "neighbors_per_seed": 40,
+          "shrink": 100,
+          "min_co_watch": 2
+        },
+        "selected": false,
+        "pooled": {
+          "watch": {
+            "users": 9000,
+            "recall_at_10": 0.18900827901748204,
+            "ndcg_at_10": 0.13164351286631107
+          },
+          "deep": {
+            "users": 4689,
+            "recall_at_10": 0.21876401653702232,
+            "ndcg_at_10": 0.1498546452193507
+          }
+        },
+        "groups": {
+          "0": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.2539205827165039,
+              "ndcg_at_10": 0.17874455788651772
+            },
+            "deep": {
+              "users": 1330,
+              "recall_at_10": 0.3144651943712093,
+              "ndcg_at_10": 0.2210500878824111
+            }
+          },
+          "1-2": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.18300923482400736,
+              "ndcg_at_10": 0.12102409607392521
+            },
+            "deep": {
+              "users": 1531,
+              "recall_at_10": 0.2126610634448649,
+              "ndcg_at_10": 0.13783230787046472
+            }
+          },
+          "3+": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.13009501951193492,
+              "ndcg_at_10": 0.09516188463849026
+            },
+            "deep": {
+              "users": 1828,
+              "recall_at_10": 0.15424599392467242,
+              "ndcg_at_10": 0.10812393391698426
+            }
+          }
+        }
+      },
+      {
+        "config": {
+          "neighbors_per_seed": 120,
+          "shrink": 100,
+          "min_co_watch": 2
+        },
+        "selected": true,
+        "pooled": {
+          "watch": {
+            "users": 9000,
+            "recall_at_10": 0.1901822665423984,
+            "ndcg_at_10": 0.13195428971928896
+          },
+          "deep": {
+            "users": 4689,
+            "recall_at_10": 0.220772396833693,
+            "ndcg_at_10": 0.15043110936547463
+          }
+        },
+        "groups": {
+          "0": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.2539205827165039,
+              "ndcg_at_10": 0.17874455788651772
+            },
+            "deep": {
+              "users": 1330,
+              "recall_at_10": 0.3144651943712093,
+              "ndcg_at_10": 0.2210500878824111
+            }
+          },
+          "1-2": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.18501511505488763,
+              "ndcg_at_10": 0.12128292589996424
+            },
+            "deep": {
+              "users": 1531,
+              "recall_at_10": 0.2166018428918494,
+              "ndcg_at_10": 0.13872901238406773
+            }
+          },
+          "3+": {
+            "watch": {
+              "users": 3000,
+              "recall_at_10": 0.1316111018558036,
+              "ndcg_at_10": 0.09583538537138496
+            },
+            "deep": {
+              "users": 1828,
+              "recall_at_10": 0.15609717657114702,
+              "ndcg_at_10": 0.10885160665814886
+            }
+          }
+        }
+      }
+    ]
+  },
+  "test": {
+    "popularity": {
+      "pooled": {
+        "watch": {
+          "users": 9000,
+          "recall_at_10": 0.16358411455752456,
+          "ndcg_at_10": 0.11780629276903515
+        },
+        "deep": {
+          "users": 4622,
+          "recall_at_10": 0.1855663950297715,
+          "ndcg_at_10": 0.1286098057011179
+        }
+      },
+      "groups": {
+        "0": {
+          "watch": {
+            "users": 3000,
+            "recall_at_10": 0.22572979996582945,
+            "ndcg_at_10": 0.1587659723679818
+          },
+          "deep": {
+            "users": 1409,
+            "recall_at_10": 0.2653069756658033,
+            "ndcg_at_10": 0.17782273580839364
+          }
+        },
+        "1-2": {
+          "watch": {
+            "users": 3000,
+            "recall_at_10": 0.1717765026066733,
+            "ndcg_at_10": 0.12398582521952066
+          },
+          "deep": {
+            "users": 1449,
+            "recall_at_10": 0.20142908965890333,
+            "ndcg_at_10": 0.14033632411079963
+          }
+        },
+        "3+": {
+          "watch": {
+            "users": 3000,
+            "recall_at_10": 0.0932460411000709,
+            "ndcg_at_10": 0.07066708071960298
+          },
+          "deep": {
+            "users": 1764,
+            "recall_at_10": 0.10884330963647178,
+            "ndcg_at_10": 0.07966834102040339
+          }
+        }
+      }
+    },
+    "genre_uniform": {
+      "pooled": {
+        "watch": {
+          "users": 9000,
+          "recall_at_10": 0.16471123393573087,
+          "ndcg_at_10": 0.1198331353640461
+        },
+        "deep": {
+          "users": 4622,
+          "recall_at_10": 0.1878816677420585,
+          "ndcg_at_10": 0.13114659921646077
+        }
+      },
+      "groups": {
+        "0": {
+          "watch": {
+            "users": 3000,
+            "recall_at_10": 0.22572979996582945,
+            "ndcg_at_10": 0.1587659723679818
+          },
+          "deep": {
+            "users": 1409,
+            "recall_at_10": 0.2653069756658033,
+            "ndcg_at_10": 0.17782273580839364
+          }
+        },
+        "1-2": {
+          "watch": {
+            "users": 3000,
+            "recall_at_10": 0.17229674070191137,
+            "ndcg_at_10": 0.12682615770486813
+          },
+          "deep": {
+            "users": 1449,
+            "recall_at_10": 0.20415510760231256,
+            "ndcg_at_10": 0.14384848950555637
+          }
+        },
+        "3+": {
+          "watch": {
+            "users": 3000,
+            "recall_at_10": 0.0961071611394518,
+            "ndcg_at_10": 0.07390727601928837
+          },
+          "deep": {
+            "users": 1764,
+            "recall_at_10": 0.1126705151218405,
+            "ndcg_at_10": 0.08343020721706566
+          }
+        }
+      }
+    },
+    "genre_watched_pct": {
+      "pooled": {
+        "watch": {
+          "users": 9000,
+          "recall_at_10": 0.16512750377700072,
+          "ndcg_at_10": 0.1202073746162928
+        },
+        "deep": {
+          "users": 4622,
+          "recall_at_10": 0.187254233730808,
+          "ndcg_at_10": 0.13185098979490775
+        }
+      },
+      "groups": {
+        "0": {
+          "watch": {
+            "users": 3000,
+            "recall_at_10": 0.22572979996582945,
+            "ndcg_at_10": 0.1587659723679818
+          },
+          "deep": {
+            "users": 1409,
+            "recall_at_10": 0.2653069756658033,
+            "ndcg_at_10": 0.17782273580839364
+          }
+        },
+        "1-2": {
+          "watch": {
+            "users": 3000,
+            "recall_at_10": 0.1727471375273082,
+            "ndcg_at_10": 0.12725717573652776
+          },
+          "deep": {
+            "users": 1449,
+            "recall_at_10": 0.20280935190873084,
+            "ndcg_at_10": 0.14534998556532305
+          }
+        },
+        "3+": {
+          "watch": {
+            "users": 3000,
+            "recall_at_10": 0.0969055738378645,
+            "ndcg_at_10": 0.0745989757443689
+          },
+          "deep": {
+            "users": 1764,
+            "recall_at_10": 0.11213196636900603,
+            "ndcg_at_10": 0.08404246654982075
+          }
+        }
+      }
+    },
+    "itemknn": {
+      "pooled": {
+        "watch": {
+          "users": 9000,
+          "recall_at_10": 0.16870317806623755,
+          "ndcg_at_10": 0.11597002509535408
+        },
+        "deep": {
+          "users": 4622,
+          "recall_at_10": 0.19190044466486264,
+          "ndcg_at_10": 0.1271565888362625
+        }
+      },
+      "groups": {
+        "0": {
+          "watch": {
+            "users": 3000,
+            "recall_at_10": 0.22572979996582945,
+            "ndcg_at_10": 0.1587659723679818
+          },
+          "deep": {
+            "users": 1409,
+            "recall_at_10": 0.2653069756658033,
+            "ndcg_at_10": 0.17782273580839364
+          }
+        },
+        "1-2": {
+          "watch": {
+            "users": 3000,
+            "recall_at_10": 0.1620073151828601,
+            "ndcg_at_10": 0.10241079648793143
+          },
+          "deep": {
+            "users": 1449,
+            "recall_at_10": 0.18245546800412224,
+            "ndcg_at_10": 0.1106931101270308
+          }
+        },
+        "3+": {
+          "watch": {
+            "users": 3000,
+            "recall_at_10": 0.11837241905002313,
+            "ndcg_at_10": 0.08673330643014904
+          },
+          "deep": {
+            "users": 1764,
+            "recall_at_10": 0.14102514364507093,
+            "ndcg_at_10": 0.1002104321276139
+          }
+        }
+      }
+    }
+  },
+  "artifacts": {
+    "neighbors": "itemknn_neighbors.npz",
+    "examples": "itemknn_examples.json",
+    "neighbors_sha256": "c0fdd2be21204617bf54b17dc3307b32f9af19c42fe915011aa344f99de1f2dd"
+  }
+}

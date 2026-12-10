@@ -1,0 +1,200 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{geometry}
+\geometry{left=2.7cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+\usepackage{lmodern,microtype,booktabs,tabularx,enumitem,xcolor,tcolorbox,float}
+\usepackage{hyperref}
+\definecolor{mainblue}{HTML}{174B78}
+\definecolor{softblue}{HTML}{EDF4F9}
+\definecolor{softgreen}{HTML}{EEF6EF}
+\hypersetup{colorlinks=true,urlcolor=mainblue}
+\setlist[itemize]{leftmargin=*,itemsep=3pt}
+\setlist[enumerate]{leftmargin=*,itemsep=4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\begin{document}
+\begin{center}
+{\color{mainblue}\LARGE\bfseries SẢN PHẨM VÀ LỘ TRÌNH GIAI ĐOẠN 1\par}
+\vspace{5pt}
+{\large Hệ khuyến nghị phim ứng dụng cơ sở dữ liệu đồ thị\par}
+\vspace{7pt}
+{\normalsize Bản làm việc cho một người thực hiện -- mốc thời gian dự kiến 24 tuần\par}
+\end{center}
+
+\begin{tcolorbox}[colback=softblue,colframe=mainblue,boxrule=0.6pt]
+\textbf{Ý tưởng cốt lõi:} Người mới chưa có lịch sử sẽ thấy những phim được nhiều người dùng cũ đánh giá tốt. Khi họ bấm \emph{Xem phim} hoặc thêm phim vào \emph{Yêu thích}, ứng dụng ghi nhận các hành động đó và cập nhật gợi ý theo sở thích đang hình thành. Người dùng không phải chấm sao mới sử dụng được sản phẩm.
+\end{tcolorbox}
+
+Đây là giai đoạn \textbf{học và tái hiện}: dùng MovieLens-1M để hiểu dữ liệu, làm hệ gợi ý và hoàn thiện một ứng dụng có thể sử dụng, trình diễn, kiểm tra. Giai đoạn 2 sẽ dành cho câu hỏi nghiên cứu và phát triển sâu hơn; bộ dữ liệu lúc đó có thể thay đổi. Mốc 24 tuần dưới đây chỉ để ước lượng công sức, sẽ điều chỉnh theo tiến độ thực tế.
+
+\section*{1. Cơ sở dữ liệu đồ thị là trái tim của sản phẩm}
+
+\subsection*{1.1. Đồ thị lưu những gì?}
+
+Cơ sở dữ liệu đồ thị lưu \textbf{đối tượng} và \textbf{mối quan hệ} giữa chúng. Trong sản phẩm này, các đối tượng chính là người dùng, phim và thể loại. Một mối quan hệ trả lời câu hỏi cụ thể: ai đã đánh giá phim nào, ai đã bấm Xem phim, ai đưa phim vào Yêu thích, và phim thuộc thể loại gì. Neo4j là nơi lưu và truy vấn mạng liên hệ đó.
+
+\begin{itemize}
+\item \textbf{Dữ liệu có sẵn từ MovieLens:} người dùng \emph{đánh giá} phim (kèm số sao và thời điểm); phim \emph{thuộc} một hoặc nhiều thể loại. Đây là phần đồ thị được dựng trước khi có người dùng mới trong ứng dụng.
+\item \textbf{Dữ liệu phát sinh trong ứng dụng:} người dùng \emph{mở trang thông tin}, \emph{bấm Xem phim}, \emph{thêm/bỏ Yêu thích} hoặc \emph{Không quan tâm}. Mỗi loại được ghi nhận riêng, cùng thời điểm và hồ sơ thực hiện.
+\end{itemize}
+
+Cùng một người có thể vừa bấm Xem phim, vừa đưa phim đó vào Yêu thích. Hai hành động tạo ra hai thông tin khác nhau: \emph{bấm xem} cho biết họ bắt đầu một lượt xem mô phỏng; \emph{Yêu thích} là lời khẳng định rõ rằng họ thích phim. Một lượt mở trang thông tin không được đổi tên thành lượt xem phim.
+
+\subsection*{1.2. Đồ thị giúp tạo gợi ý như thế nào?}
+
+Giả sử Mai đưa phim A vào Yêu thích. Đồ thị cho thấy A thuộc thể loại khoa học viễn tưởng và nhiều người đánh giá cao A cũng đánh giá cao phim B. Hệ thống lấy B làm \textbf{phim ứng viên} rồi so sánh với các phim khác. Nếu Mai đã bấm Xem phim B, B rời mục khám phá mới. Lý do gợi ý chỉ được hiển thị khi có mối liên hệ thật.
+
+Quy trình có bốn bước: \textbf{(1)} ghi nhận hành động mới; \textbf{(2)} tìm các phim ứng viên qua đánh giá, người dùng và thể loại có liên hệ; \textbf{(3)} xếp hạng và lọc phim đã bấm xem hoặc không quan tâm; \textbf{(4)} hiển thị danh sách cùng lý do có căn cứ. Đồ thị giúp lưu và lần theo các liên hệ; \textbf{thuật toán gợi ý} mới quyết định phim nào đứng trước. Vì vậy, chỉ đưa dữ liệu vào Neo4j chưa có nghĩa là đã xây xong hệ gợi ý.
+
+\subsection*{1.3. Vai trò của đồ thị khi học AI và khi ứng dụng đang chạy}
+
+Ở đầu giai đoạn 1, MovieLens chỉ cung cấp lượt chấm sao. Ta dựng đồ thị từ các đánh giá ấy, thử cách gợi ý bằng quan hệ và dùng đồ thị người dùng--phim để học mô hình LightGCN. Mô hình AI học từ dữ liệu đồ thị, nhưng \textbf{cơ sở dữ liệu đồ thị và mô hình AI là hai thành phần khác nhau}.
+
+Khi người dùng bấm Xem phim hoặc thay đổi Yêu thích, ứng dụng ghi hành động vào đồ thị và tính lại danh sách bằng thông tin mới. Bản thân biểu diễn mà LightGCN đã học \textbf{không tự đổi ngay} sau một lượt bấm; mô hình được huấn luyện lại theo đợt. Vì thế phần phản ứng ngay trên giao diện phải dùng truy vấn đồ thị hoặc bước xếp hạng cập nhật, thay vì tuyên bố mô hình AI vừa học lại tức thời.
+
+Đồ thị phục vụ \textbf{cả hai loại dữ liệu}: đánh giá có sao từ MovieLens và hành vi không chấm sao trong ứng dụng. Sản phẩm hoàn thành khi có thể chỉ ra một gợi ý cụ thể đi qua những mối liên hệ nào, so sánh kết quả với cách gợi ý đơn giản trên cùng dữ liệu, và chứng minh danh sách thay đổi đúng sau hành động mới.
+
+\section*{2. Sản phẩm sẽ làm những gì?}
+
+\subsection*{2.1. Người dùng và giá trị nhận được}
+
+Sản phẩm phục vụ người muốn tìm phim hợp gu trong một kho phim lớn. Một người có thể bắt đầu với \textbf{hồ sơ mới} chưa có lịch sử hoặc chọn \textbf{hồ sơ mẫu} lấy từ dữ liệu MovieLens để xem ngay cách cá nhân hóa hoạt động. Hồ sơ thử được lưu lại để các thao tác của họ còn nguyên khi mở ứng dụng lần sau.
+
+Kết quả chính là một danh sách khoảng 10 phim để khám phá, có thông tin cơ bản và lý do gợi ý khi hệ thống có đủ căn cứ. Ứng dụng cho phép người dùng mở trang phim, bấm \emph{Xem phim}, quản lý danh sách \emph{Yêu thích} và xem gợi ý thay đổi. Phim đã bấm xem được lưu trong lịch sử tương tác, không tiếp tục xuất hiện như một gợi ý khám phá mới. Gợi ý ban đầu và gợi ý cá nhân hóa cần được phân biệt rõ trên giao diện.
+
+\subsection*{2.2. Chức năng cụ thể}
+
+\textbf{F1 -- Khởi tạo và chọn hồ sơ.} Người dùng có thể tạo hồ sơ thử hoặc chọn một hồ sơ mẫu đã có lịch sử đánh giá. Hồ sơ mới không bị yêu cầu đánh giá một số phim tối thiểu. Ứng dụng nhớ các thao tác đã thực hiện trên từng hồ sơ; các hồ sơ mẫu có sở thích khác nhau phải cho thấy những danh sách khác nhau.
+
+\textbf{F2 -- Khám phá kho phim.} Người dùng tìm theo tên, lọc theo thể loại và mở trang thông tin phim. Giai đoạn 1 hiển thị tên, năm phát hành và thể loại vì đây là những thông tin MovieLens-1M cung cấp. Trang phim có nút \emph{Xem phim}, nút thêm hoặc bỏ khỏi \emph{Yêu thích}, tùy chọn \emph{Không quan tâm} và chấm từ 1 đến 5 sao nếu muốn. Để thử luồng sử dụng, nút \emph{Xem phim} mở một màn xem mô phỏng; sản phẩm giai đoạn 1 chưa cần cung cấp nội dung phim đầy đủ.
+
+\textbf{F3 -- Gợi ý lần đầu cho người chưa có lịch sử.} Từ đánh giá của những người dùng cũ, ứng dụng chọn các phim có điểm tốt \emph{và} đủ số lượt đánh giá, đồng thời trải đều một số thể loại. Danh sách được ghi rõ là gợi ý khởi đầu theo mức độ được yêu thích chung. Một phim có một lượt 5 sao không đương nhiên được đặt trên phim có rất nhiều lượt đánh giá tốt.
+
+\textbf{F4 -- Ghi nhận hành vi mà không ép chấm sao.}
+\begin{itemize}
+\item \emph{Mở trang thông tin}: là dấu hiệu quan tâm yếu; không có nghĩa là đã bấm xem hoặc yêu thích. Mở lặp lại không được cộng thành vô hạn lượt thích.
+\item \emph{Bấm Xem phim}: ghi nhận người dùng bắt đầu một lượt xem mô phỏng. Đây là tín hiệu quan tâm rõ hơn việc mở trang thông tin, nhưng không chứng minh họ đã xem hết hoặc thích phim. Phim đó rời danh sách khám phá mới và vẫn có thể tìm lại trong lịch sử.
+\item \emph{Thêm vào hoặc bỏ khỏi Yêu thích}: là tín hiệu thích rõ ràng; hệ thống dùng nó để ưu tiên phim liên quan. Danh sách Yêu thích của từng hồ sơ được lưu riêng.
+\item \emph{Không quan tâm}: giảm ưu tiên hoặc ẩn phim đó khỏi gợi ý khám phá.
+\item \emph{Chấm 1--5 sao}: là phản hồi chi tiết nhưng hoàn toàn tùy chọn. Người dùng có thể xem lại và sửa điểm đã chấm.
+\end{itemize}
+Những hành động này được lưu cùng thời điểm thực hiện. Việc chỉ lướt qua một phim trong danh sách không được hiểu là không thích.
+
+\textbf{F5 -- Gợi ý cá nhân hóa.} Khi đã có tín hiệu riêng của người dùng, danh sách ưu tiên phim phù hợp với lịch sử đó và tránh phim đã bấm xem hoặc đánh dấu không quan tâm trong mục khám phá mới. Yêu thích có ảnh hưởng mạnh hơn lượt bấm Xem phim; mở trang thông tin có ảnh hưởng yếu nhất. Sau mỗi hành động, ứng dụng ghi nhận và tính lại danh sách; một hành động yếu có thể chưa đủ để làm mọi vị trí thay đổi. Người dùng mới vẫn nhận được gợi ý cá nhân hóa bước đầu dù mô hình AI chưa được huấn luyện lại cho họ.
+
+\textbf{F6 -- Lý do gợi ý.} Mỗi phim được hiển thị với tên, năm, thể loại và, khi có căn cứ, một lý do ngắn: được nhiều người đánh giá tốt, phù hợp với thể loại người dùng thường yêu thích, hoặc liên quan đến một phim họ từng đánh giá cao. Lý do phải dựa trên tín hiệu thực sự được dùng cho phim đó; không gán một câu giải thích tùy ý cho mọi kết quả.
+
+\textbf{F7 -- Xem lại và điều chỉnh sở thích.} Người dùng xem được các phim đã bấm Xem phim, danh sách Yêu thích, phim đã đánh dấu không quan tâm và điểm đã chấm. Họ có thể bỏ một phim khỏi Yêu thích hoặc sửa phản hồi khác; ứng dụng lưu trạng thái mới và tính lại gợi ý. Khi tải lại trang, lịch sử và danh sách vẫn gắn với đúng hồ sơ.
+
+\subsection*{2.3. Các tình huống bắt buộc phải demo được}
+
+\begin{enumerate}
+\item \textbf{Người mới hoàn toàn:} Tạo hồ sơ trống vẫn nhận được 10 phim gợi ý khởi đầu, với lý do trung thực là các phim này được cộng đồng đánh giá tốt.
+\item \textbf{Sử dụng mà không cần chấm sao:} Người dùng bấm \emph{Xem phim} ở một phim và thêm một phim vào \emph{Yêu thích}. Ứng dụng lưu cả hai hành động, tính lại gợi ý, không đưa phim đã bấm xem vào mục khám phá mới và ưu tiên hơn các phim liên quan đến phim yêu thích.
+\item \textbf{Người đã có lịch sử:} Chọn hai hồ sơ mẫu có sở thích khác nhau, nhận hai danh sách phù hợp với từng lịch sử và thấy lý do gợi ý tương ứng.
+\item \textbf{Phản hồi mới:} Chấm sao hoặc đổi ý về một phim, xem danh sách mới và xác nhận lịch sử còn nguyên sau khi tải lại trang.
+\item \textbf{Tính trung thực:} Ứng dụng phân biệt mở trang thông tin, bấm Xem phim và thêm vào Yêu thích; lượt bấm Xem phim không được gọi là đã xem hết. Khi chưa biết sở thích, giao diện không gọi danh sách phổ biến là gợi ý cá nhân hóa.
+\end{enumerate}
+
+\section*{3. Nguyên liệu chung: MovieLens-1M có gì?}
+
+Bộ dữ liệu đã được tải vào thư mục \texttt{data/ml-1m} của dự án. Nó gồm 1.000.209 lượt đánh giá từ 6.040 người dùng và 3.883 bản ghi phim. Ba tệp quan trọng là:
+
+\begin{itemize}
+\item \texttt{movies.dat}: mã phim, tên có kèm năm và các thể loại. Đây là kho phim để tìm kiếm, hiển thị và nối với thể loại.
+\item \texttt{ratings.dat}: mã người dùng, mã phim, điểm 1--5 sao, thời điểm đánh giá. Đây là lịch sử sở thích của người dùng cũ để học và kiểm tra thuật toán.
+\item \texttt{users.dat}: mã người dùng và một số thông tin nhân khẩu học. Giai đoạn 1 chỉ cần mã; tuổi, giới tính, nghề nghiệp không phải điều kiện để gợi ý hoạt động.
+\end{itemize}
+
+MovieLens-1M \textbf{không có lịch sử mở trang, bấm Xem phim hoặc thêm vào Yêu thích} của ứng dụng mới; bộ dữ liệu cũng không có tệp video, poster, tóm tắt nội dung hay diễn viên. Các hành động F4 phát sinh sau này do chính ứng dụng ghi nhận và được lưu tách biệt với điểm đánh giá lịch sử trong MovieLens. Vì vậy, đánh giá ngoại tuyến trên MovieLens kiểm tra khả năng dự đoán sở thích từ điểm sao; luồng xem mô phỏng và Yêu thích được kiểm tra trực tiếp trong sản phẩm, không giả vờ rằng MovieLens đã cung cấp những sự kiện ấy.
+
+\section*{4. Lộ trình thực hiện theo từng chặng}
+
+Mỗi chặng chỉ thêm những công cụ cần để tạo ra kết quả của chặng đó. Tệp dữ liệu, cách chia tập và mã đánh giá được giữ ổn định để các phương pháp sau có thể so sánh công bằng.
+
+\subsection*{Chặng 1 -- Hiểu dữ liệu và tạo gợi ý đầu tiên (tuần 1--3)}
+
+\textbf{Nguyên liệu:} README, \texttt{movies.dat}, \texttt{ratings.dat}, \texttt{users.dat}; vài dòng dữ liệu thật và 2--3 người dùng mẫu để tự kiểm tra bằng mắt.
+
+\textbf{Công nghệ:} Python và pandas để đọc, kiểm tra, ghép mã người dùng--mã phim. Chương trình dòng lệnh là đủ; chưa cần giao diện.
+
+\textbf{Việc làm:} Lập bảng giải nghĩa các cột và kiểm tra số người dùng, số phim, số đánh giá. Tạo danh sách phim có điểm tốt và nhiều lượt đánh giá. Viết hàm nhận mã người dùng rồi trả 10 phim chưa được người đó đánh giá. Ở chặng này, kết quả chỉ là bản thử nghiệm để hiểu dữ liệu.
+
+\textbf{Cần đạt:} Chạy một lệnh và giải thích được vì sao 10 phim xuất hiện với một hồ sơ mới hoặc một người dùng mẫu. Có tệp ghi chú dữ liệu và mã nguồn chạy lại được.
+
+\subsection*{Chặng 2 -- Xây thước đo và các mốc so sánh (tuần 4--6)}
+
+\textbf{Nguyên liệu:} Dữ liệu và chương trình của chặng 1; định nghĩa rõ điểm sao nào được xem là phản hồi tích cực.
+
+\textbf{Công nghệ:} Python, pandas/NumPy và các phép tính đánh giá tự viết hoặc kiểm chứng bằng thư viện. Chưa cần mô hình AI phức tạp.
+
+\textbf{Việc làm:} Đóng băng một cách chia dữ liệu theo thời gian để học từ tương tác trước và kiểm tra trên tương tác về sau. Mọi thống kê dùng để gợi ý chỉ được tính từ phần huấn luyện. Tạo ít nhất hai mốc: phim được nhiều người đánh giá tốt và phim tương tự từ lịch sử người dùng. Đo Recall@10, NDCG@10 trên cùng tập phim ứng viên hợp lệ; ghi rõ quy tắc loại phim đã biết.
+
+\textbf{Cần đạt:} Một lệnh tái tạo đúng cách chia dữ liệu và bảng kết quả của các mốc. Có thể giải thích bằng ví dụ đơn giản thế nào là gợi ý đúng, gợi ý sai và rò rỉ dữ liệu kiểm tra.
+
+\subsection*{Chặng 3 -- Đưa dữ liệu vào đồ thị (tuần 7--10)}
+
+\textbf{Nguyên liệu:} Chỉ phần dữ liệu huấn luyện đã cố định ở chặng 2; danh sách phim và thể loại. Tập kiểm tra được giữ riêng.
+
+\textbf{Công nghệ:} Neo4j, ngôn ngữ truy vấn Cypher và Neo4j Python Driver. Mô hình ban đầu gồm \texttt{User}, \texttt{Movie}, \texttt{Genre}; quan hệ \texttt{RATED} (đánh giá có sao) và \texttt{IN\_GENRE} (thuộc thể loại). Sang chặng 5, ứng dụng sẽ thêm quan hệ bấm Xem phim và Yêu thích vào cùng đồ thị.
+
+\textbf{Việc làm:} Nạp dữ liệu, tạo ràng buộc mã duy nhất, kiểm tra số nút và quan hệ. Viết truy vấn tìm phim từ thể loại ưa thích hoặc những người dùng có lịch sử tương tự. Lấy đường liên hệ có thật để giải thích một số kết quả. Chạy cùng bộ đánh giá của chặng 2.
+
+\textbf{Cần đạt:} Có cách gợi ý bằng đồ thị chạy được, trả phim chưa biết, có lời giải thích phù hợp và có số liệu so sánh với các mốc đơn giản.
+
+\subsection*{Chặng 4 -- Học và áp dụng một mô hình AI (tuần 11--16)}
+
+\textbf{Nguyên liệu:} Bài báo LightGCN, đồ thị người dùng--phim từ phần huấn luyện, mã chia tập và đánh giá của chặng 2.
+
+\textbf{Công nghệ:} PyTorch và PyTorch Geometric với LightGCN; lưu cấu hình, mô hình và kết quả mỗi lần chạy.
+
+\textbf{Việc làm:} Hiểu đầu vào, cách học biểu diễn người dùng/phim và cách xếp hạng. Chạy bản triển khai tham khảo rồi áp dụng trên MovieLens-1M theo \emph{cùng} giao thức ở chặng 2. So sánh với mốc phổ biến và phương pháp đồ thị, ghi thời gian huấn luyện và phân tích vài trường hợp hơn/kém. Kết quả từ bài báo gốc không được dùng làm kết quả MovieLens của mình.
+
+\textbf{Cần đạt:} Huấn luyện và chạy lại được LightGCN, có bảng so sánh công bằng và giải thích được mô hình đang giúp ích ở đâu. Với người mới chưa có biểu diễn đã học, ứng dụng dùng gợi ý khởi đầu và tín hiệu trực tuyến thay vì tuyên bố AI đã được huấn luyện lại ngay.
+
+\subsection*{Chặng 5 -- Ghép thành ứng dụng hoàn chỉnh (tuần 17--21)}
+
+\textbf{Nguyên liệu:} Kho phim, các phương pháp gợi ý đã làm, hồ sơ mẫu, những tình huống bắt buộc ở mục 2.3.
+
+\textbf{Công nghệ:} FastAPI cho phần máy chủ; HTML/CSS/JavaScript cho giao diện gọn; Neo4j và Python Driver cho dữ liệu đồ thị và các phản hồi mới. Giai đoạn này chưa cần hệ thống hàng đợi hoặc cache riêng.
+
+\textbf{Việc làm:} Làm màn chọn/tạo hồ sơ, tìm phim, trang thông tin, màn xem mô phỏng, danh sách gợi ý, Yêu thích và lịch sử tương tác. Ghi nhận riêng các hành động mở trang, bấm Xem phim, thêm/bỏ Yêu thích, không quan tâm và chấm sao; cho phép sửa phản hồi. Sau một hành động, tính lại gợi ý bằng thông tin mới trong đồ thị hoặc bước xếp hạng trực tuyến. Mô hình LightGCN được huấn luyện theo đợt, còn danh sách hiển thị có thể phản ứng trước lần huấn luyện tiếp theo. Đo thời gian từ hành động đến khi danh sách mới xuất hiện.
+
+\textbf{Cần đạt:} Một người khác tự đi trọn các tình huống ở mục 2.3, đóng rồi mở lại ứng dụng mà vẫn thấy lịch sử, và phân biệt được gợi ý phổ biến với gợi ý cá nhân hóa.
+
+\subsection*{Chặng 6 -- Kiểm chứng, sửa lỗi và bàn giao (tuần 22--24)}
+
+\textbf{Nguyên liệu:} Toàn bộ mã, dữ liệu nguồn, cách chia tập, bảng kết quả, ứng dụng và kịch bản người dùng từ các chặng trước.
+
+\textbf{Công nghệ:} Các bài kiểm tra Python, kịch bản kiểm tra giao diện/API, Git và hướng dẫn chạy; Docker Compose nếu giúp khởi động ứng dụng và Neo4j ổn định trên máy khác.
+
+\textbf{Việc làm:} Chạy lại đánh giá ngoại tuyến, kiểm tra các quy tắc nghiệp vụ, thử hồ sơ mới và hồ sơ cũ, ghi nhận độ trễ thực tế. Sửa các lỗi như lượt bấm Xem phim bị ghi thành đánh giá tích cực, phim đã bấm xem vẫn xuất hiện trong mục khám phá mới, hoặc lý do gợi ý không đúng. Viết hướng dẫn tải dữ liệu từ GroupLens, nhập dữ liệu, huấn luyện, khởi động và tái tạo kết quả. Chuẩn bị demo ngắn và nêu rõ giới hạn.
+
+\textbf{Cần đạt:} Sản phẩm dùng được, có thể cài đặt và chạy lại; bảng kết quả có nguồn gốc rõ; người làm đồ án giải thích được cách đi từ dữ liệu thô đến một gợi ý cụ thể.
+
+\section*{5. Việc làm ngay trong tuần đầu}
+
+Bộ MovieLens-1M đã có tại \texttt{data/ml-1m}. Trong tuần đầu chỉ cần:
+\begin{enumerate}
+\item Đọc README và mở vài dòng trong ba tệp dữ liệu; giải nghĩa một dòng \texttt{ratings.dat} bằng cách tra người dùng và phim tương ứng.
+\item Chọn hai hồ sơ mẫu có sở thích khác nhau; ghi bằng lời phim nào họ đã đánh giá cao và bạn kỳ vọng hệ thống gợi ý loại phim gì.
+\item Tính danh sách 10 phim được nhiều người đánh giá tốt từ dữ liệu thô; thử loại những phim một người mẫu đã đánh giá.
+\item Ghi những điều chưa hiểu vào một tệp câu hỏi. Chỉ học thêm công cụ khi cần giải quyết việc cụ thể ở chặng 1.
+\end{enumerate}
+
+\section*{6. Ranh giới của giai đoạn 1}
+
+Sản phẩm giai đoạn 1 dùng dữ liệu phim cũ để học và kiểm chứng phương pháp. Các nội dung như MovieLens-25M, diễn viên/đạo diễn từ nguồn ngoài, nhiều GNN cùng lúc, Kafka/Redis, hệ thống phục vụ lượng người dùng lớn và dữ liệu ở lĩnh vực khác được xem xét sau khi sản phẩm cốt lõi đã hoạt động. Khi sang giai đoạn 2, mã nhập dữ liệu, phép đánh giá và các cách gợi ý mốc là nền tảng để đặt câu hỏi nghiên cứu mới.
+
+\section*{Tài liệu gốc để bắt đầu}
+\begin{itemize}
+\item GroupLens: \href{https://files.grouplens.org/datasets/movielens/ml-1m-README.txt}{README MovieLens-1M}.
+\item Neo4j: \href{https://neo4j.com/docs/getting-started/data-modeling/tutorial-data-modeling/}{Hướng dẫn mô hình đồ thị} và \href{https://neo4j.com/docs/python-manual/current/}{Python Driver}.
+\item He và cộng sự: \href{https://arxiv.org/abs/2002.02126}{Bài báo LightGCN}, SIGIR 2020.
+\item PyTorch Geometric: \href{https://pytorch-geometric.readthedocs.io/en/stable/generated/torch_geometric.nn.models.LightGCN.html}{Tài liệu LightGCN}.
+\item FastAPI: \href{https://fastapi.tiangolo.com/}{Tài liệu chính thức}.
+\end{itemize}
+\end{document}

@@ -1,0 +1,52 @@
+{
+  "name": "softmax_300",
+  "config": {
+    "n_factors": 256,
+    "n_blocks": 2,
+    "n_heads": 2,
+    "dropout_rate": 0.1,
+    "session_max_len": 50,
+    "lr": 0.001,
+    "batch_size": 128,
+    "loss": "softmax",
+    "n_negatives": 256,
+    "gbce_t": 0.2,
+    "layers": "ligr",
+    "use_key_padding_mask": true,
+    "train_min_user_interactions": 2,
+    "epochs": 1,
+    "max_steps_per_epoch": 300,
+    "seed": 42,
+    "cutoff": "selection",
+    "validate": false,
+    "select_cohort": "val3k",
+    "eval_batch_size": 512,
+    "similarity": "matmul_gather"
+  },
+  "status": "complete",
+  "epoch": 1,
+  "epochs": 1,
+  "steps_per_epoch": 300,
+  "full_steps_per_epoch": 3139,
+  "train_sequences": 401743,
+  "model_items": 11532,
+  "items_added_outside_train_window": 489,
+  "parameters": 5329408,
+  "history": [
+    {
+      "epoch": 1,
+      "steps": 300,
+      "loss": 7.206799507141113,
+      "fit_seconds": 41.63,
+      "seconds_per_step": 0.13877470999999786,
+      "train_peak_reserved_mib": 1990.0,
+      "train_peak_allocated_mib": 1668.7,
+      "peak_reserved_mib": 1990.0
+    }
+  ],
+  "best": null,
+  "resumed_from": null,
+  "pid": 7568,
+  "updated": "2026-12-10T22:39:39",
+  "stop_reason": null
+}

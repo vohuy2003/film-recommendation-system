@@ -1,0 +1,43 @@
+{
+  "lambda": 2000.0,
+  "selection_sha256": "124be38c3db7c3fbc1f2abdaa01c38be1937409bae22073152f7d56296381b69",
+  "test": {
+    "watch": {
+      "users": 3000,
+      "recall_at_10": 0.12080314924498284,
+      "ndcg_at_10": 0.0865438994738056,
+      "hits_outside_train_top100": 131
+    },
+    "groups": {
+      "3-5": {
+        "users": 914,
+        "recall_at_10": 0.16047699149737615,
+        "ndcg_at_10": 0.10634236620601296,
+        "hits_outside_train_top100": 28
+      },
+      "6-10": {
+        "users": 767,
+        "recall_at_10": 0.11777462843303782,
+        "ndcg_at_10": 0.08575205098811473,
+        "hits_outside_train_top100": 32
+      },
+      "11+": {
+        "users": 1319,
+        "recall_at_10": 0.09507228013510742,
+        "ndcg_at_10": 0.07328502850738206,
+        "hits_outside_train_top100": 71
+      }
+    }
+  },
+  "test_top10_sha256": "6cd5078a0a7ee464c6a9ffd40632e08f88629d211cfdbb6121c360add04e53e0",
+  "read_and_csr_seconds": 12.508262600000307,
+  "test_seconds": 17.01250219999929,
+  "elapsed_seconds": 29.71248259999993,
+  "memory": {
+    "working_set_mib": 82.9,
+    "process_peak_working_set_mib": 527.8,
+    "process_peak_commit_mib": 728.8,
+    "system_available_ram_mib": 691.9,
+    "system_free_swap_mib": 10151.7
+  }
+}

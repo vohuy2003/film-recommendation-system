@@ -1,0 +1,153 @@
+{
+  "config": {
+    "hidden": 16,
+    "latent": 4,
+    "dropout": 0.5,
+    "batch_size": 8,
+    "eval_batch_size": 2,
+    "learning_rate": 0.001,
+    "beta_cap": 0.2,
+    "warmup_steps": 3,
+    "max_epochs": 2,
+    "patience": 2,
+    "seed": 42
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "optimizer_steps": 3,
+      "beta_first": 0.0,
+      "beta_last": 0.13333333333333333,
+      "loss": 14.449934959411621,
+      "reconstruction": 14.440116882324219,
+      "kl": 0.15200375020503998,
+      "fit_seconds": 0.03477590000147757,
+      "validation_seconds": 0.0014481999987765448,
+      "validation_watch": {
+        "3+": {
+          "users": 4,
+          "recall_at_10": 0.0,
+          "ndcg_at_10": 0.0,
+          "hits_outside_train_top100": 0,
+          "ndcg_at_10_outside_train_top100": 0.0
+        },
+        "3-5": {
+          "users": 4,
+          "recall_at_10": 0.0,
+          "ndcg_at_10": 0.0,
+          "hits_outside_train_top100": 0,
+          "ndcg_at_10_outside_train_top100": 0.0
+        },
+        "6-10": {
+          "users": 0,
+          "recall_at_10": null,
+          "ndcg_at_10": null,
+          "hits_outside_train_top100": 0,
+          "ndcg_at_10_outside_train_top100": null
+        },
+        "11+": {
+          "users": 0,
+          "recall_at_10": null,
+          "ndcg_at_10": null,
+          "hits_outside_train_top100": 0,
+          "ndcg_at_10_outside_train_top100": null
+        }
+      },
+      "memory": {
+        "process_peak_rss_mib": 301.58984375
+      }
+    },
+    {
+      "epoch": 2,
+      "optimizer_steps": 6,
+      "beta_first": 0.2,
+      "beta_last": 0.2,
+      "loss": 14.422402381896973,
+      "reconstruction": 14.395997047424316,
+      "kl": 0.1320287585258484,
+      "fit_seconds": 0.0045058000014250865,
+      "validation_seconds": 0.0008907999999792082,
+      "validation_watch": {
+        "3+": {
+          "users": 4,
+          "recall_at_10": 0.0,
+          "ndcg_at_10": 0.0,
+          "hits_outside_train_top100": 0,
+          "ndcg_at_10_outside_train_top100": 0.0
+        },
+        "3-5": {
+          "users": 4,
+          "recall_at_10": 0.0,
+          "ndcg_at_10": 0.0,
+          "hits_outside_train_top100": 0,
+          "ndcg_at_10_outside_train_top100": 0.0
+        },
+        "6-10": {
+          "users": 0,
+          "recall_at_10": null,
+          "ndcg_at_10": null,
+          "hits_outside_train_top100": 0,
+          "ndcg_at_10_outside_train_top100": null
+        },
+        "11+": {
+          "users": 0,
+          "recall_at_10": null,
+          "ndcg_at_10": null,
+          "hits_outside_train_top100": 0,
+          "ndcg_at_10_outside_train_top100": null
+        }
+      },
+      "memory": {
+        "process_peak_rss_mib": 301.79296875
+      }
+    }
+  ],
+  "status": "complete",
+  "best": {
+    "epoch": 1,
+    "optimizer_steps": 3,
+    "beta_first": 0.0,
+    "beta_last": 0.13333333333333333,
+    "loss": 14.449934959411621,
+    "reconstruction": 14.440116882324219,
+    "kl": 0.15200375020503998,
+    "fit_seconds": 0.03477590000147757,
+    "validation_seconds": 0.0014481999987765448,
+    "validation_watch": {
+      "3+": {
+        "users": 4,
+        "recall_at_10": 0.0,
+        "ndcg_at_10": 0.0,
+        "hits_outside_train_top100": 0,
+        "ndcg_at_10_outside_train_top100": 0.0
+      },
+      "3-5": {
+        "users": 4,
+        "recall_at_10": 0.0,
+        "ndcg_at_10": 0.0,
+        "hits_outside_train_top100": 0,
+        "ndcg_at_10_outside_train_top100": 0.0
+      },
+      "6-10": {
+        "users": 0,
+        "recall_at_10": null,
+        "ndcg_at_10": null,
+        "hits_outside_train_top100": 0,
+        "ndcg_at_10_outside_train_top100": null
+      },
+      "11+": {
+        "users": 0,
+        "recall_at_10": null,
+        "ndcg_at_10": null,
+        "hits_outside_train_top100": 0,
+        "ndcg_at_10_outside_train_top100": null
+      }
+    },
+    "memory": {
+      "process_peak_rss_mib": 301.58984375
+    }
+  },
+  "stop": "max_epochs",
+  "seconds": 0.05832829999962996,
+  "checkpoint_sha256": "5434ddb8ed95db046c74c56ba61e6c0f786a7ac4eaf5b2d630dd8ce3ed088251"
+}

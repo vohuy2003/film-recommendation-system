@@ -1,0 +1,344 @@
+{
+  "dataset": "Kion public data_en.zip; content_type=film",
+  "dates": {
+    "train_start": "2021-03-13",
+    "train_end": "2021-08-04",
+    "validation_start": "2021-08-05",
+    "validation_end": "2021-08-14",
+    "test_start": "2021-08-15",
+    "test_end": "2021-08-22"
+  },
+  "protocol": {
+    "seed": 42,
+    "max_users_each_group_each_split": 3000,
+    "user_sampling": "Sorted eligible user IDs by group; fresh default_rng(42) per group/split, uniform without replacement",
+    "cohort_hash_encoding": "SHA-256 of sorted original user IDs as contiguous little-endian signed 64-bit integers",
+    "candidate_items": 11531,
+    "ranking": "Full train film catalog, excluding all train watched items of the user; no negative sampling",
+    "rank_tie_break": "Higher train popularity, then smaller original item_id",
+    "activity_groups": {
+      "0": "No train interactions",
+      "1-2": "One or two train interactions",
+      "3+": "At least three train interactions"
+    },
+    "minimum_future_positives_for_eligibility": 1,
+    "positive_deep_watched_pct_gte": 50,
+    "metric_aggregation": "Macro-average over sampled users with a positive for the metric's target; pooled uses sample sizes",
+    "selection": "Fixed policy chosen by validation watch NDCG@10 within each warm group among the comparison's selected configurations. The zero-history group always uses popularity.",
+    "genre_alpha_zero": "The popularity control is the alpha=0 trial; the genre baselines tune over strictly positive alpha.",
+    "caveat": "last_watch_dt is the latest date per user/item pair, so future labels do not prove a first-time view"
+  },
+  "policy": {
+    "0": "popularity",
+    "1-2": "genre_watched_pct",
+    "3+": "itemknn"
+  },
+  "config": {
+    "genre_watched_pct": {
+      "alpha": 0.1
+    },
+    "itemknn": {
+      "neighbors_per_seed": 120,
+      "shrink": 100,
+      "min_co_watch": 2
+    }
+  },
+  "cohorts": {
+    "validation": {
+      "0": {
+        "eligible_users": 56956,
+        "sampled_users": 3000,
+        "watch_users": 3000,
+        "deep_users": 1330,
+        "watch_positives": 6774,
+        "deep_positives": 2321,
+        "sampled_user_ids_sha256": "c879c723480552087a313f05e3e4c1f4dc906afc9f452701de40e5eb8aefebc5"
+      },
+      "1-2": {
+        "eligible_users": 24937,
+        "sampled_users": 3000,
+        "watch_users": 3000,
+        "deep_users": 1531,
+        "watch_positives": 6679,
+        "deep_positives": 2719,
+        "sampled_user_ids_sha256": "6b9eb12256687e7fd3fe86d0644a5330e2e40830c6665b4c18564bf5282eeade"
+      },
+      "3+": {
+        "eligible_users": 66747,
+        "sampled_users": 3000,
+        "watch_users": 3000,
+        "deep_users": 1828,
+        "watch_positives": 10431,
+        "deep_positives": 4674,
+        "sampled_user_ids_sha256": "4b36c5f3767f6989dd6b1a2d89b28c6fd61c1d78070117b4446389fd9af12046"
+      }
+    },
+    "test": {
+      "0": {
+        "eligible_users": 66147,
+        "sampled_users": 3000,
+        "watch_users": 3000,
+        "deep_users": 1409,
+        "watch_positives": 6797,
+        "deep_positives": 2523,
+        "sampled_user_ids_sha256": "e4f7c0ce9dc01f3c227e2e533b2edce55c8abbe31a97847999988bbb7cc553b5"
+      },
+      "1-2": {
+        "eligible_users": 18834,
+        "sampled_users": 3000,
+        "watch_users": 3000,
+        "deep_users": 1449,
+        "watch_positives": 6443,
+        "deep_positives": 2521,
+        "sampled_user_ids_sha256": "2d79e6bcc29c6e7f1d81a325cfd6d4528fa3018fdf7b3b6e6a2cd9fb61192656"
+      },
+      "3+": {
+        "eligible_users": 52283,
+        "sampled_users": 3000,
+        "watch_users": 3000,
+        "deep_users": 1764,
+        "watch_positives": 9001,
+        "deep_positives": 4057,
+        "sampled_user_ids_sha256": "741bb773713cc1ef9ba277356e4aeea007026a826ccf0766bb89b3473171f0a4"
+      }
+    }
+  },
+  "validation_watch_ndcg_at_10_by_method": {
+    "0": {
+      "popularity": 0.17874455788651772,
+      "genre_uniform": 0.17874455788651772,
+      "genre_watched_pct": 0.17874455788651772,
+      "itemknn": 0.17874455788651772
+    },
+    "1-2": {
+      "popularity": 0.1306811686964637,
+      "genre_uniform": 0.13346355411091054,
+      "genre_watched_pct": 0.13394215503246157,
+      "itemknn": 0.12128292589996424
+    },
+    "3+": {
+      "popularity": 0.07237035197522682,
+      "genre_uniform": 0.07653667129247775,
+      "genre_watched_pct": 0.0766432543962044,
+      "itemknn": 0.09583538537138496
+    }
+  },
+  "validation": {
+    "policy": {
+      "pooled": {
+        "watch": {
+          "users": 9000,
+          "recall_at_10": 0.1906395948536339,
+          "ndcg_at_10": 0.13617403276345474
+        },
+        "deep": {
+          "users": 4689,
+          "recall_at_10": 0.2239854245348845,
+          "ndcg_at_10": 0.15796309505673475
+        }
+      },
+      "groups": {
+        "0": {
+          "watch": {
+            "users": 3000,
+            "recall_at_10": 0.2539205827165039,
+            "ndcg_at_10": 0.17874455788651772
+          },
+          "deep": {
+            "users": 1330,
+            "recall_at_10": 0.3144651943712093,
+            "ndcg_at_10": 0.2210500878824111
+          }
+        },
+        "1-2": {
+          "watch": {
+            "users": 3000,
+            "recall_at_10": 0.18638709998859418,
+            "ndcg_at_10": 0.13394215503246157
+          },
+          "deep": {
+            "users": 1531,
+            "recall_at_10": 0.2264423960537611,
+            "ndcg_at_10": 0.1617972559544915
+          }
+        },
+        "3+": {
+          "watch": {
+            "users": 3000,
+            "recall_at_10": 0.1316111018558036,
+            "ndcg_at_10": 0.09583538537138496
+          },
+          "deep": {
+            "users": 1828,
+            "recall_at_10": 0.15609717657114702,
+            "ndcg_at_10": 0.10885160665814886
+          }
+        }
+      }
+    },
+    "popularity": {
+      "pooled": {
+        "watch": {
+          "users": 9000,
+          "recall_at_10": 0.17682646968872004,
+          "ndcg_at_10": 0.12726535951940274
+        },
+        "deep": {
+          "users": 4689,
+          "recall_at_10": 0.20446879243693583,
+          "ndcg_at_10": 0.14509054244151087
+        }
+      },
+      "groups": {
+        "0": {
+          "watch": {
+            "users": 3000,
+            "recall_at_10": 0.2539205827165039,
+            "ndcg_at_10": 0.17874455788651772
+          },
+          "deep": {
+            "users": 1330,
+            "recall_at_10": 0.3144651943712093,
+            "ndcg_at_10": 0.2210500878824111
+          }
+        },
+        "1-2": {
+          "watch": {
+            "users": 3000,
+            "recall_at_10": 0.18403513621163045,
+            "ndcg_at_10": 0.1306811686964637
+          },
+          "deep": {
+            "users": 1531,
+            "recall_at_10": 0.22336784160755419,
+            "ndcg_at_10": 0.15781894752473796
+          }
+        },
+        "3+": {
+          "watch": {
+            "users": 3000,
+            "recall_at_10": 0.09252369013802574,
+            "ndcg_at_10": 0.07237035197522682
+          },
+          "deep": {
+            "users": 1828,
+            "recall_at_10": 0.10861011691571022,
+            "ndcg_at_10": 0.0791641837878905
+          }
+        }
+      }
+    }
+  },
+  "test": {
+    "policy": {
+      "pooled": {
+        "watch": {
+          "users": 9000,
+          "recall_at_10": 0.17228311884772027,
+          "ndcg_at_10": 0.12425215151155286
+        },
+        "deep": {
+          "users": 4622,
+          "recall_at_10": 0.19828140048004608,
+          "ndcg_at_10": 0.13802154178089368
+        }
+      },
+      "groups": {
+        "0": {
+          "watch": {
+            "users": 3000,
+            "recall_at_10": 0.22572979996582945,
+            "ndcg_at_10": 0.1587659723679818
+          },
+          "deep": {
+            "users": 1409,
+            "recall_at_10": 0.2653069756658033,
+            "ndcg_at_10": 0.17782273580839364
+          }
+        },
+        "1-2": {
+          "watch": {
+            "users": 3000,
+            "recall_at_10": 0.1727471375273082,
+            "ndcg_at_10": 0.12725717573652776
+          },
+          "deep": {
+            "users": 1449,
+            "recall_at_10": 0.20280935190873084,
+            "ndcg_at_10": 0.14534998556532305
+          }
+        },
+        "3+": {
+          "watch": {
+            "users": 3000,
+            "recall_at_10": 0.11837241905002313,
+            "ndcg_at_10": 0.08673330643014904
+          },
+          "deep": {
+            "users": 1764,
+            "recall_at_10": 0.14102514364507093,
+            "ndcg_at_10": 0.1002104321276139
+          }
+        }
+      }
+    },
+    "popularity": {
+      "pooled": {
+        "watch": {
+          "users": 9000,
+          "recall_at_10": 0.16358411455752456,
+          "ndcg_at_10": 0.11780629276903515
+        },
+        "deep": {
+          "users": 4622,
+          "recall_at_10": 0.1855663950297715,
+          "ndcg_at_10": 0.1286098057011179
+        }
+      },
+      "groups": {
+        "0": {
+          "watch": {
+            "users": 3000,
+            "recall_at_10": 0.22572979996582945,
+            "ndcg_at_10": 0.1587659723679818
+          },
+          "deep": {
+            "users": 1409,
+            "recall_at_10": 0.2653069756658033,
+            "ndcg_at_10": 0.17782273580839364
+          }
+        },
+        "1-2": {
+          "watch": {
+            "users": 3000,
+            "recall_at_10": 0.1717765026066733,
+            "ndcg_at_10": 0.12398582521952066
+          },
+          "deep": {
+            "users": 1449,
+            "recall_at_10": 0.20142908965890333,
+            "ndcg_at_10": 0.14033632411079963
+          }
+        },
+        "3+": {
+          "watch": {
+            "users": 3000,
+            "recall_at_10": 0.0932460411000709,
+            "ndcg_at_10": 0.07066708071960298
+          },
+          "deep": {
+            "users": 1764,
+            "recall_at_10": 0.10884330963647178,
+            "ndcg_at_10": 0.07966834102040339
+          }
+        }
+      }
+    }
+  },
+  "sources": {
+    "comparison": "evaluation_comparison.json",
+    "comparison_sha256": "039b61e9b6cd906dcc07522d3a017bcf635667ff943b6157d2dd44925066595f",
+    "itemknn_neighbors": "itemknn_neighbors.npz",
+    "itemknn_neighbors_sha256": "c0fdd2be21204617bf54b17dc3307b32f9af19c42fe915011aa344f99de1f2dd"
+  }
+}

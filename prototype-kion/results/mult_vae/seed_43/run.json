@@ -1,0 +1,67 @@
+{
+  "dataset_sha256": "fddc5b2215bfff49bcfa21e464441f1fc6dc30f8f4afe41d3f23bf3fc45f3542",
+  "counts": {
+    "train_users": 645560,
+    "train_items": 11531,
+    "train_interactions": 3341444,
+    "validation_interactions": 420872,
+    "test_interactions": 374818
+  },
+  "data_load_seconds": 4.012713900001472,
+  "memory_after_load": {
+    "process_peak_rss_mib": 706.25,
+    "cuda_peak_allocated_mib": 0.0,
+    "cuda_peak_reserved_mib": 0.0
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "torch": "2.11.0+cu128",
+    "os": "Windows-11-10.0.22000-SP0",
+    "device": "cuda",
+    "cpu": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "cuda_runtime": "12.8",
+    "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+    "threads": 3,
+    "argv": [
+      "prototype-kion/mult_vae.py",
+      "tune",
+      "--out",
+      "prototype-kion/results/mult_vae/seed_43",
+      "--device",
+      "cuda",
+      "--threads",
+      "3",
+      "--seed",
+      "43",
+      "--hidden",
+      "200",
+      "--latent",
+      "64",
+      "--batch-size",
+      "512",
+      "--epochs",
+      "8",
+      "--warmup-epochs",
+      "3",
+      "--dropouts",
+      "0.5"
+    ]
+  },
+  "configs": [
+    {
+      "hidden": 200,
+      "latent": 64,
+      "dropout": 0.5,
+      "batch_size": 512,
+      "eval_batch_size": 128,
+      "learning_rate": 0.001,
+      "beta_cap": 0.2,
+      "warmup_steps": 3783,
+      "max_epochs": 8,
+      "patience": 3,
+      "seed": 43
+    }
+  ]
+}
