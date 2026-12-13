@@ -1,0 +1,30 @@
+{
+ "member": {
+  "m1_weights": {
+   "genre": 1,
+   "country": 0.5,
+   "director": 4,
+   "actor": 2,
+   "keyword": 1,
+   "decade": 0.5,
+   "age": 0.25
+  },
+  "half_life": null,
+  "idf_power": 1.0,
+  "pct": "soft",
+  "norm": 0.5,
+  "emb": "bge",
+  "w_emb": 1.0,
+  "w_pop": 1.0
+ },
+ "blend_main": {
+  "k": 0
+ },
+ "blend_variant": {
+  "k": 1,
+  "where": "mid",
+  "pct": 99
+ },
+ "candidates": "films first seen in the window",
+ "locked_at": "2026-12-12, before any test run"
+}

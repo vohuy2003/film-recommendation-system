@@ -1,0 +1,8 @@
+{
+ "model": "intfloat/multilingual-e5-small",
+ "films": 12002,
+ "dim": 384,
+ "text_sha256": "4e02bf9820800d8f76e7f31ff561c1820cf7be75fc5561a028256f5b85aa0e7c",
+ "seconds": 557.6,
+ "torch_threads": 4
+}

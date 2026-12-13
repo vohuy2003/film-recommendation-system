@@ -1,0 +1,24 @@
+2026-12-11 10:31:01 ladder run (pid 24156)
+2026-12-11 10:31:01 E3a: start (loss = full softmax)
+  cutoff: 2021-08-05
+  train_events: 3341444
+  train_users: 645560
+  train_items: 11531
+  max_train_datetime: 2021-08-04 00:10:42
+  pop7_window: [2021-07-29, 2021-08-05)
+  pop7_events: 285910
+  pop7_nonzero_items: 5815
+  val3k_users: 3000
+  val3k_positives: 10431
+  val3k_sha256: 4b36c5f3767f6989dd6b1a2d89b28c6fd61c1d78070117b4446389fd9af12046
+  val_full_users: 66747
+  val_full_positives: 220684
+  val_full_sha256: 62c3145fd475ed164747c12e3165ae8bc69c3abd8abebcf6821ad9316c1410ee
+  load_seconds: 9.0
+[E3a] resumed from epoch 5
+[E3a] epoch 6/40 | loss 6.2867 | val_full NDCG@10 0.12191 val3k NDCG@10 0.12507 (recall 0.1693) | best epoch 4 (0.12440) | VRAM peak 2002 MiB | fit 449s (3139 steps, 143 ms/step)
+[E3a] epoch 7/40 | loss 6.2713 | val_full NDCG@10 0.12241 val3k NDCG@10 0.12646 (recall 0.1687) | best epoch 4 (0.12440) | VRAM peak 2002 MiB | fit 706s (3139 steps, 225 ms/step)
+[E3a] epoch 8/40 | loss 6.2565 | val_full NDCG@10 0.12219 val3k NDCG@10 0.12461 (recall 0.1687) | best epoch 4 (0.12440) | VRAM peak 2002 MiB | fit 822s (3139 steps, 262 ms/step)
+[E3a] epoch 9/40 | loss 6.2447 | val_full NDCG@10 0.12520 val3k NDCG@10 0.12945 (recall 0.1723) | best epoch 9 (0.12520) | VRAM peak 2002 MiB | fit 1008s (3139 steps, 321 ms/step)
+[E3a] stopped cleanly: stop file STOP. Run again with the same --out to resume.
+2026-12-11 11:23:55 E3a: stopped (stop file STOP); rerun the ladder to resume

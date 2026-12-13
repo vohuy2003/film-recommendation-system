@@ -1,0 +1,40 @@
+{
+  "name": "final_s42",
+  "config": {
+    "n_factors": 256,
+    "n_blocks": 2,
+    "n_heads": 2,
+    "dropout_rate": 0.1,
+    "session_max_len": 50,
+    "lr": 0.001,
+    "batch_size": 128,
+    "loss": "softmax",
+    "n_negatives": 256,
+    "gbce_t": 0.2,
+    "layers": "ligr",
+    "use_key_padding_mask": true,
+    "train_min_user_interactions": 2,
+    "epochs": 1,
+    "max_steps_per_epoch": 20,
+    "seed": 42,
+    "cutoff": "final",
+    "validate": false,
+    "select_cohort": "val3k",
+    "eval_batch_size": 512,
+    "similarity": "matmul_gather",
+    "patience": null,
+    "log_cohorts": "",
+    "item_features": true,
+    "min_watched_pct": null
+  },
+  "best": null,
+  "epochs": [
+    {
+      "epoch": 1,
+      "steps": 20,
+      "loss": 7.955775260925293,
+      "fit_seconds": 72.86,
+      "seconds_per_step": 3.6432282650000163
+    }
+  ]
+}

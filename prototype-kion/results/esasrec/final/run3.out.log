@@ -1,0 +1,44 @@
+2026-12-12 21:45:56 loading < 2021-08-15 data and test cohorts
+  cutoff: 2021-08-15
+  train_events: 3762316
+  train_users: 705827
+  train_items: 11718
+  max_train_datetime: 2021-08-14 00:17:13
+  pop7_window: [2021-08-08, 2021-08-15)
+  pop7_events: 298285
+  pop7_nonzero_items: 5719
+  load_seconds: 7.9
+2026-12-12 21:46:17 data: 3762316 events, 11718 films, cohorts {'test3k': {'users': 3000, 'label_positives_before_seen_filter': 9326}, 'test_full': {'users': 66623, 'label_positives_before_seen_filter': 205292}}
+2026-12-12 21:46:18 seed 43: train 6 epochs on < 2021-08-15
+[final_s43] resumed from epoch 1
+[final_s43] epoch 2/6 | loss 4.0352 | VRAM peak 1766 MiB | fit 674s (3456 steps, 195 ms/step)
+[final_s43] epoch 3/6 | loss 3.9851 | VRAM peak 1766 MiB | fit 784s (3456 steps, 227 ms/step)
+[final_s43] epoch 4/6 | loss 3.9537 | VRAM peak 1766 MiB | fit 785s (3456 steps, 227 ms/step)
+[final_s43] epoch 5/6 | loss 3.9332 | VRAM peak 1766 MiB | fit 776s (3456 steps, 224 ms/step)
+[final_s43] epoch 6/6 | loss 3.9167 | VRAM peak 1766 MiB | fit 785s (3456 steps, 227 ms/step)
+2026-12-12 22:51:02 seed 43: test3k NDCG@10 0.12379 | test_full NDCG@10 0.12109
+2026-12-12 22:51:02 seed 44: train 6 epochs on < 2021-08-15
+[final_s44] epoch 1/6 | loss 4.2452 | VRAM peak 1672 MiB | fit 750s (3456 steps, 217 ms/step)
+[final_s44] epoch 2/6 | loss 4.0353 | VRAM peak 1672 MiB | fit 782s (3456 steps, 226 ms/step)
+[final_s44] epoch 3/6 | loss 3.9842 | VRAM peak 1672 MiB | fit 784s (3456 steps, 227 ms/step)
+[final_s44] epoch 4/6 | loss 3.9544 | VRAM peak 1672 MiB | fit 780s (3456 steps, 226 ms/step)
+[final_s44] epoch 5/6 | loss 3.9331 | VRAM peak 1672 MiB | fit 777s (3456 steps, 225 ms/step)
+[final_s44] epoch 6/6 | loss 3.9155 | VRAM peak 1672 MiB | fit 780s (3456 steps, 226 ms/step)
+2026-12-13 00:09:53 seed 44: test3k NDCG@10 0.12412 | test_full NDCG@10 0.12263
+2026-12-13 00:09:53 seed 45: train 6 epochs on < 2021-08-15
+[final_s45] epoch 1/6 | loss 4.2452 | VRAM peak 1672 MiB | fit 766s (3456 steps, 222 ms/step)
+[final_s45] epoch 2/6 | loss 4.0357 | VRAM peak 1672 MiB | fit 823s (3456 steps, 238 ms/step)
+[final_s45] epoch 3/6 | loss 3.9855 | VRAM peak 1672 MiB | fit 798s (3456 steps, 231 ms/step)
+[final_s45] epoch 4/6 | loss 3.9564 | VRAM peak 1672 MiB | fit 778s (3456 steps, 225 ms/step)
+[final_s45] epoch 5/6 | loss 3.9353 | VRAM peak 1672 MiB | fit 772s (3456 steps, 223 ms/step)
+[final_s45] epoch 6/6 | loss 3.9182 | VRAM peak 1672 MiB | fit 773s (3456 steps, 224 ms/step)
+2026-12-13 01:29:40 seed 45: test3k NDCG@10 0.12545 | test_full NDCG@10 0.12328
+2026-12-13 01:29:40 seed 46: train 6 epochs on < 2021-08-15
+[final_s46] epoch 1/6 | loss 4.2417 | VRAM peak 1686 MiB | fit 715s (3456 steps, 207 ms/step)
+[final_s46] epoch 2/6 | loss 4.0354 | VRAM peak 1686 MiB | fit 752s (3456 steps, 218 ms/step)
+[final_s46] epoch 3/6 | loss 3.9844 | VRAM peak 1686 MiB | fit 763s (3456 steps, 221 ms/step)
+[final_s46] epoch 4/6 | loss 3.9546 | VRAM peak 1686 MiB | fit 764s (3456 steps, 221 ms/step)
+[final_s46] epoch 5/6 | loss 3.9340 | VRAM peak 1686 MiB | fit 764s (3456 steps, 221 ms/step)
+[final_s46] epoch 6/6 | loss 3.9167 | VRAM peak 1686 MiB | fit 763s (3456 steps, 221 ms/step)
+2026-12-13 02:46:19 seed 46: test3k NDCG@10 0.12551 | test_full NDCG@10 0.12397
+2026-12-13 02:46:26 final finished: results.json and SUMMARY.md written

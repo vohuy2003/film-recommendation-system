@@ -1,0 +1,32 @@
+2026-12-12 15:41:11 ladder run (pid 7856)
+2026-12-12 15:41:11 E9: start (inputs without watched_pct < 15 events (labels unchanged))
+  cutoff: 2021-08-05
+  train_events: 3341444
+  train_users: 645560
+  train_items: 11531
+  max_train_datetime: 2021-08-04 00:10:42
+  pop7_window: [2021-07-29, 2021-08-05)
+  pop7_events: 285910
+  pop7_nonzero_items: 5815
+  val3k_users: 3000
+  val3k_positives: 10431
+  val3k_sha256: 4b36c5f3767f6989dd6b1a2d89b28c6fd61c1d78070117b4446389fd9af12046
+  val_full_users: 66747
+  val_full_positives: 220684
+  val_full_sha256: 62c3145fd475ed164747c12e3165ae8bc69c3abd8abebcf6821ad9316c1410ee
+  load_seconds: 7.1
+[E9] resumed from epoch 11
+[E9] epoch 12/40 | loss 3.7830 | val_full NDCG@10 0.11771 val3k NDCG@10 0.11971 (recall 0.1625) | best epoch 8 (0.12007) | VRAM peak 1754 MiB | fit 453s (2603 steps, 174 ms/step)
+[E9] epoch 13/40 | loss 3.7697 | val_full NDCG@10 0.11529 val3k NDCG@10 0.11762 (recall 0.1602) | best epoch 8 (0.12007) | VRAM peak 1754 MiB | fit 583s (2603 steps, 224 ms/step)
+2026-12-12 16:00:01 E9: done | best val_full NDCG@10 0.12007 (val3k 0.11961) at epoch 8 of 13 | 135.9 min
+2026-12-12 16:00:07 E9: not kept (gain -0.00599, CI -0.00698..-0.00497 vs E3c); current best = E3c
+2026-12-12 16:00:07 E1: start (ablation: vanilla SASRec layers, sampled softmax 256, IDs only)
+[E1] epoch 1/40 | loss 3.2144 | val_full NDCG@10 0.10033 val3k NDCG@10 0.10163 (recall 0.1445) | best epoch 1 (0.10033) | VRAM peak 1070 MiB | fit 393s (3139 steps, 125 ms/step)
+[E1] epoch 2/40 | loss 3.1208 | val_full NDCG@10 0.09856 val3k NDCG@10 0.09947 (recall 0.1392) | best epoch 1 (0.10033) | VRAM peak 1070 MiB | fit 427s (3139 steps, 136 ms/step)
+[E1] epoch 3/40 | loss 3.1378 | val_full NDCG@10 0.09290 val3k NDCG@10 0.09393 (recall 0.1298) | best epoch 1 (0.10033) | VRAM peak 1070 MiB | fit 442s (3139 steps, 141 ms/step)
+[E1] epoch 4/40 | loss 3.1583 | val_full NDCG@10 0.09395 val3k NDCG@10 0.09264 (recall 0.1296) | best epoch 1 (0.10033) | VRAM peak 1070 MiB | fit 425s (3139 steps, 135 ms/step)
+[E1] epoch 5/40 | loss 3.1401 | val_full NDCG@10 0.09432 val3k NDCG@10 0.09388 (recall 0.1312) | best epoch 1 (0.10033) | VRAM peak 1070 MiB | fit 432s (3139 steps, 138 ms/step)
+[E1] epoch 6/40 | loss 3.1335 | val_full NDCG@10 0.09453 val3k NDCG@10 0.09610 (recall 0.1294) | best epoch 1 (0.10033) | VRAM peak 1070 MiB | fit 421s (3139 steps, 134 ms/step)
+2026-12-12 16:46:06 E1: done | best val_full NDCG@10 0.10033 (val3k 0.10163) at epoch 1 of 6 | 45.5 min
+2026-12-12 16:46:12 E1: not kept (gain -0.02573, CI -0.02701..-0.02452 vs E3c); current best = E3c
+2026-12-12 16:47:28 ladder finished: SUMMARY.md, candidate_config.json and exports written

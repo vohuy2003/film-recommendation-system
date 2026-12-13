@@ -1,0 +1,25 @@
+2026-12-12 15:41:45 waiting for the ladder to finish
+2026-12-12 16:48:04 loading < 2021-08-15 data and test cohorts
+  cutoff: 2021-08-15
+  train_events: 3762316
+  train_users: 705827
+  train_items: 11718
+  max_train_datetime: 2021-08-14 00:17:13
+  pop7_window: [2021-08-08, 2021-08-15)
+  pop7_events: 298285
+  pop7_nonzero_items: 5719
+  load_seconds: 7.7
+2026-12-12 16:48:24 data: 3762316 events, 11718 films, cohorts {'test3k': {'users': 3000, 'label_positives_before_seen_filter': 9326}, 'test_full': {'users': 66623, 'label_positives_before_seen_filter': 205292}}
+2026-12-12 16:48:43 baselines: pop7_test3k NDCG@10 0.10638, pop7_test_full NDCG@10 0.10480, mult_vae_trainval_test3k NDCG@10 0.10053
+2026-12-12 16:48:43 seed 42: train 6 epochs on < 2021-08-15
+[final_s42] epoch 1/6 | loss 4.2450 | VRAM peak 1742 MiB | fit 763s (3456 steps, 221 ms/step)
+[final_s42] epoch 2/6 | loss 4.0355 | VRAM peak 1742 MiB | fit 863s (3456 steps, 250 ms/step)
+[final_s42] epoch 3/6 | loss 3.9838 | VRAM peak 1742 MiB | fit 880s (3456 steps, 255 ms/step)
+[final_s42] epoch 4/6 | loss 3.9552 | VRAM peak 1742 MiB | fit 877s (3456 steps, 254 ms/step)
+[final_s42] epoch 5/6 | loss 3.9347 | VRAM peak 1742 MiB | fit 886s (3456 steps, 256 ms/step)
+[final_s42] epoch 6/6 | loss 3.9190 | VRAM peak 1742 MiB | fit 912s (3456 steps, 264 ms/step)
+2026-12-12 18:16:23 seed 42: test3k NDCG@10 0.12791 | test_full NDCG@10 0.12194
+2026-12-12 18:16:23 seed 43: train 6 epochs on < 2021-08-15
+[final_s43] epoch 1/6 | loss 4.2400 | VRAM peak 1686 MiB | fit 1001s (3456 steps, 290 ms/step)
+[final_s43] stopped cleanly: stop file STOP. Run again with the same --out to resume.
+2026-12-12 18:33:38 seed 43: stopped (stop file STOP); rerun to resume

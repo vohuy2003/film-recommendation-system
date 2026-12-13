@@ -1,0 +1,75 @@
+{
+  "rescore_kion_test": {
+    "users": 3000,
+    "ndcg_at_10": 0.09074544634292912,
+    "recall_at_10": 0.12998386243386245,
+    "recall_old_at_10": 0.12873455813732007,
+    "precision_at_10": 0.029533333333333335,
+    "map_at_10": 0.061040951016208954,
+    "hit_rate_at_10": 0.24633333333333332,
+    "coverage_at_10": 0.12149856907466829,
+    "novelty_at_10": 8.046189730308502,
+    "hits": 886
+  },
+  "old_check_stdout": {
+    "users": 3000,
+    "recall_at_10_old": 0.1287345581373199,
+    "recall_at_10_min_k": 0.12998386243386229,
+    "precision_at_10": 0.0295333333333332,
+    "ndcg_at_10": 0.09074544634292908,
+    "hits": 886,
+    "users_with_hit": 739,
+    "users_over_10_positives": 116
+  },
+  "val": {
+    "val_full_users": 66747,
+    "val_full_sha256": "62c3145fd475ed164747c12e3165ae8bc69c3abd8abebcf6821ad9316c1410ee",
+    "esasrec_val_full_sha256": "62c3145fd475ed164747c12e3165ae8bc69c3abd8abebcf6821ad9316c1410ee",
+    "val_subset20k_users": 20000,
+    "val15k_users": 15000,
+    "val3k_users": 3000,
+    "val_full_eval_users": 66747,
+    "train_items": 11531
+  },
+  "test": {
+    "test_full_users": 66623,
+    "test_full_sha256": "69344f1ed9fa86f53eb5b323c9347cda38f958b9911876cf244ce12b77b2d2c8",
+    "test3k_sha256": "741bb773713cc1ef9ba277356e4aeea007026a826ccf0766bb89b3473171f0a4",
+    "test_full_eval_users_expanded": 66623,
+    "test_full_eval_users_same": 64947,
+    "test3k_users": 3000,
+    "trainval_items": 11718
+  },
+  "rescore_trainval_same": {
+    "users": 3000,
+    "ndcg_at_10": 0.10176853021278112,
+    "recall_at_10": 0.14511097883597884,
+    "recall_old_at_10": 0.143666002172697,
+    "precision_at_10": 0.0334,
+    "map_at_10": 0.0687372498845217,
+    "hit_rate_at_10": 0.27266666666666667,
+    "coverage_at_10": 0.12331455879842977,
+    "novelty_at_10": 8.222905639793035,
+    "hits": 1002
+  },
+  "rescore_trainval_expanded": {
+    "users": 3000,
+    "ndcg_at_10": 0.10053358489972061,
+    "recall_at_10": 0.14272962962962962,
+    "recall_old_at_10": 0.14119295397233558,
+    "precision_at_10": 0.0335,
+    "map_at_10": 0.06753550275048291,
+    "hit_rate_at_10": 0.273,
+    "coverage_at_10": 0.12331455879842977,
+    "novelty_at_10": 8.222905639793035,
+    "hits": 1005
+  },
+  "topk_vs_rank_items": {
+    "identical_first10": true,
+    "users": 3000,
+    "tie_fallbacks": 0,
+    "rank_items_seconds": 1.073218800000177,
+    "vectorised_seconds": 0.3819736000004923
+  },
+  "seconds": 25.918418499997642
+}

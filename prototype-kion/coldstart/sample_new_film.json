@@ -1,0 +1,12 @@
+{
+  "item_id": 900001,
+  "title": "Shang-Chi and the Legend of the Ten Rings",
+  "year": 2021,
+  "age_rating": 16,
+  "genres": ["action", "adventure", "fantasy"],
+  "countries": ["USA"],
+  "directors": ["Destin Daniel Cretton"],
+  "actors": ["Simu Liu", "Awkwafina", "Tony Leung", "Michelle Yeoh", "Meng'er Zhang"],
+  "keywords": ["superhero", "comic book", "martial arts", "marvel cinematic universe", "marvel comics", "hero", "father-son relationship", "secret society"],
+  "description": "Demo record written for this project (not from Kion). A young man who left his past behind is pulled back into the secret organisation led by his father. He must face the family he ran from and learn to control an ancient power in a new chapter of the Marvel superhero universe."
+}

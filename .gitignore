@@ -57,3 +57,10 @@ roadmap-giai-doan-1/build/
 .DS_Store
 Thumbs.db
 .claude/
+
+# ---- Bổ sung 13/12: bí mật cục bộ & trạng thái chạy dở ----
+.neo4j-coldstart-password
+prototype-kion/results/mult_vae_tuning/optuna.db
+prototype-kion/results/mult_vae_tuning/STOP
+prototype-kion/results/mult_vae_tuning/heartbeat.json
+prototype-kion/results/**/run*.err.log

@@ -1,0 +1,13 @@
+# CPU-only environment for prototype-kion/coldstart (install torch first from the CPU index):
+#   python -m venv .venv-coldstart
+#   .venv-coldstart\Scripts\python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+#   .venv-coldstart\Scripts\python -m pip install -r prototype-kion\coldstart\requirements-coldstart.txt
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+scikit-learn>=1.4
+lightgbm>=4.3
+sentence-transformers>=3.0
+neo4j>=5.20
+streamlit>=1.35
+tqdm

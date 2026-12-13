@@ -1,0 +1,31 @@
+2026-12-11 01:24:16 ladder run (pid 20272)
+2026-12-11 01:24:16 E2: start (eSASRec base: LiGR, sampled softmax 256, d256, 2x2, len 50)
+  cutoff: 2021-08-05
+  train_events: 3341444
+  train_users: 645560
+  train_items: 11531
+  max_train_datetime: 2021-08-04 00:10:42
+  pop7_window: [2021-07-29, 2021-08-05)
+  pop7_events: 285910
+  pop7_nonzero_items: 5815
+  val3k_users: 3000
+  val3k_positives: 10431
+  val3k_sha256: 4b36c5f3767f6989dd6b1a2d89b28c6fd61c1d78070117b4446389fd9af12046
+  val_full_users: 66747
+  val_full_positives: 220684
+  val_full_sha256: 62c3145fd475ed164747c12e3165ae8bc69c3abd8abebcf6821ad9316c1410ee
+  load_seconds: 6.9
+[E2] resumed from epoch 4
+[E2] epoch 5/40 | loss 2.6537 | val_full NDCG@10 0.12140 val3k NDCG@10 0.12603 (recall 0.1679) | best epoch 4 (0.12492) | VRAM peak 1548 MiB | fit 379s (3139 steps, 121 ms/step)
+[E2] epoch 6/40 | loss 2.6356 | val_full NDCG@10 0.12272 val3k NDCG@10 0.12761 (recall 0.1698) | best epoch 4 (0.12492) | VRAM peak 1548 MiB | fit 1424s (3139 steps, 454 ms/step)
+[E2] epoch 7/40 | loss 2.6206 | val_full NDCG@10 0.12491 val3k NDCG@10 0.13040 (recall 0.1733) | best epoch 4 (0.12492) | VRAM peak 1548 MiB | fit 1432s (3139 steps, 456 ms/step)
+[E2] epoch 8/40 | loss 2.6064 | val_full NDCG@10 0.12207 val3k NDCG@10 0.12476 (recall 0.1685) | best epoch 4 (0.12492) | VRAM peak 1548 MiB | fit 1432s (3139 steps, 456 ms/step)
+[E2] epoch 9/40 | loss 2.5943 | val_full NDCG@10 0.12349 val3k NDCG@10 0.12612 (recall 0.1715) | best epoch 4 (0.12492) | VRAM peak 1548 MiB | fit 1433s (3139 steps, 456 ms/step)
+2026-12-11 03:11:14 E2: done | best val_full NDCG@10 0.12492 (val3k 0.12882) at epoch 4 of 9 | 147.8 min
+2026-12-11 03:11:14 E2: KEPT; current best = E2
+2026-12-11 03:11:14 E3a: start (loss = full softmax)
+[E3a] epoch 1/40 | loss 6.6433 | val_full NDCG@10 0.12243 val3k NDCG@10 0.12626 (recall 0.1677) | best epoch 1 (0.12243) | VRAM peak 1990 MiB | fit 1821s (3139 steps, 580 ms/step)
+[E3a] epoch 2/40 | loss 6.4175 | val_full NDCG@10 0.12106 val3k NDCG@10 0.12130 (recall 0.1665) | best epoch 1 (0.12243) | VRAM peak 1990 MiB | fit 1820s (3139 steps, 580 ms/step)
+[E3a] epoch 3/40 | loss 6.3622 | val_full NDCG@10 0.12372 val3k NDCG@10 0.12713 (recall 0.1703) | best epoch 3 (0.12372) | VRAM peak 1990 MiB | fit 1820s (3139 steps, 580 ms/step)
+[E3a] epoch 4/40 | loss 6.3296 | val_full NDCG@10 0.12440 val3k NDCG@10 0.12623 (recall 0.1703) | best epoch 4 (0.12440) | VRAM peak 1990 MiB | fit 819s (3139 steps, 261 ms/step)
+[E3a] epoch 5/40 | loss 6.3059 | val_full NDCG@10 0.12241 val3k NDCG@10 0.12445 (recall 0.1694) | best epoch 4 (0.12440) | VRAM peak 1990 MiB | fit 1820s (3139 steps, 580 ms/step)

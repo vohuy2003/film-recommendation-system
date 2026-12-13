@@ -1,0 +1,8 @@
+2026-12-11 22:10:13 loading < 2021-08-15 data and test cohorts
+2026-12-11 22:10:47 data: 3762316 events, 11718 films, cohorts {'test3k': {'users': 3000, 'label_positives_before_seen_filter': 9326}, 'test_full': {'users': 66623, 'label_positives_before_seen_filter': 205292}}
+2026-12-11 22:11:16 baselines: pop7_test3k NDCG@10 0.10638, pop7_test_full NDCG@10 0.10480, mult_vae_trainval_test3k NDCG@10 0.10053
+2026-12-11 22:11:16 seed 42: train 1 epochs on < 2021-08-15
+2026-12-11 22:16:50 seed 42: test3k NDCG@10 0.10424 | test_full NDCG@10 0.09750
+2026-12-11 22:16:52 seed 43: train 1 epochs on < 2021-08-15
+2026-12-11 22:22:30 seed 43: test3k NDCG@10 0.10224 | test_full NDCG@10 0.09649
+2026-12-11 22:22:40 final finished: results.json and SUMMARY.md written

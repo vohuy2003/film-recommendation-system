@@ -1,0 +1,93 @@
+{
+  "name": "final_s43",
+  "config": {
+    "n_factors": 256,
+    "n_blocks": 2,
+    "n_heads": 2,
+    "dropout_rate": 0.1,
+    "session_max_len": 50,
+    "lr": 0.001,
+    "batch_size": 128,
+    "loss": "sampled_softmax",
+    "n_negatives": 1024,
+    "gbce_t": 0.2,
+    "layers": "ligr",
+    "use_key_padding_mask": true,
+    "train_min_user_interactions": 2,
+    "epochs": 6,
+    "max_steps_per_epoch": null,
+    "seed": 43,
+    "cutoff": "final",
+    "validate": false,
+    "select_cohort": "val3k",
+    "eval_batch_size": 512,
+    "similarity": "matmul_gather",
+    "patience": null,
+    "log_cohorts": "",
+    "item_features": false,
+    "min_watched_pct": null
+  },
+  "best": null,
+  "epochs": [
+    {
+      "epoch": 1,
+      "steps": 3456,
+      "loss": 4.240006923675537,
+      "fit_seconds": 1001.1,
+      "seconds_per_step": 0.28966920439814803,
+      "train_peak_reserved_mib": 1686.0,
+      "train_peak_allocated_mib": 1596.8,
+      "peak_reserved_mib": 1686.0
+    },
+    {
+      "epoch": 2,
+      "steps": 3456,
+      "loss": 4.035170078277588,
+      "fit_seconds": 673.85,
+      "seconds_per_step": 0.19498115274884234,
+      "train_peak_reserved_mib": 1766.0,
+      "train_peak_allocated_mib": 1597.1,
+      "peak_reserved_mib": 1766.0
+    },
+    {
+      "epoch": 3,
+      "steps": 3456,
+      "loss": 3.985065460205078,
+      "fit_seconds": 783.78,
+      "seconds_per_step": 0.22678927123842596,
+      "train_peak_reserved_mib": 1766.0,
+      "train_peak_allocated_mib": 1597.1,
+      "peak_reserved_mib": 1766.0
+    },
+    {
+      "epoch": 4,
+      "steps": 3456,
+      "loss": 3.953742265701294,
+      "fit_seconds": 785.16,
+      "seconds_per_step": 0.2271871697337965,
+      "train_peak_reserved_mib": 1766.0,
+      "train_peak_allocated_mib": 1597.1,
+      "peak_reserved_mib": 1766.0
+    },
+    {
+      "epoch": 5,
+      "steps": 3456,
+      "loss": 3.933243989944458,
+      "fit_seconds": 775.77,
+      "seconds_per_step": 0.22447179742476867,
+      "train_peak_reserved_mib": 1766.0,
+      "train_peak_allocated_mib": 1597.1,
+      "peak_reserved_mib": 1766.0
+    },
+    {
+      "epoch": 6,
+      "steps": 3456,
+      "loss": 3.9167428016662598,
+      "fit_seconds": 784.77,
+      "seconds_per_step": 0.2270737036168979,
+      "train_peak_reserved_mib": 1766.0,
+      "train_peak_allocated_mib": 1597.1,
+      "peak_reserved_mib": 1766.0
+    }
+  ]
+}

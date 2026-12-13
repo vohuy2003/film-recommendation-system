@@ -1,0 +1,58 @@
+{
+  "training": [
+    {
+      "hidden": 200,
+      "batch": 128,
+      "seconds_per_step": 0.0067867770000020755,
+      "steps_per_epoch": 5044,
+      "epoch_seconds": 34.23250318801047,
+      "vram_mib": 159.384765625
+    },
+    {
+      "hidden": 200,
+      "batch": 1024,
+      "seconds_per_step": 0.03136108800000329,
+      "steps_per_epoch": 631,
+      "epoch_seconds": 19.788846528002075,
+      "vram_mib": 351.18359375
+    },
+    {
+      "hidden": 1000,
+      "batch": 128,
+      "seconds_per_step": 0.017762313000002906,
+      "steps_per_epoch": 5044,
+      "epoch_seconds": 89.59310677201465,
+      "vram_mib": 513.712890625
+    },
+    {
+      "hidden": 1000,
+      "batch": 1024,
+      "seconds_per_step": 0.08191738699999859,
+      "steps_per_epoch": 631,
+      "epoch_seconds": 51.689871196999114,
+      "vram_mib": 570.3837890625
+    }
+  ],
+  "scoring": {
+    "ndcg_only_val_subset20k_seconds": 0.8001502999995864,
+    "ndcg_only_val_full_seconds": 2.3516614999998637,
+    "all_metrics_val_full_seconds": 3.055071599999792
+  },
+  "bench_steps": 100,
+  "environment": {
+    "python": "3.13.16",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "torch": "2.11.0+cu128",
+    "os": "Windows-11-10.0.22000-SP0",
+    "device": "cuda",
+    "cpu": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "cuda_runtime": "12.8",
+    "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+    "threads": 3,
+    "argv": [
+      "mult_vae_tune.py",
+      "bench"
+    ]
+  }
+}

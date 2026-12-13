@@ -1,0 +1,21 @@
+2026-12-11 22:23:17 waiting for the ladder to finish
+2026-12-12 06:45:16 ladder not finished and not running (stopped?) - final runs not started
+2026-12-12 15:41:45 waiting for the ladder to finish
+2026-12-12 16:48:04 loading < 2021-08-15 data and test cohorts
+2026-12-12 16:48:24 data: 3762316 events, 11718 films, cohorts {'test3k': {'users': 3000, 'label_positives_before_seen_filter': 9326}, 'test_full': {'users': 66623, 'label_positives_before_seen_filter': 205292}}
+2026-12-12 16:48:43 baselines: pop7_test3k NDCG@10 0.10638, pop7_test_full NDCG@10 0.10480, mult_vae_trainval_test3k NDCG@10 0.10053
+2026-12-12 16:48:43 seed 42: train 6 epochs on < 2021-08-15
+2026-12-12 18:16:23 seed 42: test3k NDCG@10 0.12791 | test_full NDCG@10 0.12194
+2026-12-12 18:16:23 seed 43: train 6 epochs on < 2021-08-15
+2026-12-12 18:33:38 seed 43: stopped (stop file STOP); rerun to resume
+2026-12-12 21:45:56 loading < 2021-08-15 data and test cohorts
+2026-12-12 21:46:17 data: 3762316 events, 11718 films, cohorts {'test3k': {'users': 3000, 'label_positives_before_seen_filter': 9326}, 'test_full': {'users': 66623, 'label_positives_before_seen_filter': 205292}}
+2026-12-12 21:46:18 seed 43: train 6 epochs on < 2021-08-15
+2026-12-12 22:51:02 seed 43: test3k NDCG@10 0.12379 | test_full NDCG@10 0.12109
+2026-12-12 22:51:02 seed 44: train 6 epochs on < 2021-08-15
+2026-12-13 00:09:53 seed 44: test3k NDCG@10 0.12412 | test_full NDCG@10 0.12263
+2026-12-13 00:09:53 seed 45: train 6 epochs on < 2021-08-15
+2026-12-13 01:29:40 seed 45: test3k NDCG@10 0.12545 | test_full NDCG@10 0.12328
+2026-12-13 01:29:40 seed 46: train 6 epochs on < 2021-08-15
+2026-12-13 02:46:19 seed 46: test3k NDCG@10 0.12551 | test_full NDCG@10 0.12397
+2026-12-13 02:46:26 final finished: results.json and SUMMARY.md written

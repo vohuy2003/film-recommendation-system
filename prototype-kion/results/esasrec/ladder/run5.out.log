@@ -1,0 +1,40 @@
+2026-12-11 15:40:06 ladder run (pid 9884)
+2026-12-11 15:40:06 E3b: start (loss = gBCE t=0.75, 256 neg)
+  cutoff: 2021-08-05
+  train_events: 3341444
+  train_users: 645560
+  train_items: 11531
+  max_train_datetime: 2021-08-04 00:10:42
+  pop7_window: [2021-07-29, 2021-08-05)
+  pop7_events: 285910
+  pop7_nonzero_items: 5815
+  val3k_users: 3000
+  val3k_positives: 10431
+  val3k_sha256: 4b36c5f3767f6989dd6b1a2d89b28c6fd61c1d78070117b4446389fd9af12046
+  val_full_users: 66747
+  val_full_positives: 220684
+  val_full_sha256: 62c3145fd475ed164747c12e3165ae8bc69c3abd8abebcf6821ad9316c1410ee
+  load_seconds: 6.7
+[E3b] resumed from epoch 1
+[E3b] epoch 2/40 | loss 0.0052 | val_full NDCG@10 0.12284 val3k NDCG@10 0.12740 (recall 0.1693) | best epoch 2 (0.12284) | VRAM peak 1542 MiB | fit 367s (3139 steps, 117 ms/step)
+[E3b] epoch 3/40 | loss 0.0051 | val_full NDCG@10 0.12526 val3k NDCG@10 0.12818 (recall 0.1733) | best epoch 3 (0.12526) | VRAM peak 1542 MiB | fit 456s (3139 steps, 145 ms/step)
+[E3b] epoch 4/40 | loss 0.0051 | val_full NDCG@10 0.12331 val3k NDCG@10 0.12802 (recall 0.1707) | best epoch 3 (0.12526) | VRAM peak 1542 MiB | fit 496s (3139 steps, 158 ms/step)
+[E3b] epoch 5/40 | loss 0.0050 | val_full NDCG@10 0.12178 val3k NDCG@10 0.12497 (recall 0.1690) | best epoch 3 (0.12526) | VRAM peak 1542 MiB | fit 506s (3139 steps, 161 ms/step)
+[E3b] epoch 6/40 | loss 0.0050 | val_full NDCG@10 0.12285 val3k NDCG@10 0.12976 (recall 0.1700) | best epoch 3 (0.12526) | VRAM peak 1542 MiB | fit 514s (3139 steps, 164 ms/step)
+[E3b] epoch 7/40 | loss 0.0050 | val_full NDCG@10 0.12558 val3k NDCG@10 0.13154 (recall 0.1732) | best epoch 7 (0.12558) | VRAM peak 1542 MiB | fit 520s (3139 steps, 166 ms/step)
+[E3b] epoch 8/40 | loss 0.0050 | val_full NDCG@10 0.12155 val3k NDCG@10 0.12711 (recall 0.1676) | best epoch 7 (0.12558) | VRAM peak 1542 MiB | fit 517s (3139 steps, 165 ms/step)
+[E3b] epoch 9/40 | loss 0.0050 | val_full NDCG@10 0.12324 val3k NDCG@10 0.12629 (recall 0.1704) | best epoch 7 (0.12558) | VRAM peak 1542 MiB | fit 521s (3139 steps, 166 ms/step)
+[E3b] epoch 10/40 | loss 0.0050 | val_full NDCG@10 0.12198 val3k NDCG@10 0.12456 (recall 0.1704) | best epoch 7 (0.12558) | VRAM peak 1542 MiB | fit 527s (3139 steps, 168 ms/step)
+[E3b] epoch 11/40 | loss 0.0050 | val_full NDCG@10 0.12223 val3k NDCG@10 0.12644 (recall 0.1689) | best epoch 7 (0.12558) | VRAM peak 1542 MiB | fit 534s (3139 steps, 170 ms/step)
+[E3b] epoch 12/40 | loss 0.0049 | val_full NDCG@10 0.12413 val3k NDCG@10 0.12681 (recall 0.1699) | best epoch 7 (0.12558) | VRAM peak 1542 MiB | fit 528s (3139 steps, 168 ms/step)
+2026-12-11 17:17:46 E3b: done | best val_full NDCG@10 0.12558 (val3k 0.13154) at epoch 7 of 12 | 105.8 min
+2026-12-11 17:17:53 E3b: not kept (gain +0.00066, CI -0.00016..+0.00148 vs E2); current best = E2
+2026-12-11 17:17:53 E3c: start (sampled softmax, 1024 negatives)
+[E3c] epoch 1/40 | loss 4.2629 | val_full NDCG@10 0.12145 val3k NDCG@10 0.12851 (recall 0.1676) | best epoch 1 (0.12145) | VRAM peak 1772 MiB | fit 632s (3139 steps, 201 ms/step)
+[E3c] epoch 2/40 | loss 4.0427 | val_full NDCG@10 0.12078 val3k NDCG@10 0.12490 (recall 0.1653) | best epoch 1 (0.12145) | VRAM peak 1772 MiB | fit 616s (3139 steps, 196 ms/step)
+[E3c] epoch 3/40 | loss 3.9901 | val_full NDCG@10 0.12431 val3k NDCG@10 0.12758 (recall 0.1707) | best epoch 3 (0.12431) | VRAM peak 1772 MiB | fit 601s (3139 steps, 191 ms/step)
+[E3c] epoch 4/40 | loss 3.9571 | val_full NDCG@10 0.12325 val3k NDCG@10 0.12763 (recall 0.1686) | best epoch 3 (0.12431) | VRAM peak 1772 MiB | fit 738s (3139 steps, 235 ms/step)
+[E3c] epoch 5/40 | loss 3.9340 | val_full NDCG@10 0.12331 val3k NDCG@10 0.12674 (recall 0.1694) | best epoch 3 (0.12431) | VRAM peak 1772 MiB | fit 906s (3139 steps, 289 ms/step)
+[E3c] epoch 6/40 | loss 3.9142 | val_full NDCG@10 0.12606 val3k NDCG@10 0.13011 (recall 0.1740) | best epoch 6 (0.12606) | VRAM peak 1772 MiB | fit 956s (3139 steps, 305 ms/step)
+[E3c] stopped cleanly: stop file STOP. Run again with the same --out to resume.
+2026-12-11 18:35:42 E3c: stopped (stop file STOP); rerun the ladder to resume
