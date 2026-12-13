@@ -64,3 +64,11 @@ prototype-kion/results/mult_vae_tuning/optuna.db
 prototype-kion/results/mult_vae_tuning/STOP
 prototype-kion/results/mult_vae_tuning/heartbeat.json
 prototype-kion/results/**/run*.err.log
+
+# ---- Chưa phải bản cuối / ghi chú nội bộ ----
+HANDOFF.md
+HANDOFF_CLAUDE.md
+do-an-tot-nghiep-tu-van.pdf
+do-an-tot-nghiep-tu-van.tex
+prototype-kion/results/coldstart/demo/
+!prototype-kion/results/coldstart/demo/personas.json
