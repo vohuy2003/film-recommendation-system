@@ -1,0 +1,44 @@
+{
+  "winner": "optuna_trial_040",
+  "params": {
+    "hidden": 400,
+    "latent": 200,
+    "dropout": 0.7,
+    "beta_cap": 0.1,
+    "batch_size": 1024,
+    "weight_decay": 0.0,
+    "warmup_epochs": 10,
+    "learning_rate": 0.001226200405024534
+  },
+  "final_epochs": 10,
+  "selection": "max mean val_full NDCG@10 over seeds 42-44 (ties within 0.0005 -> cheaper config)",
+  "confirm_mean_val_full_ndcg": 0.10328892761033534,
+  "confirm_std_val_full_ndcg": 0.0007087392216610656,
+  "confirm_best_epochs": {
+    "42": 16,
+    "43": 7,
+    "44": 10
+  },
+  "seeds_final": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "max_epochs": 60,
+  "patience": 5,
+  "eval_batch_size": 512,
+  "hashes": {
+    "dataset_sha256": "fddc5b2215bfff49bcfa21e464441f1fc6dc30f8f4afe41d3f23bf3fc45f3542",
+    "val_full_user_sha256": "62c3145fd475ed164747c12e3165ae8bc69c3abd8abebcf6821ad9316c1410ee",
+    "catalog_sha256": "4024a2f9aabec92ad100be9008092e334bdcdda0909caedd689124402727e874",
+    "confirm_checkpoints_sha256": {
+      "42": "d0085dc8b8b8fea1d53377893c4fa7604ead820c955dcfbc9d8f8780b7bbbdf2",
+      "43": "9819699bcd17a591fb63f205addb22bf33514348272f41a6f53ce46be827df11",
+      "44": "a18dc4de543c2b474c58fe81cd75c83171c6917606aec339b0e6b7ccad9c3687"
+    }
+  },
+  "frozen_at": "2026-12-14T22:45:55",
+  "config_sha256": "fc78ceba6476a219dc0c95e5f84cb16e02056123eee75d076691ee73679bd133"
+}

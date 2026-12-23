@@ -1,0 +1,130 @@
+{
+ "config": "ease_hot",
+ "spec": {
+  "base": {
+   "mode": "a",
+   "h": 5,
+   "wmin": 0.05,
+   "win": null,
+   "train": true,
+   "hist": false,
+   "lam_abs": 150.0,
+   "lam_rel": 10.096187537577908,
+   "ndcg_val_full": 0.1262667336371204,
+   "note": "lambda plateau 300-410 (0.12627/0.12626); smaller lambda chosen; fold B checked at lam_rel from lam=205",
+   "alpha": 0.75,
+   "pct": "lin_0.5",
+   "pct_use": "hist"
+  },
+  "future": {
+   "delta": 7,
+   "lam_rel": 7.0,
+   "lam_abs": 1854.8901222790737,
+   "mix": 0.25
+  },
+  "hot": {
+   "window": 3,
+   "func": "rank",
+   "norm": "max",
+   "w": 0.7
+  },
+  "note": "hot blend did NOT pass the CI rule on the final base (val_full +0.00003, CI [-0.0001,+0.00016]; fold B -0.00005); locked as the plan's 'EASE+hot' ensemble variant only"
+ },
+ "metrics": {
+  "test3k": {
+   "expanded": {
+    "users": 3000,
+    "ndcg_at_10": 0.12785415905833689,
+    "recall_at_10": 0.180346164021164,
+    "recall_old_at_10": 0.17868545136205882,
+    "precision_at_10": 0.042133333333333335,
+    "map_at_10": 0.08701415128705803,
+    "hit_rate_at_10": 0.3383333333333333,
+    "coverage_at_10": 0.060249189281447346,
+    "novelty_at_10": 8.260862802459325,
+    "hits": 1264
+   },
+   "same": {
+    "users": 3000,
+    "ndcg_at_10": 0.12772853798571673,
+    "recall_at_10": 0.18033333333333335,
+    "recall_old_at_10": 0.17884850224208285,
+    "precision_at_10": 0.04086666666666667,
+    "map_at_10": 0.08776257737045436,
+    "hit_rate_at_10": 0.3293333333333333,
+    "coverage_at_10": 0.060249189281447346,
+    "novelty_at_10": 8.260862802459325,
+    "hits": 1226
+   }
+  },
+  "test_full": {
+   "expanded": {
+    "users": 66623,
+    "ndcg_at_10": 0.1239741254574385,
+    "recall_at_10": 0.17639550929668454,
+    "recall_old_at_10": 0.17472808689303826,
+    "precision_at_10": 0.04198850246911727,
+    "map_at_10": 0.08252981221407504,
+    "hit_rate_at_10": 0.33186737312939973,
+    "coverage_at_10": 0.1650452295613586,
+    "novelty_at_10": 8.263797392460681,
+    "hits": 27974
+   },
+   "same": {
+    "users": 64947,
+    "ndcg_at_10": 0.12628662577155222,
+    "recall_at_10": 0.17911538248158876,
+    "recall_old_at_10": 0.17759087601410817,
+    "precision_at_10": 0.04148151569741482,
+    "map_at_10": 0.08512202084593712,
+    "hit_rate_at_10": 0.32948404083329486,
+    "coverage_at_10": 0.16222904932582352,
+    "novelty_at_10": 8.26474204250215,
+    "hits": 26941
+   }
+  }
+ },
+ "vs_mult_vae": {
+  "mult_vae_old_seed42": {
+   "mean_diff_ndcg": 0.028661387008695985,
+   "ci95": [
+    0.027315033442616,
+    0.030037401141855057
+   ],
+   "wilcoxon_p": 0.0,
+   "users": 66623,
+   "ci_excludes_zero": true
+  },
+  "mult_vae_old_seed42_3k": {
+   "mean_diff_ndcg": 0.027320574164390564,
+   "ci95": [
+    0.020648524026510615,
+    0.03376027734521776
+   ],
+   "wilcoxon_p": 8.881301114713366e-16,
+   "users": 3000,
+   "ci_excludes_zero": true
+  },
+  "mult_vae_tuned_5seed_mean": {
+   "mean_diff_ndcg": 0.025781470028775223,
+   "ci95": [
+    0.024535246026712806,
+    0.026998704513258538
+   ],
+   "wilcoxon_p": 4.811986363885737e-300,
+   "users": 66623,
+   "ci_excludes_zero": true
+  },
+  "mult_vae_tuned_5seed_mean_3k": {
+   "mean_diff_ndcg": 0.02518074122965336,
+   "ci95": [
+    0.018928270659608146,
+    0.0313843684054911
+   ],
+   "wilcoxon_p": 1.2578294843621419e-12,
+   "users": 3000,
+   "ci_excludes_zero": true
+  }
+ },
+ "lam_base": 150.0
+}

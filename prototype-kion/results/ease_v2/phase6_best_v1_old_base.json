@@ -1,0 +1,61 @@
+{
+ "best": {
+  "window": 3,
+  "func": "sqrt",
+  "norm": "max",
+  "w": 0.2,
+  "ndcg_val15k": 0.13045931746093514,
+  "ndcg_g0": 0.14347957461589522,
+  "ndcg_g1": 0.1355454867280011,
+  "ndcg_g2": 0.11781109360077288
+ },
+ "plain_same_norm": {
+  "window": null,
+  "func": null,
+  "norm": "max",
+  "w": 0.0,
+  "ndcg_val15k": 0.12988539895699713,
+  "ndcg_g0": 0.1402386588874464,
+  "ndcg_g1": 0.13538978836352664,
+  "ndcg_g2": 0.11889611284311588
+ },
+ "w_by_group": [
+  0.7,
+  0.1,
+  0.0
+ ],
+ "groups": [
+  [
+   0,
+   5
+  ],
+  [
+   6,
+   10
+  ],
+  [
+   11,
+   1000000000
+  ]
+ ],
+ "spec": {
+  "base": {
+   "mode": "a",
+   "h": 5,
+   "wmin": 0.05,
+   "win": null,
+   "train": true,
+   "hist": false,
+   "lam_abs": 300.0,
+   "lam_rel": 20.192375075155816,
+   "ndcg_val_full": 0.1262667336371204,
+   "note": "lambda plateau 300-410 (0.12627/0.12626); smaller lambda chosen; fold B checked at lam_rel from lam=205"
+  },
+  "future": {
+   "delta": 7,
+   "lam_rel": 20.0,
+   "lam_abs": 5299.686063654497,
+   "mix": 0.25
+  }
+ }
+}

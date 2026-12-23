@@ -1,0 +1,36 @@
+{
+ "name": "ease_hot",
+ "spec": {
+  "base": {
+   "mode": "a",
+   "h": 5,
+   "wmin": 0.05,
+   "win": null,
+   "train": true,
+   "hist": false,
+   "lam_abs": 150.0,
+   "lam_rel": 10.096187537577908,
+   "ndcg_val_full": 0.1262667336371204,
+   "note": "lambda plateau 300-410 (0.12627/0.12626); smaller lambda chosen; fold B checked at lam_rel from lam=205",
+   "alpha": 0.75,
+   "pct": "lin_0.5",
+   "pct_use": "hist"
+  },
+  "future": {
+   "delta": 7,
+   "lam_rel": 7.0,
+   "lam_abs": 1854.8901222790737,
+   "mix": 0.25
+  },
+  "hot": {
+   "window": 3,
+   "func": "rank",
+   "norm": "max",
+   "w": 0.7
+  },
+  "note": "hot blend did NOT pass the CI rule on the final base (val_full +0.00003, CI [-0.0001,+0.00016]; fold B -0.00005); locked as the plan's 'EASE+hot' ensemble variant only"
+ },
+ "protocol": "docs/GIAO_THUC_CHAM_DIEM.md",
+ "frozen_at": "2026-12-16T01:30:44",
+ "config_sha256": "a42ae690bec8bf63e3ba21552e91990402ce3e3a6adaad9efb72006f2d5d417a"
+}

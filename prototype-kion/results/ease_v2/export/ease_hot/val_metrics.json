@@ -1,0 +1,45 @@
+{
+ "val_full": {
+  "users": 66747,
+  "ndcg_at_10": 0.13243057787321247,
+  "recall_at_10": 0.18397768189331856,
+  "recall_old_at_10": 0.18178222724363158,
+  "precision_at_10": 0.04486643594468665,
+  "map_at_10": 0.0892425776764207,
+  "hit_rate_at_10": 0.3478058938978531,
+  "coverage_at_10": 0.16390599254184374,
+  "novelty_at_10": 8.066708499659054,
+  "hits": 29947
+ },
+ "config": "ease_hot",
+ "spec": {
+  "base": {
+   "mode": "a",
+   "h": 5,
+   "wmin": 0.05,
+   "win": null,
+   "train": true,
+   "hist": false,
+   "lam_abs": 150.0,
+   "lam_rel": 10.096187537577908,
+   "ndcg_val_full": 0.1262667336371204,
+   "note": "lambda plateau 300-410 (0.12627/0.12626); smaller lambda chosen; fold B checked at lam_rel from lam=205",
+   "alpha": 0.75,
+   "pct": "lin_0.5",
+   "pct_use": "hist"
+  },
+  "future": {
+   "delta": 7,
+   "lam_rel": 7.0,
+   "lam_abs": 1854.8901222790737,
+   "mix": 0.25
+  },
+  "hot": {
+   "window": 3,
+   "func": "rank",
+   "norm": "max",
+   "w": 0.7
+  },
+  "note": "hot blend did NOT pass the CI rule on the final base (val_full +0.00003, CI [-0.0001,+0.00016]; fold B -0.00005); locked as the plan's 'EASE+hot' ensemble variant only"
+ }
+}

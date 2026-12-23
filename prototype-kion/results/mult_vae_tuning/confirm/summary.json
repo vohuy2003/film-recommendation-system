@@ -1,0 +1,114 @@
+{
+  "winner": "optuna_trial_040",
+  "tie_margin": 0.0005,
+  "candidates": {
+    "optuna_trial_040": {
+      "params": {
+        "hidden": 400,
+        "latent": 200,
+        "dropout": 0.7,
+        "beta_cap": 0.1,
+        "batch_size": 1024,
+        "weight_decay": 0.0,
+        "warmup_epochs": 10,
+        "learning_rate": 0.001226200405024534
+      },
+      "best_epochs": {
+        "42": 16,
+        "43": 7,
+        "44": 10
+      },
+      "ndcg_by_seed": {
+        "42": 0.10319134725856051,
+        "43": 0.1024738164708564,
+        "44": 0.10420161910158912
+      },
+      "mean_ndcg": 0.10328892761033534,
+      "std_ndcg": 0.0007087392216610656,
+      "median_best_epoch": 10,
+      "seconds_per_epoch": 30.499828911110857,
+      "cost_seconds": 304.9982891111086
+    },
+    "optuna_trial_012": {
+      "params": {
+        "hidden": 1000,
+        "latent": 200,
+        "dropout": 0.5,
+        "beta_cap": 0.2,
+        "batch_size": 512,
+        "weight_decay": 1e-06,
+        "warmup_epochs": 10,
+        "learning_rate": 0.0015031246040014062
+      },
+      "best_epochs": {
+        "42": 8,
+        "43": 7,
+        "44": 19
+      },
+      "ndcg_by_seed": {
+        "42": 0.10303022222700484,
+        "43": 0.10154420550192807,
+        "44": 0.10209837141764544
+      },
+      "mean_ndcg": 0.10222426638219279,
+      "std_ndcg": 0.0006131604376103391,
+      "median_best_epoch": 8,
+      "seconds_per_epoch": 63.73670343499946,
+      "cost_seconds": 509.8936274799957
+    },
+    "optuna_trial_031": {
+      "params": {
+        "hidden": 400,
+        "latent": 200,
+        "dropout": 0.7,
+        "beta_cap": 0.1,
+        "batch_size": 1024,
+        "weight_decay": 1e-06,
+        "warmup_epochs": 10,
+        "learning_rate": 0.0019449403023005987
+      },
+      "best_epochs": {
+        "42": 8,
+        "43": 7,
+        "44": 10
+      },
+      "ndcg_by_seed": {
+        "42": 0.10312528764509732,
+        "43": 0.1023244844115541,
+        "44": 0.10253678039507773
+      },
+      "mean_ndcg": 0.10266218415057639,
+      "std_ndcg": 0.000338738868090837,
+      "median_best_epoch": 8,
+      "seconds_per_epoch": 28.979592713333435,
+      "cost_seconds": 231.83674170666748
+    },
+    "old_config": {
+      "params": {
+        "hidden": 200,
+        "latent": 64,
+        "dropout": 0.5,
+        "batch_size": 512,
+        "learning_rate": 0.001,
+        "beta_cap": 0.2,
+        "warmup_epochs": 3,
+        "weight_decay": 0.0
+      },
+      "best_epochs": {
+        "42": 9,
+        "43": 12,
+        "44": 9
+      },
+      "ndcg_by_seed": {
+        "42": 0.09890977533706123,
+        "43": 0.0993093175651543,
+        "44": 0.09865935307048251
+      },
+      "mean_ndcg": 0.09895948199089935,
+      "std_ndcg": 0.00026766462181907993,
+      "median_best_epoch": 9,
+      "seconds_per_epoch": 23.260969550700295,
+      "cost_seconds": 209.34872595630264
+    }
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "kind": "tuned",
+  "seed": 45,
+  "params": {
+    "hidden": 400,
+    "latent": 200,
+    "dropout": 0.7,
+    "beta_cap": 0.1,
+    "batch_size": 1024,
+    "weight_decay": 0.0,
+    "warmup_epochs": 10,
+    "learning_rate": 0.001226200405024534
+  },
+  "epochs": 10,
+  "config": {
+    "hidden": 400,
+    "latent": 200,
+    "dropout": 0.7,
+    "batch_size": 1024,
+    "eval_batch_size": 512,
+    "learning_rate": 0.001226200405024534,
+    "beta_cap": 0.1,
+    "warmup_steps": 6900,
+    "max_epochs": 10,
+    "patience": 5,
+    "seed": 45
+  },
+  "final_config_sha256": "fc78ceba6476a219dc0c95e5f84cb16e02056123eee75d076691ee73679bd133",
+  "checkpoint_sha256": "28208d9c00e3c2bf2d2fbe025f25f7b0d68266b6f52d40b9ba05970a1041e6b8",
+  "files_sha256": {
+    "test3k.npz": "4c1204a62d872b4899c4db1d8fad1798a2f9951e3ff4856711ab7ffc3f64e2d8",
+    "test_full.npz": "1222a82a106189674221f19a6887669de86f2b5915a7a31aabba25b79583ed94",
+    "per_user_metrics.npz": "c022e73f7d4e510b5ab8919fdd14758cbffafc5c6f29374168bf30243151a712"
+  },
+  "test_full_sha256": "69344f1ed9fa86f53eb5b323c9347cda38f958b9911876cf244ce12b77b2d2c8",
+  "test3k_sha256": "741bb773713cc1ef9ba277356e4aeea007026a826ccf0766bb89b3473171f0a4",
+  "catalog_sha256": "c39171ea6e026c24e702d6d8ff91f0857e0949db3f1e383c105137acc3b2399e",
+  "history": [
+    {
+      "epoch": 1,
+      "optimizer_steps": 690,
+      "beta": 0.009985507246376812,
+      "loss": 36.37974548339844,
+      "reconstruction": 36.130062103271484,
+      "kl": 50.16450881958008,
+      "fit_seconds": 31.52707999999984
+    },
+    {
+      "epoch": 2,
+      "optimizer_steps": 1380,
+      "beta": 0.019985507246376814,
+      "loss": 33.41130447387695,
+      "reconstruction": 32.72636032104492,
+      "kl": 46.26070022583008,
+      "fit_seconds": 31.27880170000026
+    },
+    {
+      "epoch": 3,
+      "optimizer_steps": 2070,
+      "beta": 0.029985507246376816,
+      "loss": 32.96590805053711,
+      "reconstruction": 32.014949798583984,
+      "kl": 38.29178237915039,
+      "fit_seconds": 32.58046550000017
+    },
+    {
+      "epoch": 4,
+      "optimizer_steps": 2760,
+      "beta": 0.03998550724637681,
+      "loss": 32.93758773803711,
+      "reconstruction": 31.795944213867188,
+      "kl": 32.744590759277344,
+      "fit_seconds": 31.478904200001125
+    },
+    {
+      "epoch": 5,
+      "optimizer_steps": 3450,
+      "beta": 0.04998550724637681,
+      "loss": 33.024959564208984,
+      "reconstruction": 31.73735809326172,
+      "kl": 28.693891525268555,
+      "fit_seconds": 32.144613300000856
+    },
+    {
+      "epoch": 6,
+      "optimizer_steps": 4140,
+      "beta": 0.059985507246376815,
+      "loss": 33.12716293334961,
+      "reconstruction": 31.727602005004883,
+      "kl": 25.496122360229492,
+      "fit_seconds": 31.430543300000863
+    },
+    {
+      "epoch": 7,
+      "optimizer_steps": 4830,
+      "beta": 0.06998550724637681,
+      "loss": 33.23533248901367,
+      "reconstruction": 31.737924575805664,
+      "kl": 23.068981170654297,
+      "fit_seconds": 31.92339879999963
+    },
+    {
+      "epoch": 8,
+      "optimizer_steps": 5520,
+      "beta": 0.07998550724637682,
+      "loss": 33.35004425048828,
+      "reconstruction": 31.76822280883789,
+      "kl": 21.11455726623535,
+      "fit_seconds": 31.743328100001236
+    },
+    {
+      "epoch": 9,
+      "optimizer_steps": 6210,
+      "beta": 0.08998550724637683,
+      "loss": 33.46824264526367,
+      "reconstruction": 31.807647705078125,
+      "kl": 19.555932998657227,
+      "fit_seconds": 30.913440100001026
+    },
+    {
+      "epoch": 10,
+      "optimizer_steps": 6900,
+      "beta": 0.09998550724637682,
+      "loss": 33.56170654296875,
+      "reconstruction": 31.835254669189453,
+      "kl": 18.187847137451172,
+      "fit_seconds": 30.86179380000067
+    }
+  ],
+  "train_seconds": 316.04521750000004,
+  "metrics": {
+    "test3k": {
+      "scoring_seconds": 0.2765875999994023,
+      "tie_fallbacks": 0,
+      "expanded": {
+        "users": 3000,
+        "ndcg_at_10": 0.10308333784560322,
+        "recall_at_10": 0.1385022486772487,
+        "recall_old_at_10": 0.13697451740191827,
+        "precision_at_10": 0.033633333333333335,
+        "map_at_10": 0.07064364208028891,
+        "hit_rate_at_10": 0.26866666666666666,
+        "coverage_at_10": 0.09950503498890596,
+        "novelty_at_10": 7.915746026080081,
+        "hits": 1009
+      },
+      "same": {
+        "users": 3000,
+        "ndcg_at_10": 0.10445755971513017,
+        "recall_at_10": 0.1413202380952381,
+        "recall_old_at_10": 0.13990291275695896,
+        "precision_at_10": 0.03356666666666667,
+        "map_at_10": 0.07186369766733854,
+        "hit_rate_at_10": 0.26866666666666666,
+        "coverage_at_10": 0.09950503498890596,
+        "novelty_at_10": 7.915746026080081,
+        "hits": 1007
+      }
+    },
+    "test_full": {
+      "scoring_seconds": 3.389942300000257,
+      "tie_fallbacks": 0,
+      "expanded": {
+        "users": 66623,
+        "ndcg_at_10": 0.09866728160918137,
+        "recall_at_10": 0.1355165371413514,
+        "recall_old_at_10": 0.13401973824223645,
+        "precision_at_10": 0.033683562733590494,
+        "map_at_10": 0.06601405363256699,
+        "hit_rate_at_10": 0.26776038305089833,
+        "coverage_at_10": 0.27427888718211296,
+        "novelty_at_10": 7.831474921583746,
+        "hits": 22441
+      },
+      "same": {
+        "users": 64947,
+        "ndcg_at_10": 0.10254224392813259,
+        "recall_at_10": 0.14161336313052328,
+        "recall_old_at_10": 0.14017169202784457,
+        "precision_at_10": 0.03445732674334458,
+        "map_at_10": 0.06902088141481783,
+        "hit_rate_at_10": 0.27399264015273994,
+        "coverage_at_10": 0.27180406212664276,
+        "novelty_at_10": 7.836845579113409,
+        "hits": 22379
+      }
+    }
+  },
+  "memory": {
+    "process_peak_rss_mib": 1503.9609375,
+    "cuda_peak_allocated_mib": 412.4560546875,
+    "cuda_peak_reserved_mib": 512.0
+  },
+  "environment": {
+    "python": "3.13.16",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "torch": "2.11.0+cu128",
+    "os": "Windows-11-10.0.22000-SP0",
+    "device": "cuda",
+    "cpu": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "cuda_runtime": "12.8",
+    "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+    "threads": 3,
+    "argv": [
+      "mult_vae_final.py",
+      "test"
+    ]
+  }
+}

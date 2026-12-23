@@ -1,0 +1,712 @@
+{
+ "users": {
+  "test_full": 66623,
+  "test3k": 3000
+ },
+ "catalog": 11718,
+ "cohort_sha256": "69344f1ed9fa86f53eb5b323c9347cda38f958b9911876cf244ce12b77b2d2c8",
+ "inputs": {
+  "Mult-VAE (tuned)": [
+   "results\\mult_vae\\kion_tuned_trainval_seed_42\\test_full_top100.npz",
+   "results\\mult_vae\\kion_tuned_trainval_seed_43\\test_full_top100.npz",
+   "results\\mult_vae\\kion_tuned_trainval_seed_44\\test_full_top100.npz",
+   "results\\mult_vae\\kion_tuned_trainval_seed_45\\test_full_top100.npz",
+   "results\\mult_vae\\kion_tuned_trainval_seed_46\\test_full_top100.npz"
+  ],
+  "EASE (ease_best)": [
+   "results\\ease_v2\\export\\ease_best\\test_full_top100.npz"
+  ],
+  "eSASRec": [
+   "results\\esasrec\\final\\seed_42\\test_full_top100.npz",
+   "results\\esasrec\\final\\seed_43\\test_full_top100.npz",
+   "results\\esasrec\\final\\seed_44\\test_full_top100.npz",
+   "results\\esasrec\\final\\seed_45\\test_full_top100.npz",
+   "results\\esasrec\\final\\seed_46\\test_full_top100.npz"
+  ],
+  "Ensemble": [
+   "results\\ensemble\\B\\ensemble_test_full_top100.npz"
+  ]
+ },
+ "table": {
+  "test_full": {
+   "Pop7": {
+    "seeds": 1,
+    "mean": {
+     "ndcg": 0.10479691819442949,
+     "recall": 0.15467188151096112,
+     "recall_old": 0.1537046928695721,
+     "precision": 0.03344790837998889,
+     "map": 0.06936597936879192,
+     "hit_rate": 0.28289029314200803,
+     "coverage": 0.002560163850486431,
+     "novelty": 7.974923144041562,
+     "hits": 22284.0
+    },
+    "sd": {
+     "ndcg": 0.0,
+     "recall": 0.0,
+     "recall_old": 0.0,
+     "precision": 0.0,
+     "map": 0.0,
+     "hit_rate": 0.0,
+     "coverage": 0.0,
+     "novelty": 0.0,
+     "hits": 0.0
+    }
+   },
+   "Mult-VAE (tuned)": {
+    "seeds": 5,
+    "mean": {
+     "ndcg": 0.09819265545855192,
+     "recall": 0.13568742168977824,
+     "recall_old": 0.1341789280600647,
+     "precision": 0.03367875958752983,
+     "map": 0.0654735376558267,
+     "hit_rate": 0.2678894676012788,
+     "coverage": 0.25987369858337594,
+     "novelty": 7.830490158919171,
+     "hits": 22437.8
+    },
+    "sd": {
+     "ndcg": 0.000971077440972662,
+     "recall": 0.0008338806245400641,
+     "recall_old": 0.0008349724914857088,
+     "precision": 0.0002172291340626615,
+     "map": 0.0008500425250362405,
+     "hit_rate": 0.001528300123203881,
+     "coverage": 0.011829723973724412,
+     "novelty": 0.016315566735005265,
+     "hits": 144.72456598656558
+    }
+   },
+   "EASE (ease_best)": {
+    "seeds": 1,
+    "mean": {
+     "ndcg": 0.12395388134369976,
+     "recall": 0.17623281344518757,
+     "recall_old": 0.17455868249634704,
+     "precision": 0.042020023115140415,
+     "map": 0.08253849897202319,
+     "hit_rate": 0.33146210768053075,
+     "coverage": 0.22930534220856802,
+     "novelty": 8.316433603080764,
+     "hits": 27995.0
+    },
+    "sd": {
+     "ndcg": 0.0,
+     "recall": 0.0,
+     "recall_old": 0.0,
+     "precision": 0.0,
+     "map": 0.0,
+     "hit_rate": 0.0,
+     "coverage": 0.0,
+     "novelty": 0.0,
+     "hits": 0.0
+    }
+   },
+   "eSASRec": {
+    "seeds": 5,
+    "mean": {
+     "ndcg": 0.12258041587968398,
+     "recall": 0.17435503469057947,
+     "recall_old": 0.17269921159940074,
+     "precision": 0.04176125362112183,
+     "map": 0.08133355360138064,
+     "hit_rate": 0.33093676358014495,
+     "coverage": 0.16434545144222562,
+     "novelty": 8.374941340061643,
+     "hits": 27822.6
+    },
+    "sd": {
+     "ndcg": 0.0011235923960820492,
+     "recall": 0.0015611412341998713,
+     "recall_old": 0.0015490135764632228,
+     "precision": 0.0003238379394576393,
+     "map": 0.0007445124296860535,
+     "hit_rate": 0.002498922821317924,
+     "coverage": 0.010256714949263921,
+     "novelty": 0.10609112755238762,
+     "hits": 215.75055040486038
+    }
+   },
+   "Ensemble": {
+    "seeds": 1,
+    "mean": {
+     "ndcg": 0.1302982431801354,
+     "recall": 0.18606686784605822,
+     "recall_old": 0.18427991273770875,
+     "precision": 0.04444110892634676,
+     "map": 0.08660041361719666,
+     "hit_rate": 0.3479879320955226,
+     "coverage": 0.15804744837002901,
+     "novelty": 8.179219302174863,
+     "hits": 29608.0
+    },
+    "sd": {
+     "ndcg": 0.0,
+     "recall": 0.0,
+     "recall_old": 0.0,
+     "precision": 0.0,
+     "map": 0.0,
+     "hit_rate": 0.0,
+     "coverage": 0.0,
+     "novelty": 0.0,
+     "hits": 0.0
+    }
+   }
+  },
+  "test3k": {
+   "Pop7": {
+    "seeds": 1,
+    "mean": {
+     "ndcg": 0.1063823129890189,
+     "recall": 0.15243584656084655,
+     "recall_old": 0.15152972863631953,
+     "precision": 0.03226666666666667,
+     "map": 0.07348580089443184,
+     "hit_rate": 0.2753333333333333,
+     "coverage": 0.0019627922853729307,
+     "novelty": 8.002884883824951,
+     "hits": 968.0000000000001
+    },
+    "sd": {
+     "ndcg": 0.0,
+     "recall": 0.0,
+     "recall_old": 0.0,
+     "precision": 0.0,
+     "map": 0.0,
+     "hit_rate": 0.0,
+     "coverage": 0.0,
+     "novelty": 0.0,
+     "hits": 0.0
+    }
+   },
+   "Mult-VAE (tuned)": {
+    "seeds": 5,
+    "mean": {
+     "ndcg": 0.10267341775565737,
+     "recall": 0.13995529100529097,
+     "recall_old": 0.13851771735375468,
+     "precision": 0.03352666666666666,
+     "map": 0.07037568724279836,
+     "hit_rate": 0.2693333333333333,
+     "coverage": 0.09720088752346816,
+     "novelty": 7.920430919721488,
+     "hits": 1005.8
+    },
+    "sd": {
+     "ndcg": 0.0010578540474534685,
+     "recall": 0.001360532117148777,
+     "recall_old": 0.0013267695724412931,
+     "precision": 0.000390441345715905,
+     "map": 0.0011822132917820771,
+     "hit_rate": 0.0026562295750848573,
+     "coverage": 0.0020955844270026803,
+     "novelty": 0.016396305004971478,
+     "hits": 11.7132403714771
+    }
+   },
+   "EASE (ease_best)": {
+    "seeds": 1,
+    "mean": {
+     "ndcg": 0.12831720513077288,
+     "recall": 0.1812026455026455,
+     "recall_old": 0.17955443284354033,
+     "precision": 0.04243333333333334,
+     "map": 0.08727403433904427,
+     "hit_rate": 0.3396666666666667,
+     "coverage": 0.071257893838539,
+     "novelty": 8.31060469794209,
+     "hits": 1273.0
+    },
+    "sd": {
+     "ndcg": 0.0,
+     "recall": 0.0,
+     "recall_old": 0.0,
+     "precision": 0.0,
+     "map": 0.0,
+     "hit_rate": 0.0,
+     "coverage": 0.0,
+     "novelty": 0.0,
+     "hits": 0.0
+    }
+   },
+   "eSASRec": {
+    "seeds": 5,
+    "mean": {
+     "ndcg": 0.12535451187126573,
+     "recall": 0.1780847619047619,
+     "recall_old": 0.17652155013280524,
+     "precision": 0.04166666666666667,
+     "map": 0.0850004529058537,
+     "hit_rate": 0.3363333333333334,
+     "coverage": 0.07917733401604368,
+     "novelty": 8.452539519816598,
+     "hits": 1250.0
+    },
+    "sd": {
+     "ndcg": 0.0016249063720120227,
+     "recall": 0.002900728511345292,
+     "recall_old": 0.0028371971814677628,
+     "precision": 0.0006892024376045099,
+     "map": 0.0010565165593147264,
+     "hit_rate": 0.007043515536371817,
+     "coverage": 0.007350885858410528,
+     "novelty": 0.11145923537262868,
+     "hits": 20.67607312813531
+    }
+   },
+   "Ensemble": {
+    "seeds": 1,
+    "mean": {
+     "ndcg": 0.13322795720350752,
+     "recall": 0.18881772486772486,
+     "recall_old": 0.18708634855065262,
+     "precision": 0.04426666666666666,
+     "map": 0.09048167590492986,
+     "hit_rate": 0.353,
+     "coverage": 0.06041986687147977,
+     "novelty": 8.206143134567826,
+     "hits": 1327.9999999999998
+    },
+    "sd": {
+     "ndcg": 0.0,
+     "recall": 0.0,
+     "recall_old": 0.0,
+     "precision": 0.0,
+     "map": 0.0,
+     "hit_rate": 0.0,
+     "coverage": 0.0,
+     "novelty": 0.0,
+     "hits": 0.0
+    }
+   }
+  }
+ },
+ "paired_ndcg": {
+  "test_full": [
+   {
+    "a": "Mult-VAE (tuned)",
+    "b": "Pop7",
+    "users": 66623,
+    "mean_diff": -0.006604262735877568,
+    "ci95": [
+     -0.007913684938097364,
+     -0.005266398545398613
+    ],
+    "wilcoxon_p": 2.0737252795708793e-28
+   },
+   {
+    "a": "EASE (ease_best)",
+    "b": "Pop7",
+    "users": 66623,
+    "mean_diff": 0.01915696314927026,
+    "ci95": [
+     0.017908759602143,
+     0.02035016943280801
+    ],
+    "wilcoxon_p": 1.429396505766578e-199
+   },
+   {
+    "a": "eSASRec",
+    "b": "Pop7",
+    "users": 66623,
+    "mean_diff": 0.017783497685254473,
+    "ci95": [
+     0.016673518555988368,
+     0.01888955087395705
+    ],
+    "wilcoxon_p": 8.46985845306526e-218
+   },
+   {
+    "a": "Ensemble",
+    "b": "Pop7",
+    "users": 66623,
+    "mean_diff": 0.025501324985705894,
+    "ci95": [
+     0.024303372976141557,
+     0.026619949880056507
+    ],
+    "wilcoxon_p": 0.0
+   },
+   {
+    "a": "EASE (ease_best)",
+    "b": "Mult-VAE (tuned)",
+    "users": 66623,
+    "mean_diff": 0.025761225885147822,
+    "ci95": [
+     0.024529987853857196,
+     0.026971631009380385
+    ],
+    "wilcoxon_p": 6.172981563497262e-296
+   },
+   {
+    "a": "eSASRec",
+    "b": "Mult-VAE (tuned)",
+    "users": 66623,
+    "mean_diff": 0.024387760421132037,
+    "ci95": [
+     0.023342271080039726,
+     0.025408132900248213
+    ],
+    "wilcoxon_p": 0.0
+   },
+   {
+    "a": "Ensemble",
+    "b": "Mult-VAE (tuned)",
+    "users": 66623,
+    "mean_diff": 0.032105587721583465,
+    "ci95": [
+     0.03092585512482561,
+     0.03322269716262433
+    ],
+    "wilcoxon_p": 0.0
+   },
+   {
+    "a": "eSASRec",
+    "b": "EASE (ease_best)",
+    "users": 66623,
+    "mean_diff": -0.0013734654640157875,
+    "ci95": [
+     -0.0023287912344628066,
+     -0.00045810518206636523
+    ],
+    "wilcoxon_p": 0.39533747853584844
+   },
+   {
+    "a": "Ensemble",
+    "b": "EASE (ease_best)",
+    "users": 66623,
+    "mean_diff": 0.006344361836435634,
+    "ci95": [
+     0.00574844712655531,
+     0.006894951043773797
+    ],
+    "wilcoxon_p": 6.879629520302296e-110
+   },
+   {
+    "a": "Ensemble",
+    "b": "eSASRec",
+    "users": 66623,
+    "mean_diff": 0.007717827300451422,
+    "ci95": [
+     0.0070525304648562746,
+     0.008361785976682818
+    ],
+    "wilcoxon_p": 1.1892938197940342e-62
+   }
+  ],
+  "test3k": [
+   {
+    "a": "Mult-VAE (tuned)",
+    "b": "Pop7",
+    "users": 3000,
+    "mean_diff": -0.00370889523336153,
+    "ci95": [
+     -0.009929383706454888,
+     0.0027705698168690785
+    ],
+    "wilcoxon_p": 0.1842954467261061
+   },
+   {
+    "a": "EASE (ease_best)",
+    "b": "Pop7",
+    "users": 3000,
+    "mean_diff": 0.021934892141753957,
+    "ci95": [
+     0.016620495115974892,
+     0.027099235876674736
+    ],
+    "wilcoxon_p": 1.2941785752791189e-18
+   },
+   {
+    "a": "eSASRec",
+    "b": "Pop7",
+    "users": 3000,
+    "mean_diff": 0.018972198882246823,
+    "ci95": [
+     0.01382445605048134,
+     0.023790559997691123
+    ],
+    "wilcoxon_p": 3.991224536869556e-14
+   },
+   {
+    "a": "Ensemble",
+    "b": "Pop7",
+    "users": 3000,
+    "mean_diff": 0.026845644214488602,
+    "ci95": [
+     0.021758614399979562,
+     0.03180066805664748
+    ],
+    "wilcoxon_p": 4.616356057347675e-26
+   },
+   {
+    "a": "EASE (ease_best)",
+    "b": "Mult-VAE (tuned)",
+    "users": 3000,
+    "mean_diff": 0.02564378737511549,
+    "ci95": [
+     0.019462148709364323,
+     0.031859102582030056
+    ],
+    "wilcoxon_p": 4.404079462838505e-13
+   },
+   {
+    "a": "eSASRec",
+    "b": "Mult-VAE (tuned)",
+    "users": 3000,
+    "mean_diff": 0.022681094115608355,
+    "ci95": [
+     0.017168647920337163,
+     0.028427779521373934
+    ],
+    "wilcoxon_p": 6.404935231265716e-14
+   },
+   {
+    "a": "Ensemble",
+    "b": "Mult-VAE (tuned)",
+    "users": 3000,
+    "mean_diff": 0.030554539447850138,
+    "ci95": [
+     0.024865339180650384,
+     0.03647617913932388
+    ],
+    "wilcoxon_p": 6.912583930192139e-21
+   },
+   {
+    "a": "eSASRec",
+    "b": "EASE (ease_best)",
+    "users": 3000,
+    "mean_diff": -0.0029626932595071325,
+    "ci95": [
+     -0.007783357307980248,
+     0.0015750229275890977
+    ],
+    "wilcoxon_p": 0.29958726497549615
+   },
+   {
+    "a": "Ensemble",
+    "b": "EASE (ease_best)",
+    "users": 3000,
+    "mean_diff": 0.004910752072734643,
+    "ci95": [
+     0.002117746124264043,
+     0.007743909524729905
+    ],
+    "wilcoxon_p": 0.0006309704714919651
+   },
+   {
+    "a": "Ensemble",
+    "b": "eSASRec",
+    "users": 3000,
+    "mean_diff": 0.007873445332241774,
+    "ci95": [
+     0.00480550669742886,
+     0.011095846421794496
+    ],
+    "wilcoxon_p": 0.00015719406482336834
+   }
+  ]
+ },
+ "checks": [
+  {
+   "check": "Pop7 test_full ndcg",
+   "got": 0.10479691819442949,
+   "reported": 0.10479691819442838,
+   "ok": true
+  },
+  {
+   "check": "Ensemble test_full ndcg",
+   "got": 0.1302982431801354,
+   "reported": 0.13029824318013727,
+   "ok": true
+  },
+  {
+   "check": "EASE (ease_best) test_full ndcg",
+   "got": 0.12395388134369976,
+   "reported": 0.12395388134370042,
+   "ok": true
+  },
+  {
+   "check": "Pop7 test_full recall",
+   "got": 0.15467188151096112,
+   "reported": 0.15467188151096473,
+   "ok": true
+  },
+  {
+   "check": "Ensemble test_full recall",
+   "got": 0.18606686784605822,
+   "reported": 0.18606686784606608,
+   "ok": true
+  },
+  {
+   "check": "EASE (ease_best) test_full recall",
+   "got": 0.17623281344518757,
+   "reported": 0.17623281344519412,
+   "ok": true
+  },
+  {
+   "check": "Pop7 test_full map",
+   "got": 0.06936597936879192,
+   "reported": 0.06936597936879192,
+   "ok": true
+  },
+  {
+   "check": "Pop7 test_full coverage",
+   "got": 0.002560163850486431,
+   "reported": 0.002560163850486431,
+   "ok": true
+  },
+  {
+   "check": "Ensemble test_full coverage",
+   "got": 0.15804744837002901,
+   "reported": 0.15804744837002901,
+   "ok": true
+  },
+  {
+   "check": "EASE (ease_best) test_full coverage",
+   "got": 0.22930534220856802,
+   "reported": 0.22930534220856802,
+   "ok": true
+  },
+  {
+   "check": "Pop7 test_full novelty",
+   "got": 7.974923144041562,
+   "reported": 7.974923144041562,
+   "ok": true
+  },
+  {
+   "check": "Ensemble test_full novelty",
+   "got": 8.179219302174863,
+   "reported": 8.179219302174863,
+   "ok": true
+  },
+  {
+   "check": "EASE (ease_best) test_full novelty",
+   "got": 8.316433603080764,
+   "reported": 8.316433603080764,
+   "ok": true
+  },
+  {
+   "check": "Ensemble test_full map",
+   "got": 0.08660041361719666,
+   "reported": 0.08660041361719666,
+   "ok": true
+  },
+  {
+   "check": "Pop7 test3k ndcg",
+   "got": 0.1063823129890189,
+   "reported": 0.10638231298901896,
+   "ok": true
+  },
+  {
+   "check": "Ensemble test3k ndcg",
+   "got": 0.13322795720350752,
+   "reported": 0.13322795720350764,
+   "ok": true
+  },
+  {
+   "check": "EASE (ease_best) test3k ndcg",
+   "got": 0.12831720513077288,
+   "reported": 0.12831720513077288,
+   "ok": true
+  },
+  {
+   "check": "Pop7 test3k recall",
+   "got": 0.15243584656084655,
+   "reported": 0.15243584656084638,
+   "ok": true
+  },
+  {
+   "check": "Ensemble test3k recall",
+   "got": 0.18881772486772486,
+   "reported": 0.18881772486772486,
+   "ok": true
+  },
+  {
+   "check": "EASE (ease_best) test3k recall",
+   "got": 0.1812026455026455,
+   "reported": 0.18120264550264548,
+   "ok": true
+  },
+  {
+   "check": "Pop7 test3k map",
+   "got": 0.07348580089443184,
+   "reported": 0.07348580089443184,
+   "ok": true
+  },
+  {
+   "check": "Pop7 test3k coverage",
+   "got": 0.0019627922853729307,
+   "reported": 0.0019627922853729307,
+   "ok": true
+  },
+  {
+   "check": "Ensemble test3k coverage",
+   "got": 0.06041986687147977,
+   "reported": 0.06041986687147977,
+   "ok": true
+  },
+  {
+   "check": "EASE (ease_best) test3k coverage",
+   "got": 0.071257893838539,
+   "reported": 0.071257893838539,
+   "ok": true
+  },
+  {
+   "check": "Pop7 test3k novelty",
+   "got": 8.002884883824951,
+   "reported": 8.002884883824951,
+   "ok": true
+  },
+  {
+   "check": "Ensemble test3k novelty",
+   "got": 8.206143134567826,
+   "reported": 8.206143134567826,
+   "ok": true
+  },
+  {
+   "check": "EASE (ease_best) test3k novelty",
+   "got": 8.31060469794209,
+   "reported": 8.31060469794209,
+   "ok": true
+  },
+  {
+   "check": "Ensemble test3k map",
+   "got": 0.09048167590492986,
+   "reported": 0.09048167590492986,
+   "ok": true
+  },
+  {
+   "check": "eSASRec test_full ndcg",
+   "got": 0.12258041587968398,
+   "reported": 0.12258041587968475,
+   "ok": true
+  },
+  {
+   "check": "eSASRec test3k ndcg",
+   "got": 0.12535451187126573,
+   "reported": 0.1254,
+   "ok": true
+  },
+  {
+   "check": "Mult-VAE test_full ndcg",
+   "got": 0.09819265545855192,
+   "reported": 0.0981926554585516,
+   "ok": true
+  }
+ ],
+ "cold": {
+  "users": 2646,
+  "final_from_export": {
+   "ndcg": 0.16591384549106383,
+   "recall": 0.3241277639803717,
+   "recall_old": 0.32409772347414073,
+   "precision": 0.04523809523809524,
+   "map": 0.1090942081460114,
+   "hit_rate": 0.3745275888133031
+  },
+  "export_matches": true
+ }
+}

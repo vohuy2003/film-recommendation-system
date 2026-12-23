@@ -1,0 +1,16 @@
+{
+ "arrays": {
+  "user_ids": "int64 user ids, ascending, rows of every other array",
+  "item_ids": "int64 catalog film ids; column j of `scores` is item_ids[j]",
+  "top100_ids": "int64 (U,100) film ids, best first (tie-break: score, train count, smaller id)",
+  "top100_scores": "float32 (U,100) scores of top100_ids",
+  "scores": "float32 (U,N) full catalog scores, films in the user's history = -inf"
+ },
+ "important": "Raw EASE scores have NO fixed scale and differ between configurations (hot blend configs are in the user-normalised+hot scale). An ensemble must z-score / rank-normalise per user over the non-seen films. Catalog differs between phases (val 11,531 films, test 11,718): join on item_id.",
+ "val15k_sampling_code": "def sample_user_ids(sorted_user_ids, n, seed=42):\n    ids = np.sort(np.asarray(sorted_user_ids))\n    return np.sort(np.random.default_rng(seed).choice(ids, n, replace=False))",
+ "deterministic": "EASE is closed-form: no seeds.",
+ "phase": "test",
+ "config": "ease_best",
+ "test_full_users": 66623,
+ "test3k_users": 3000
+}

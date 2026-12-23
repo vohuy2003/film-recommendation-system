@@ -1,0 +1,200 @@
+{
+ "tag": "A",
+ "ease_mode": "proxy",
+ "inputs": {
+  "esasrec": [
+   "D:\\KING\\IT\\2026.1\\Graduation Research 2\\prototype-kion\\results\\esasrec\\ladder\\exports\\val_full_top100.npz"
+  ],
+  "mvae": [
+   "D:\\KING\\IT\\2026.1\\Graduation Research 2\\prototype-kion\\results\\mult_vae_tuning\\export_val\\val_full_top100_zavg.npz"
+  ],
+  "ease": "D:\\KING\\IT\\2026.1\\Graduation Research 2\\prototype-kion\\results\\ensemble\\cache\\ease_proxy_val_full_top100.npz"
+ },
+ "cohort_sha256": "62c3145fd475ed164747c12e3165ae8bc69c3abd8abebcf6821ad9316c1410ee",
+ "users": 66747,
+ "singles": {
+  "esasrec": {
+   "ndcg_at_10": 0.12945396344853427,
+   "metrics": {
+    "users": 66747,
+    "recall_at_10_old": 0.1799152687774852,
+    "recall_at_10_min_k": 0.18206706157176797,
+    "precision_at_10": 0.044378024480485,
+    "ndcg_at_10": 0.12945396344853485,
+    "hitrate_at_10": 0.3462627533821745,
+    "hits": 29621,
+    "coverage_at_10": 0.15003035296158182
+   }
+  },
+  "mvae": {
+   "ndcg_at_10": 0.1053827722756699,
+   "metrics": {
+    "users": 66747,
+    "recall_at_10_old": 0.14231175306746102,
+    "recall_at_10_min_k": 0.1444157706630209,
+    "precision_at_10": 0.03711777308342339,
+    "ndcg_at_10": 0.10538277227566921,
+    "hitrate_at_10": 0.2910392976463362,
+    "hits": 24775,
+    "coverage_at_10": 0.22903477582169804
+   }
+  },
+  "ease": {
+   "ndcg_at_10": 0.09965172343028689,
+   "metrics": {
+    "users": 66747,
+    "recall_at_10_old": 0.13835561876681057,
+    "recall_at_10_min_k": 0.14035046102779736,
+    "precision_at_10": 0.03608851334141344,
+    "ndcg_at_10": 0.09965172343028605,
+    "hitrate_at_10": 0.282379732422431,
+    "hits": 24088,
+    "coverage_at_10": 0.14239875119243778
+   }
+  }
+ },
+ "step1": {
+  "step": 1,
+  "w": [
+   0.9,
+   0.0,
+   0.1
+  ],
+  "hot": 0.05,
+  "ndcg": 0.1304228752063199,
+  "metrics": {
+   "users": 66747,
+   "recall_at_10_old": 0.18127114581623816,
+   "recall_at_10_min_k": 0.18347276650684496,
+   "precision_at_10": 0.04491437817428379,
+   "ndcg_at_10": 0.1304228752063206,
+   "hitrate_at_10": 0.34879470238362775,
+   "hits": 29979,
+   "coverage_at_10": 0.14326597866620414
+  }
+ },
+ "step2": {
+  "step": 2,
+  "k": 10,
+  "w": [
+   0.9,
+   0.0,
+   0.1
+  ],
+  "ndcg": 0.12971956781026625,
+  "metrics": {
+   "users": 66747,
+   "recall_at_10_old": 0.18022879491910518,
+   "recall_at_10_min_k": 0.1824212538177306,
+   "precision_at_10": 0.04464170674335815,
+   "ndcg_at_10": 0.12971956781026694,
+   "hitrate_at_10": 0.3471317062939158,
+   "hits": 29797,
+   "coverage_at_10": 0.14933657098256872
+  }
+ },
+ "best_single": "esasrec",
+ "step1_vs_best_single": {
+  "users": 66747,
+  "mean_diff": 0.0009689117577856264,
+  "ci95": [
+   0.0006397834793238917,
+   0.0013188689074880384
+  ],
+  "wilcoxon_p": 8.522488167706733e-09
+ },
+ "step2_vs_best_single": {
+  "users": 66747,
+  "mean_diff": 0.0002656043617319985,
+  "ci95": [
+   7.639983556957311e-05,
+   0.00046583308628084095
+  ],
+  "wilcoxon_p": 3.497411697188349e-10
+ },
+ "step2_vs_step1": {
+  "users": 66747,
+  "mean_diff": -0.0007033073960536281,
+  "ci95": [
+   -0.001022372447350684,
+   -0.00038797132032934424
+  ],
+  "wilcoxon_p": 8.33261259155448e-07
+ },
+ "step1_vs_esasrec": {
+  "users": 66747,
+  "mean_diff": 0.0009689117577856264,
+  "ci95": [
+   0.0006397834793238917,
+   0.0013188689074880384
+  ],
+  "wilcoxon_p": 8.522488167706733e-09
+ },
+ "step1_vs_mvae": {
+  "users": 66747,
+  "mean_diff": 0.02504010293064999,
+  "ci95": [
+   0.023865792975896184,
+   0.026191457419118724
+  ],
+  "wilcoxon_p": 0.0
+ },
+ "step1_vs_ease": {
+  "users": 66747,
+  "mean_diff": 0.030771151776033005,
+  "ci95": [
+   0.029494622791176515,
+   0.031960912716030264
+  ],
+  "wilcoxon_p": 0.0
+ },
+ "chosen_main": {
+  "method": "blend",
+  "w": [
+   0.9,
+   0.0,
+   0.1
+  ],
+  "hot": 0.05,
+  "rule": "RRF only if its paired CI over the weighted blend excludes 0 on the positive side"
+ },
+ "step3": {
+  "k0": {
+   "ndcg_all": 0.12925922567110118,
+   "ndcg_warm": 0.1304228752063199,
+   "ndcg_new": 0.0
+  },
+  "best": {
+   "gate": "early",
+   "k": 2,
+   "where": "end",
+   "pct": 99.5,
+   "theta": 14.0,
+   "ndcg_all": 0.12925605479107966,
+   "ndcg_warm": 0.13039711515110583,
+   "ndcg_new": 0.0007840419888054999,
+   "share_changed": 0.00509386189641482
+  },
+  "best_vs_k0": {
+   "users": 66747,
+   "mean_diff": -3.17088002148566e-06,
+   "ci95": [
+    -1.7326787420208477e-05,
+    1.0937126196776232e-05
+   ]
+  },
+  "adopt": false,
+  "main": {
+   "k": 0
+  },
+  "variant": {
+   "gate": "early",
+   "k": 2,
+   "where": "end",
+   "pct": 99.5,
+   "theta": 14.0
+  },
+  "n_trials": 90
+ },
+ "seconds": 363.9
+}

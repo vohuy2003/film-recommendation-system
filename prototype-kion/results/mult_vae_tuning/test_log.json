@@ -1,0 +1,75 @@
+{
+  "note": "every time the test window is opened, in order",
+  "entries": [
+    {
+      "time": "2026-12-14T22:52:22",
+      "stage": "tuned",
+      "seed": 42,
+      "action": "test opened",
+      "folder": "kion_tuned_trainval_seed_42"
+    },
+    {
+      "time": "2026-12-14T22:57:51",
+      "stage": "tuned",
+      "seed": 43,
+      "action": "test opened",
+      "folder": "kion_tuned_trainval_seed_43"
+    },
+    {
+      "time": "2026-12-14T23:03:21",
+      "stage": "tuned",
+      "seed": 44,
+      "action": "test opened",
+      "folder": "kion_tuned_trainval_seed_44"
+    },
+    {
+      "time": "2026-12-14T23:08:41",
+      "stage": "tuned",
+      "seed": 45,
+      "action": "test opened",
+      "folder": "kion_tuned_trainval_seed_45"
+    },
+    {
+      "time": "2026-12-14T23:13:56",
+      "stage": "tuned",
+      "seed": 46,
+      "action": "test opened",
+      "folder": "kion_tuned_trainval_seed_46"
+    },
+    {
+      "time": "2026-12-14T23:14:19",
+      "stage": "baseline",
+      "seed": 42,
+      "action": "test opened",
+      "folder": "kion_trainval_seed_42_rescored"
+    },
+    {
+      "time": "2026-12-14T23:17:51",
+      "stage": "baseline",
+      "seed": 43,
+      "action": "test opened",
+      "folder": "kion_trainval_seed_43"
+    },
+    {
+      "time": "2026-12-14T23:21:22",
+      "stage": "baseline",
+      "seed": 44,
+      "action": "test opened",
+      "folder": "kion_trainval_seed_44"
+    },
+    {
+      "time": "2026-12-14T23:24:53",
+      "stage": "baseline",
+      "seed": 45,
+      "action": "test opened",
+      "folder": "kion_trainval_seed_45"
+    },
+    {
+      "time": "2026-12-14T23:28:24",
+      "stage": "baseline",
+      "seed": 46,
+      "action": "test opened",
+      "folder": "kion_trainval_seed_46"
+    }
+  ]
+}

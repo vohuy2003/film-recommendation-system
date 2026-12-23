@@ -1,0 +1,31 @@
+07:31:48 OK val esasrec: esasrec\ladder\exports\val_full_top100.npz (66747, 100)
+07:31:48 OK val mvae: mult_vae_tuning\export_val\val_full_top100_zavg.npz (66747, 100)
+07:31:49 OK val cold: coldstart\export\val_full_top100.npz (66747, 100)
+07:31:49 OK val ease: ease_v2\export\ease_best\val_full_top100.npz (66747, 100)
+07:31:49 OK val cold-film gates
+07:31:50 OK test esasrec: esasrec\final\seed_42\test_full_top100.npz (66623, 100)
+07:31:50 OK test esasrec: esasrec\final\seed_43\test_full_top100.npz (66623, 100)
+07:31:51 OK test esasrec: esasrec\final\seed_44\test_full_top100.npz (66623, 100)
+07:31:51 OK test esasrec: esasrec\final\seed_45\test_full_top100.npz (66623, 100)
+07:31:52 OK test esasrec: esasrec\final\seed_46\test_full_top100.npz (66623, 100)
+07:31:52 OK test mvae: mult_vae\kion_tuned_trainval_seed_42\test_full_top100.npz (66623, 100)
+07:31:53 OK test mvae: mult_vae\kion_tuned_trainval_seed_43\test_full_top100.npz (66623, 100)
+07:31:53 OK test mvae: mult_vae\kion_tuned_trainval_seed_44\test_full_top100.npz (66623, 100)
+07:31:54 OK test mvae: mult_vae\kion_tuned_trainval_seed_45\test_full_top100.npz (66623, 100)
+07:31:55 OK test mvae: mult_vae\kion_tuned_trainval_seed_46\test_full_top100.npz (66623, 100)
+07:31:55 OK test cold: coldstart\export\test_full_top100.npz (66623, 95)
+07:31:56 OK test ease: ease_v2\export\ease_best\test_full_top100.npz (66623, 100)
+07:31:59 cold pack test: top-10 identical to exported member file for 1.0000 of users
+07:31:59 OK test cold-film gates
+07:31:59 test already run: False
+07:31:59 PREFLIGHT OK
+07:32:22 single esasrec: NDCG@10 0.12945 (common.metrics 0.12945)
+07:32:25 single mvae: NDCG@10 0.10538 (common.metrics 0.10538)
+07:32:28 single ease: NDCG@10 0.13240 (common.metrics 0.13240)
+07:33:00 step1 coarse best [0.5, 0.0, 0.5] hot 0.0 -> 0.13683
+07:33:00 step1 best [0.5, 0.0, 0.5] hot 0.0 -> 0.13683  (59s)
+07:33:33 step2 best [0.5, 0.0, 0.5] k 10 -> 0.13509  (92s)
+07:34:01 chosen: blend  step1 0.13683 step2 0.13509
+07:34:10 step3 best cold k=1 end pct=99: all 0.13564 vs k0 0.13566, diff CI [-3.579531923342298e-05, -6.988012669758909e-06] -> keep k=0
+07:34:10 saved D:\KING\IT\2026.1\Graduation Research 2\prototype-kion\results\ensemble\dry\tune.json and locked_config.json in 128.8s
+07:34:58 REHEARSAL on val done: ensemble test_full NDCG@10 0.13683, test3k 0.13772

@@ -1,0 +1,92 @@
+{
+  "label": "trial_013",
+  "params": {
+    "hidden": 600,
+    "latent": 200,
+    "dropout": 0.7,
+    "beta_cap": 0.2,
+    "batch_size": 256,
+    "weight_decay": 1e-06,
+    "warmup_epochs": 0,
+    "learning_rate": 0.0017228997527466222
+  },
+  "seed": 42,
+  "epochs": [
+    {
+      "epoch": 1,
+      "value": 0.09189110431294728,
+      "beta_first": 0.2,
+      "beta_last": 0.2,
+      "loss": 36.27578353881836,
+      "reconstruction": 35.08777618408203,
+      "kl": 5.939692974090576,
+      "fit_seconds": 56.66541210000014,
+      "eval_seconds": 0.7901318000003812,
+      "vram_mib": 396.70751953125
+    },
+    {
+      "epoch": 2,
+      "value": 0.09745891004454448,
+      "beta_first": 0.2,
+      "beta_last": 0.2,
+      "loss": 35.284053802490234,
+      "reconstruction": 33.71942138671875,
+      "kl": 7.823079586029053,
+      "fit_seconds": 57.993974800000615,
+      "eval_seconds": 0.8175646999998207,
+      "vram_mib": 396.70751953125
+    },
+    {
+      "epoch": 3,
+      "value": 0.09733093543134214,
+      "beta_first": 0.2,
+      "beta_last": 0.2,
+      "loss": 35.060977935791016,
+      "reconstruction": 33.40579605102539,
+      "kl": 8.276114463806152,
+      "fit_seconds": 58.649498000000676,
+      "eval_seconds": 0.788772599999902,
+      "vram_mib": 396.70751953125
+    },
+    {
+      "epoch": 4,
+      "value": 0.09515945162682586,
+      "beta_first": 0.2,
+      "beta_last": 0.2,
+      "loss": 34.838897705078125,
+      "reconstruction": 33.1598014831543,
+      "kl": 8.395633697509766,
+      "fit_seconds": 59.02626700000019,
+      "eval_seconds": 0.8008784999992713,
+      "vram_mib": 396.70751953125
+    },
+    {
+      "epoch": 5,
+      "value": 0.09842967629167437,
+      "beta_first": 0.2,
+      "beta_last": 0.2,
+      "loss": 34.75105285644531,
+      "reconstruction": 33.0207405090332,
+      "kl": 8.651386260986328,
+      "fit_seconds": 62.06892980000066,
+      "eval_seconds": 0.7921810999996524,
+      "vram_mib": 396.70751953125
+    },
+    {
+      "epoch": 6,
+      "value": 0.09992480374502612,
+      "beta_first": 0.2,
+      "beta_last": 0.2,
+      "loss": 34.6702880859375,
+      "reconstruction": 32.90489959716797,
+      "kl": 8.826886177062988,
+      "fit_seconds": 60.467450799999824,
+      "eval_seconds": 0.7803320000002714,
+      "vram_mib": 396.70751953125
+    }
+  ],
+  "best_epoch": 6,
+  "best_value": 0.09992480374502612,
+  "fit_seconds_total": 354.8715325000021,
+  "status": "pruned"
+}

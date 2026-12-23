@@ -1,0 +1,26 @@
+{
+  "params": {
+    "hidden": 400,
+    "latent": 200,
+    "dropout": 0.7,
+    "beta_cap": 0.1,
+    "batch_size": 1024,
+    "weight_decay": 0.0,
+    "warmup_epochs": 10,
+    "learning_rate": 0.001226200405024534
+  },
+  "seed": 43,
+  "config": {
+    "hidden": 400,
+    "latent": 200,
+    "dropout": 0.7,
+    "batch_size": 1024,
+    "eval_batch_size": 512,
+    "learning_rate": 0.001226200405024534,
+    "beta_cap": 0.1,
+    "warmup_steps": 6310,
+    "max_epochs": 60,
+    "patience": 5,
+    "seed": 43
+  }
+}

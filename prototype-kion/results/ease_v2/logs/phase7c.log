@@ -1,0 +1,24 @@
+dumped best
+dumped future_only
+dumped old_hist_weighted
+dumped window30
+dumped binary_ease
+chunk 0
+chunk 1500
+chunk 3000
+chunk 4500
+chunk 6000
+chunk 7500
+chunk 9000
+chunk 10500
+chunk 12000
+chunk 13500
+{
+ "best_alone": 0.13268496940740185,
+ "mv_alone": 0.10765441417409435,
+ "mv+best": 0.13306340800245484,
+ "mv+best+future_only": 0.13077670876990444,
+ "mv+best+old_hist_weighted": 0.1276469264710024,
+ "mv+best+window30": 0.12885244416676994,
+ "mv+best+binary_ease": 0.12443195390105669
+} chosen: future_only

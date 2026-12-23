@@ -1,0 +1,36 @@
+{
+  "arrays": {
+    "user_ids": "int64 user ids, ascending, rows of every other array",
+    "item_ids": "int64 catalog film ids; column j of `scores` is item_ids[j]",
+    "top100_ids": "int64 (U,100) film ids, best first (tie-break: score, train count, smaller id)",
+    "top100_scores": "float32 (U,100) scores of top100_ids (raw logits; z-score for *_zavg files)",
+    "scores": "float32 (U,N) full catalog scores, films in the user's history = -inf"
+  },
+  "seed_average": "zavg = mean over seeds of per-user z-scores computed over the NON-seen films ((logit - mean) / std); seen films stay -inf",
+  "val15k_sampling_code": "def sample_user_ids(sorted_user_ids, n, seed=42):\n    ids = np.sort(np.asarray(sorted_user_ids))\n    return np.sort(np.random.default_rng(seed).choice(ids, n, replace=False))",
+  "val15k_call": "sample_user_ids(val_full_user_ids, 15000, seed=42)",
+  "val_subset20k_call": "sample_user_ids(val_full_user_ids, 20000, seed=42)  (per-epoch pruning subset)",
+  "scoring": "full catalog ranking, seen films excluded, eval batch size 512, model in eval mode",
+  "phase": "test",
+  "kind": "baseline",
+  "seed": 43,
+  "params": {
+    "hidden": 200,
+    "latent": 64,
+    "dropout": 0.5,
+    "batch_size": 512,
+    "learning_rate": 0.001,
+    "beta_cap": 0.2,
+    "warmup_epochs": 3,
+    "weight_decay": 0.0
+  },
+  "epochs": 8,
+  "final_config_sha256": null,
+  "files": {
+    "test3k_top100_scores.npz": "user_ids,item_ids,top100_ids,top100_scores,scores (full, seen=-inf)",
+    "test_full_top100.npz": "user_ids,item_ids,top100_ids,top100_scores",
+    "per_user_metrics.npz": "<cohort>__<label>__<metric> arrays (NaN = no labels)"
+  },
+  "test_full_users": 66623,
+  "test3k_users": 3000
+}

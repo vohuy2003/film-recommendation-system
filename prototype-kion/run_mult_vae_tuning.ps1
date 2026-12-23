@@ -21,3 +21,4 @@ foreach ($s in $steps) {
   Get-Date -Format s | Set-Content $done
 }
 "ALL STAGES DONE" | Tee-Object -FilePath (Join-Path $logs "chain.log") -Append
+Get-Date -Format s | Set-Content (Join-Path $logs "ALL_DONE.flag")

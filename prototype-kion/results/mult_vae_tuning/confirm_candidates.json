@@ -1,0 +1,42 @@
+{
+  "optuna_trial_040": {
+    "hidden": 400,
+    "latent": 200,
+    "dropout": 0.7,
+    "beta_cap": 0.1,
+    "batch_size": 1024,
+    "weight_decay": 0.0,
+    "warmup_epochs": 10,
+    "learning_rate": 0.001226200405024534
+  },
+  "optuna_trial_012": {
+    "hidden": 1000,
+    "latent": 200,
+    "dropout": 0.5,
+    "beta_cap": 0.2,
+    "batch_size": 512,
+    "weight_decay": 1e-06,
+    "warmup_epochs": 10,
+    "learning_rate": 0.0015031246040014062
+  },
+  "optuna_trial_031": {
+    "hidden": 400,
+    "latent": 200,
+    "dropout": 0.7,
+    "beta_cap": 0.1,
+    "batch_size": 1024,
+    "weight_decay": 1e-06,
+    "warmup_epochs": 10,
+    "learning_rate": 0.0019449403023005987
+  },
+  "old_config": {
+    "hidden": 200,
+    "latent": 64,
+    "dropout": 0.5,
+    "batch_size": 512,
+    "learning_rate": 0.001,
+    "beta_cap": 0.2,
+    "warmup_epochs": 3,
+    "weight_decay": 0.0
+  }
+}

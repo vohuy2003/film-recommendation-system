@@ -1,0 +1,35 @@
+{
+ "tag": "A",
+ "ease_mode": "proxy",
+ "final": false,
+ "main": {
+  "method": "blend",
+  "w": [
+   0.9,
+   0.0,
+   0.1
+  ],
+  "hot": 0.05,
+  "rule": "RRF only if its paired CI over the weighted blend excludes 0 on the positive side"
+ },
+ "slots_main": {
+  "k": 0
+ },
+ "slots_variant": {
+  "gate": "early",
+  "k": 2,
+  "where": "end",
+  "pct": 99.5,
+  "theta": 14.0
+ },
+ "inputs": {
+  "esasrec": [
+   "D:\\KING\\IT\\2026.1\\Graduation Research 2\\prototype-kion\\results\\esasrec\\ladder\\exports\\val_full_top100.npz"
+  ],
+  "mvae": [
+   "D:\\KING\\IT\\2026.1\\Graduation Research 2\\prototype-kion\\results\\mult_vae_tuning\\export_val\\val_full_top100_zavg.npz"
+  ],
+  "ease": "D:\\KING\\IT\\2026.1\\Graduation Research 2\\prototype-kion\\results\\ensemble\\cache\\ease_proxy_val_full_top100.npz"
+ },
+ "cohort_sha256_val": "62c3145fd475ed164747c12e3165ae8bc69c3abd8abebcf6821ad9316c1410ee"
+}

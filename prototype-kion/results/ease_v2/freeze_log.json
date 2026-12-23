@@ -1,0 +1,14 @@
+{
+ "ease_best": {
+  "config_sha256": "4613ae83f1c5a9fa255ac994fe6049ff30bc49a795a3d9de0a8bf727a97a2149",
+  "file_sha256": "9b92e4e08c22e8233731d3265ec882b02b1aaf9d21f45f6f63b234d135cfae53"
+ },
+ "ease_hot": {
+  "config_sha256": "a42ae690bec8bf63e3ba21552e91990402ce3e3a6adaad9efb72006f2d5d417a",
+  "file_sha256": "6578dff655fde8d0344fde66ac2eeb82dd10a28bd35e79c1064266b284c11624"
+ },
+ "ease_future_only": {
+  "config_sha256": "3a10e1798ed30be0315d38b60d5da8a48e32dd340f26f8c7bfc09bc69c206e05",
+  "file_sha256": "12f15816c399ac07b4314f2ea8bd33fd253bffafba72f9642744b4577b9765a5"
+ }
+}

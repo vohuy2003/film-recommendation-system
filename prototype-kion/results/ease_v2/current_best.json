@@ -1,0 +1,23 @@
+{
+ "base": {
+  "mode": "a",
+  "h": 5,
+  "wmin": 0.05,
+  "win": null,
+  "train": true,
+  "hist": false,
+  "lam_abs": 150.0,
+  "lam_rel": 10.096187537577908,
+  "ndcg_val_full": 0.1262667336371204,
+  "note": "lambda plateau 300-410 (0.12627/0.12626); smaller lambda chosen; fold B checked at lam_rel from lam=205",
+  "alpha": 0.75,
+  "pct": "lin_0.5",
+  "pct_use": "hist"
+ },
+ "future": {
+  "delta": 7,
+  "lam_rel": 7.0,
+  "lam_abs": 1854.8901222790737,
+  "mix": 0.25
+ }
+}

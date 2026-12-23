@@ -1,0 +1,82 @@
+{
+ "configs": {
+  "ease_best": {
+   "base": {
+    "mode": "a",
+    "h": 5,
+    "wmin": 0.05,
+    "win": null,
+    "train": true,
+    "hist": false,
+    "lam_abs": 150.0,
+    "lam_rel": 10.096187537577908,
+    "ndcg_val_full": 0.1262667336371204,
+    "note": "lambda plateau 300-410 (0.12627/0.12626); smaller lambda chosen; fold B checked at lam_rel from lam=205",
+    "alpha": 0.75,
+    "pct": "lin_0.5",
+    "pct_use": "hist"
+   },
+   "future": {
+    "delta": 7,
+    "lam_rel": 7.0,
+    "lam_abs": 1854.8901222790737,
+    "mix": 0.25
+   }
+  },
+  "ease_hot": {
+   "base": {
+    "mode": "a",
+    "h": 5,
+    "wmin": 0.05,
+    "win": null,
+    "train": true,
+    "hist": false,
+    "lam_abs": 150.0,
+    "lam_rel": 10.096187537577908,
+    "ndcg_val_full": 0.1262667336371204,
+    "note": "lambda plateau 300-410 (0.12627/0.12626); smaller lambda chosen; fold B checked at lam_rel from lam=205",
+    "alpha": 0.75,
+    "pct": "lin_0.5",
+    "pct_use": "hist"
+   },
+   "future": {
+    "delta": 7,
+    "lam_rel": 7.0,
+    "lam_abs": 1854.8901222790737,
+    "mix": 0.25
+   },
+   "hot": {
+    "window": 3,
+    "func": "rank",
+    "norm": "max",
+    "w": 0.7
+   },
+   "note": "hot blend did NOT pass the CI rule on the final base (val_full +0.00003, CI [-0.0001,+0.00016]; fold B -0.00005); locked as the plan's 'EASE+hot' ensemble variant only"
+  },
+  "ease_future_only": {
+   "base": {
+    "mode": "a",
+    "h": 5,
+    "wmin": 0.05,
+    "win": null,
+    "train": true,
+    "hist": false,
+    "lam_abs": 150.0,
+    "lam_rel": 10.096187537577908,
+    "ndcg_val_full": 0.1262667336371204,
+    "note": "lambda plateau 300-410 (0.12627/0.12626); smaller lambda chosen; fold B checked at lam_rel from lam=205",
+    "alpha": 0.75,
+    "pct": "lin_0.5",
+    "pct_use": "hist"
+   },
+   "future": {
+    "delta": 7,
+    "lam_rel": 7.0,
+    "lam_abs": 1854.8901222790737,
+    "mix": 1.0
+   },
+   "note": "diverse variant chosen on val15k: best 3-way z-average with Mult-VAE+ease_best (0.13078 vs ice 0.1288/0.1276/0.1244)"
+  }
+ },
+ "rationale": "selection on validation only; see trials.jsonl, phase7c_diverse.json"
+}

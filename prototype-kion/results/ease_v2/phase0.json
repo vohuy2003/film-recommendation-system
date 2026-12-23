@@ -1,0 +1,110 @@
+{
+  "python": "3.13.12 | packaged by Anaconda, Inc. | (main, Feb 24 2026, 16:05:56) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.22000-SP0",
+  "threads": 4,
+  "0a": {
+    "mult_vae": {
+      "users": 3000,
+      "recall_at_10_old": 0.1287345581373199,
+      "recall_at_10_min_k": 0.12998386243386229,
+      "precision_at_10": 0.0295333333333332,
+      "ndcg_at_10": 0.09074544634292908,
+      "hits": 886,
+      "users_with_hit": 739,
+      "users_over_10_positives": 116
+    },
+    "ease": {
+      "users": 3000,
+      "recall_at_10_old": 0.12080314924498264,
+      "recall_at_10_min_k": 0.12189669312169292,
+      "precision_at_10": 0.027766666666666613,
+      "ndcg_at_10": 0.08654389947380557,
+      "hits": 833,
+      "users_with_hit": 693,
+      "users_over_10_positives": 116
+    }
+  },
+  "0c": {
+    "A": {
+      "train_end": "2021-08-05",
+      "val_end": "2021-08-15",
+      "train_users": 645560,
+      "train_items": 11531,
+      "train_interactions": 3341444,
+      "val3k_users": 3000,
+      "val_full_users": 66747,
+      "val3k_positives": 10431,
+      "val_full_positives": 220684,
+      "val3k_sha256": "4b36c5f3767f6989dd6b1a2d89b28c6fd61c1d78070117b4446389fd9af12046",
+      "val_full_sha256": "62c3145fd475ed164747c12e3165ae8bc69c3abd8abebcf6821ad9316c1410ee"
+    },
+    "B": {
+      "train_end": "2021-07-26",
+      "val_end": "2021-08-05",
+      "train_users": 586788,
+      "train_items": 11342,
+      "train_interactions": 2945326,
+      "full_users": 61448,
+      "full_positives": 201773,
+      "full_sha256": "eff4f2ed38ac1455d872a02dd98247f7186c099b05122488de917b900d862554"
+    }
+  },
+  "0b": {
+    "mismatches_vs_rank_items": 0,
+    "mismatches_vs_saved_validation_top10": 0,
+    "val3k_lambda2000": {
+      "users": 3000,
+      "recall_at_10_old": 0.1415504508462455,
+      "recall_at_10_min_k": 0.1439326719576718,
+      "precision_at_10": 0.03663333333333301,
+      "ndcg_at_10": 0.10021279688532254,
+      "hits": 1099,
+      "users_with_hit": 857,
+      "users_over_10_positives": 167
+    },
+    "users": 3000
+  },
+  "0d": {
+    "timing": {
+      "fit_seconds": 14.364283899999464,
+      "fit_numerics": {
+        "fit_seconds_including_check_and_checkpoint_flush": 9.200687800000196,
+        "checked_item_rows": [
+          1028,
+          6752,
+          7547,
+          8923,
+          9666
+        ],
+        "refined_solution_max_abs_residual": 1.5987211554602254e-14,
+        "inverse_max_abs_difference": 6.901949638985633e-11,
+        "weights_max_abs_difference": 1.2088416863342832e-07,
+        "fit_seconds": 9.237160499999845
+      },
+      "score_val3k_seconds": 3.208609099999194,
+      "score_val_full_seconds": 40.09200479999981,
+      "metric_val_full_seconds": 2.1529468999997334,
+      "gram_seconds_once_per_fold": null,
+      "memory": {
+        "working_set_mib": 690.8,
+        "process_peak_working_set_mib": 1236.1,
+        "process_peak_commit_mib": 1354.4,
+        "system_available_ram_mib": 1259.3,
+        "system_free_swap_mib": 9576.6
+      },
+      "total_per_config_seconds": 59.817844699998204
+    },
+    "val_full_lambda2000": {
+      "users": 66747,
+      "recall_at_10_old": 0.13835561876681057,
+      "recall_at_10_min_k": 0.14035046102779736,
+      "precision_at_10": 0.03608851334141344,
+      "ndcg_at_10": 0.09965172343028605,
+      "hits": 24088,
+      "users_with_hit": 18848,
+      "users_over_10_positives": 3249
+    },
+    "users": 66747
+  },
+  "status": "pass"
+}

@@ -1,0 +1,9 @@
+21:04:36 single esasrec: NDCG@10 0.12945 (common.metrics 0.12945)
+21:04:38 single mvae: NDCG@10 0.10538 (common.metrics 0.10538)
+21:04:40 single ease: NDCG@10 0.13240 (common.metrics 0.13240)
+21:06:22 step1 coarse best [0.5, 0.0, 0.5] hot 0.0 -> 0.13683
+21:06:58 step1 best [0.5, 0.0, 0.5] hot 0.0 -> 0.13683  (156s)
+21:10:00 step2 best [0.45, 0.0, 0.55] k 10 -> 0.13565  (339s)
+21:10:09 chosen: blend  step1 0.13683 step2 0.13565
+21:10:16 step3 best cold k=1 end pct=99.5: all 0.13565 vs k0 0.13566, diff CI [-2.448748006184615e-05, -3.3428450771125753e-07] -> keep k=0
+21:10:16 saved D:\KING\IT\2026.1\Graduation Research 2\prototype-kion\results\ensemble\B\tune.json and locked_config.json in 354.7s

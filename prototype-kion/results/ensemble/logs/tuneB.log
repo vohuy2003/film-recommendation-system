@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "D:\KING\IT\2026.1\Graduation Research 2\prototype-kion\ensemble\ens.py", line 612, in <module>
+    tune(a.ease, a.tag)
+    ~~~~^^^^^^^^^^^^^^^
+  File "D:\KING\IT\2026.1\Graduation Research 2\prototype-kion\ensemble\ens.py", line 331, in tune
+    ids_l, z_l, info = load_members("val", ease_mode, ph)
+                       ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\KING\IT\2026.1\Graduation Research 2\prototype-kion\ensemble\ens.py", line 317, in load_members
+    p = ease_final_path(phase)
+  File "D:\KING\IT\2026.1\Graduation Research 2\prototype-kion\ensemble\ens.py", line 76, in ease_final_path
+    raise FileNotFoundError(f"EASE final {phase}_full top100 not found uniquely in {EASE_EXPORT}: {found}")
+FileNotFoundError: EASE final val_full top100 not found uniquely in D:\KING\IT\2026.1\Graduation Research 2\prototype-kion\results\ease_v2\export: []

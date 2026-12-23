@@ -1,0 +1,71 @@
+{
+ "val15k_ndcg": {
+  "best_alone": 0.13268496940740185,
+  "mv_alone": 0.10765441417409435,
+  "mv+best": 0.13306340800245484,
+  "mv+best+future_only": 0.13077670876990444,
+  "mv+best+old_hist_weighted": 0.1276469264710024,
+  "mv+best+window30": 0.12885244416676994,
+  "mv+best+binary_ease": 0.12443195390105669
+ },
+ "chosen_diverse": "future_only",
+ "candidates": {
+  "future_only": {
+   "base": {
+    "mode": "a",
+    "h": 5,
+    "wmin": 0.05,
+    "win": null,
+    "train": true,
+    "hist": false,
+    "lam_abs": 150.0,
+    "lam_rel": 10.096187537577908,
+    "ndcg_val_full": 0.1262667336371204,
+    "note": "lambda plateau 300-410 (0.12627/0.12626); smaller lambda chosen; fold B checked at lam_rel from lam=205",
+    "alpha": 0.75,
+    "pct": "lin_0.5",
+    "pct_use": "hist"
+   },
+   "future": {
+    "delta": 7,
+    "lam_rel": 7.0,
+    "lam_abs": 1854.8901222790737,
+    "mix": 1.0
+   }
+  },
+  "old_hist_weighted": {
+   "base": {
+    "h": 14,
+    "wmin": 0.1,
+    "train": false,
+    "hist": true,
+    "lam_abs": 2000.0,
+    "lam_rel": 6.9
+   },
+   "future": null
+  },
+  "window30": {
+   "base": {
+    "h": null,
+    "wmin": 0.0,
+    "win": 30,
+    "train": true,
+    "hist": false,
+    "lam_abs": 642.808,
+    "lam_rel": 5.0
+   },
+   "future": null
+  },
+  "binary_ease": {
+   "base": {
+    "h": null,
+    "wmin": 0.0,
+    "train": false,
+    "hist": false,
+    "lam_abs": 2000.0,
+    "lam_rel": 6.9
+   },
+   "future": null
+  }
+ }
+}

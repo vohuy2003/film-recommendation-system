@@ -137,19 +137,19 @@ class Control:
 
 
 def gpu_busy() -> str | None:
+    """Busy = real load from another process (memory > 600 MiB or utilisation > 20%); an idle compute context
+    that holds no memory (e.g. a desktop app's on-device model service) does not count."""
     try:
-        used = subprocess.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"],
-                              capture_output=True, text=True, timeout=20).stdout.split()
+        out = subprocess.run(["nvidia-smi", "--query-gpu=memory.used,utilization.gpu", "--format=csv,noheader,nounits"],
+                             capture_output=True, text=True, timeout=20).stdout.strip().split(",")
+        used, util = float(out[0]), float(out[1])
         apps = subprocess.run(["nvidia-smi", "--query-compute-apps=pid,name,used_memory", "--format=csv,noheader"],
                               capture_output=True, text=True, timeout=20).stdout.strip()
-        if apps:
-            return f"compute processes on the GPU: {apps}"
-        if used and float(used[0]) > 600:
-            return f"GPU memory already in use: {used[0]} MiB"
-    except Exception as error:               # nvidia-smi unavailable -> let torch decide
-        return None if "No such file" in str(error) else None
+        if used > 600 or util > 20:
+            return f"GPU memory {used:.0f} MiB, utilisation {util:.0f}%, processes: {apps or 'none listed'}"
+    except Exception:                        # nvidia-smi unavailable -> let torch decide
+        return None
     return None
-
 
 # ----------------------------------------------------------------------------- context
 class Ctx:

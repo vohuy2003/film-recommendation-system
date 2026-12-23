@@ -1,0 +1,12 @@
+{
+ "mode": "a",
+ "h": 5,
+ "wmin": 0.05,
+ "win": null,
+ "train": true,
+ "hist": false,
+ "lam_abs": 300.0,
+ "lam_rel": 20.192375075155816,
+ "ndcg_val_full": 0.1262667336371204,
+ "note": "lambda plateau 300-410 (0.12627/0.12626); smaller lambda chosen; fold B checked at lam_rel from lam=205"
+}
